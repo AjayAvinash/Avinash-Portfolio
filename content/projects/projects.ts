@@ -27,23 +27,23 @@ export const placeholderProjects: Project[] = [
     approach: {
       title: 'Constraint as a Creative Tool',
       description:
-        'With one week, there was no room for exploration theatrics. I started by mapping the 3 highest-frequency user tasks and designed exclusively for those. Everything else was deferred.',
+        'With one week, there was no room for exploration theatrics. I started by mapping the **3 highest-frequency user tasks** and designed exclusively for those. Everything else was deferred.',
       keyTakeaways: ['Task-frequency mapping on day 1', 'Component-first over page-first', 'Daily stakeholder sync to prevent late pivots'],
     },
     discovery: {
       title: 'Legacy System Audit',
       description:
-        'The existing TCS UI had grown organically over 8 years — 40+ screens with overlapping functions. I shadow-walked two port operators for half a day each to identify the critical path.',
-      keyTakeaways: [
-        'Container status lookup done 60+ times/day per user',
-        '3 different paths to the same booking form',
-        'Print workflows were completely broken on modern browsers',
+        'The existing TCS UI had grown organically over **8 years** — 40+ screens with overlapping functions. I shadow-walked two port operators for half a day each to identify the critical path.',
+      items: [
+        { heading: 'Container status lookup', subheading: 'Done **60+ times per day** per user — the single highest-frequency task in the system.' },
+        { heading: '3 different paths to the same booking form', subheading: 'Inconsistent navigation created confusion and slowed every task down.' },
+        { heading: 'Print workflows were completely broken', subheading: 'On modern browsers, the most requested output format simply didn\'t work.' },
       ],
     },
     whatIDid: {
       title: 'Rapid Design & Implementation',
       description:
-        'Designed in Figma with auto-layout from the start so handoff was instant. Worked directly with the dev team in the same Figma file, annotating states and edge cases inline.',
+        'Designed in Figma with **auto-layout from the start** so handoff was instant. Worked directly with the dev team in the same Figma file, annotating states and edge cases inline.',
       keyTakeaways: [
         'Figma → dev in the same file, zero handoff doc',
         'Built a 12-component mini design system in 2 days',
@@ -53,7 +53,7 @@ export const placeholderProjects: Project[] = [
     whereItStands: {
       title: 'Live in Production',
       description:
-        'The redesigned TCS interface went live on day 7 and is now used daily by port operators across 2 terminals. First-time task completion improved by 38% in usability testing run post-launch.',
+        'The redesigned TCS interface went live on day 7 and is now used daily by **port operators across 2 terminals**. First-time task completion improved by 38% in usability testing run post-launch.',
       keyTakeaways: [
         '38% improvement in first-time task completion',
         'Used across 2 active port terminals',
@@ -69,6 +69,8 @@ export const placeholderProjects: Project[] = [
     slug: 'wms',
     title: 'Designed for Hands in Gloves, Not on a Trackpad',
     subtitle: 'A warehouse management system built for the physical realities of factory floors',
+    overview:
+      'WMS is a **warehouse management application** used across manufacturing floors by **forklift operators, quality inspectors, liner, and gate roles**. It integrates with N4 to manage job data, keeping day-to-day warehouse operations **efficient and traceable**.',
     comicImages: [
       '/illustrations/comic-wms-1.png',
       '/illustrations/comic-wms-2.png',
@@ -77,7 +79,7 @@ export const placeholderProjects: Project[] = [
     vertical: 'Manufacturing',
     duration: '6 weeks',
     scope:
-      'WMS is a warehouse management app used across manufacturing floors — forklift operators, quality inspectors, liner, and gate roles all work through it, pulling jobs and data from N4 to keep the unit\'s workflow moving and documented.',
+      'Make the screens look better :p. In practice, it came with a **real constraint**: the existing product had already been demoed, without any design input. Whatever changed **couldn\'t ask developers for a literal revamp**, and it **couldn\'t make the thing people had already seen feel like a different product**.',
     comic: {
       title: 'Gloves, Screens & Forklifts',
       description: 'Designing touch targets when your users are wearing gloves.',
@@ -88,40 +90,29 @@ export const placeholderProjects: Project[] = [
       ],
     },
     approach: {
-      title: 'Hardware-First Design Thinking',
+      title: 'Audit',
       description:
-        'Before wireframing anything, I spent two days on the warehouse floor. Operators wore gloves. Devices were ruggedized Android tablets with cracked screens. Sunlight washed out displays. Every design decision had to survive those conditions.',
-      keyTakeaways: ['Min 64px touch targets throughout', 'High contrast mode default', 'Offline-first task queue for dead zones'],
+        'Before deciding anything, **we needed to understand what we were actually looking at**. I audited the application, and the developer walked me through the existing flow, screen by screen — I asked about the reasoning behind past decisions, what data we\'d actually be receiving, and what events triggered which API calls. **Almost every login followed the same flow**, with a few exceptions — some data available for one, missing for another.',
     },
     discovery: {
-      title: 'Floor-Level Research',
+      title: 'Discovery',
       description:
-        'Contextual inquiry on the warehouse floor revealed that operators were using workarounds — paper checklists alongside the digital system — because the app couldn\'t handle their real workflow sequencing.',
-      keyTakeaways: [
-        'Paper-digital hybrid was the actual workflow',
-        'N4 integration was the single biggest friction point',
-        'Role switching mid-shift was common and unaccounted for',
+        '',
+      items: [
+        { heading: 'Inconsistent visual language', subheading: 'The same information, styled differently on every screen.' },
+        { heading: 'Not built for the edge cases', subheading: 'What worked for a clean example broke under real data.' },
+        { heading: 'Decisions made screen by screen, not as a system', subheading: 'No shared thread holding it together.' },
+        { heading: 'Questionable flows and component usage', subheading: 'Some choices raised questions with no clean answer.' },
       ],
     },
     whatIDid: {
-      title: 'Role-Based Interface System',
+      title: 'What I Did',
       description:
-        'Designed separate task views for each of the 4 roles while keeping a shared component system. Built a role-switcher flow and prioritized the job card as the primary unit of interaction.',
-      keyTakeaways: [
-        '4 distinct role views, 1 shared component set',
-        'Job card redesigned as scannable at 2m distance',
-        'Integrated N4 status sync with visible data-freshness indicator',
-      ],
+        '[Screenshots with sticky-note annotations — each narrating a specific "why this, not that" decision]',
     },
     whereItStands: {
-      title: 'Deployed Across the Floor',
-      description:
-        'The WMS redesign is now active across the full manufacturing floor. The paper-backup workflow was retired within 2 weeks of launch. Supervisor-reported error rate dropped significantly.',
-      keyTakeaways: [
-        'Paper backup workflow retired in 2 weeks',
-        'Active across full manufacturing floor',
-        'Error rate dropped — exact figure under NDA',
-      ],
+      title: 'Where It Stands',
+      description: 'Let it be open right now we will fill it later',
     },
     images: [],
     tags: ['Manufacturing', 'WMS', 'Touch-First', 'Field Research'],
@@ -153,23 +144,23 @@ export const placeholderProjects: Project[] = [
     approach: {
       title: 'Design Audit as Product Audit',
       description:
-        'Before designing anything new, I mapped the existing invoice flow step by step. During that mapping, an inconsistency in how GST was being rounded surfaced — something that slipped past QA.',
+        'Before designing anything new, I mapped the existing invoice flow step by step. During that mapping, **an inconsistency in how GST was being rounded surfaced** — something that slipped past QA.',
       keyTakeaways: ['Full flow mapping before first wireframe', 'Edge-case documentation as part of discovery', 'Cross-functional loop with engineering on logic issues'],
     },
     discovery: {
       title: 'The GST Rounding Bug',
       description:
-        'When GST was applied to line items with certain decimal values, the sum displayed in the UI was correct but the amount stored was off by 0.01–0.50 per invoice. For high-volume users, this accumulated into significant discrepancies.',
-      keyTakeaways: [
-        'Bug affected ~12% of invoices above ₹1L value',
-        'Root cause: float precision in the calculation layer',
-        'Neither UX nor QA team had a test case covering this edge',
+        'When GST was applied to line items with certain decimal values, the sum displayed in the UI was correct but **the amount stored was off by 0.01–0.50 per invoice**. For high-volume users, this accumulated into significant discrepancies.',
+      items: [
+        { heading: 'Bug affected ~12% of invoices above ₹1L value', subheading: '**High-value invoices** were the most exposed — exactly the ones where accuracy mattered most.' },
+        { heading: 'Root cause: float precision in the calculation layer', subheading: 'A rounding shortcut introduced years ago that **compounded silently over time**.' },
+        { heading: 'Neither UX nor QA had a test case for this', subheading: 'The edge case lived in a **gap between design and engineering** — no one owned it.' },
       ],
     },
     whatIDid: {
       title: 'Dual Track — Fix & Redesign',
       description:
-        'Ran two parallel workstreams: worked with the backend team to validate the bug and define the fix, while continuing the UI redesign. Designed a new invoice builder with inline calculation transparency so users could always verify totals.',
+        'Ran **two parallel workstreams**: worked with the backend team to validate the bug and define the fix, while continuing the UI redesign. Designed a new invoice builder with inline calculation transparency so users could always verify totals.',
       keyTakeaways: [
         'Inline calculation breakdown added to invoice builder',
         'Redesigned GST tier selector with real-time preview',
@@ -179,7 +170,7 @@ export const placeholderProjects: Project[] = [
     whereItStands: {
       title: 'Bug Fixed, UX Shipped',
       description:
-        'The logic bug was patched in the same release as the redesign. The new invoice builder reduced invoice creation time by 40% in follow-up testing. The team now runs edge-case audits as part of their design review process.',
+        'The logic bug was patched in the same release as the redesign. The new invoice builder **reduced invoice creation time by 40%** in follow-up testing. The team now runs edge-case audits as part of their design review process.',
       keyTakeaways: [
         '40% faster invoice creation in follow-up testing',
         'Logic bug patched and verified across all invoice types',
@@ -216,23 +207,23 @@ export const placeholderProjects: Project[] = [
     approach: {
       title: 'Metric Prioritisation Before Design',
       description:
-        'Ran structured observation sessions with 6 port planners to understand which KPIs actually influenced decisions vs which were reported for compliance. The gap was striking.',
+        'Ran structured observation sessions with **6 port planners** to understand which KPIs actually influenced decisions vs which were reported for compliance. The gap was striking.',
       keyTakeaways: ['Decision-metric mapping exercise with planners', 'Separated operational KPIs from compliance KPIs', 'Progressive disclosure for rarely-used data'],
     },
     discovery: {
       title: 'The 3-KPI Insight',
       description:
-        'Across 6 observation sessions, 3 KPIs — berth utilisation, crane productivity, and yard density — accounted for over 90% of mid-session decisions. The remaining 147 were referenced for weekly reporting only.',
-      keyTakeaways: [
-        '3 KPIs drove 90% of real-time decisions',
-        '147 KPIs were weekly-report-only metrics',
-        'Alert thresholds were set incorrectly on 40% of tracked metrics',
+        'Across 6 observation sessions, **3 KPIs — berth utilisation, crane productivity, and yard density** — accounted for over 90% of mid-session decisions. The remaining 147 were referenced for weekly reporting only.',
+      items: [
+        { heading: '3 KPIs drove 90% of real-time decisions', subheading: '**Berth utilisation, crane productivity, yard density** — every operational call traced back to one of these.' },
+        { heading: '147 KPIs were weekly-report-only metrics', subheading: 'Important for compliance, but **never used to make live operational choices**.' },
+        { heading: 'Alert thresholds were misconfigured on 40% of metrics', subheading: '**False alarms had trained planners to ignore alerts** — a design trust problem.' },
       ],
     },
     whatIDid: {
       title: 'Layered Dashboard Architecture',
       description:
-        'Redesigned the dashboard around a 3-tier architecture: a command view (3 primary KPIs always visible), an operational view (12 supporting metrics), and a reporting layer (all 150 KPIs available on export). Each layer had a distinct visual weight.',
+        'Redesigned the dashboard around a **3-tier architecture**: a command view (3 primary KPIs always visible), an operational view (12 supporting metrics), and a reporting layer (all 150 KPIs available on export). Each layer had a distinct visual weight.',
       keyTakeaways: [
         '3-tier command / operational / reporting architecture',
         'Visual hierarchy by decision-relevance, not alphabetical order',
@@ -242,7 +233,7 @@ export const placeholderProjects: Project[] = [
     whereItStands: {
       title: 'Adopted in Live Terminals',
       description:
-        'The redesigned Port Emulator dashboard is now in use at 3 terminals. Planners report spending significantly less time orienting before making operational calls. The compliance layer remains fully intact for auditors.',
+        'The redesigned Port Emulator dashboard is now in use at **3 terminals**. Planners report spending significantly less time orienting before making operational calls. The compliance layer remains fully intact for auditors.',
       keyTakeaways: [
         'Deployed in 3 active port terminals',
         'Planner on-screen orientation time reduced',
@@ -279,23 +270,23 @@ export const placeholderProjects: Project[] = [
     approach: {
       title: 'Workaround as Design Signal',
       description:
-        'When users build their own system outside the product, that\'s not a behaviour problem — it\'s a product gap. I documented the WhatsApp workflow in detail and reverse-engineered what R1 needed to do to replace it.',
+        'When users build their own system outside the product, **that\'s not a behaviour problem — it\'s a product gap**. I documented the WhatsApp workflow in detail and reverse-engineered what R1 needed to do to replace it.',
       keyTakeaways: ['Workaround documentation as discovery output', 'Feature gap mapped from observed user behaviour', 'Cross-store visibility as primary design goal'],
     },
     discovery: {
       title: 'The WhatsApp Workflow',
       description:
-        'Store managers were screenshotting the inventory screen, posting it in a WhatsApp group with other managers, and manually coordinating stock transfers via chat. This happened multiple times per day.',
-      keyTakeaways: [
-        '4–6 manual coordination events per store per day',
-        'Stock transfer decisions made entirely outside R1',
-        'The app had no awareness that cross-store coordination was happening',
+        'Store managers were **screenshotting the inventory screen, posting it in a WhatsApp group**, and manually coordinating stock transfers via chat. This happened multiple times per day.',
+      items: [
+        { heading: '4–6 manual coordination events per store per day', subheading: 'Every one of those was a **moment the product had failed** to support the user.' },
+        { heading: 'Stock transfer decisions made entirely outside R1', subheading: 'The app had **no visibility into its own most critical workflow**.' },
+        { heading: 'No awareness of cross-store coordination', subheading: 'R1 was tracking inventory — but **completely blind to how stores were actually managing it**.' },
       ],
     },
     whatIDid: {
       title: 'Cross-Store Visibility Feature',
       description:
-        'Designed a cross-store stock view that aggregated inventory across all stores in a cluster, allowed managers to request transfers in-app, and notified the relevant store manager with a single tap.',
+        'Designed a **cross-store stock view** that aggregated inventory across all stores in a cluster, allowed managers to request transfers in-app, and notified the relevant store manager with a single tap.',
       keyTakeaways: [
         'Cross-store stock aggregation view',
         'In-app stock transfer request with 1-tap approval',
@@ -305,7 +296,7 @@ export const placeholderProjects: Project[] = [
     whereItStands: {
       title: 'WhatsApp Group Retired',
       description:
-        'Within 3 weeks of launch, the store manager WhatsApp coordination group went quiet. All cross-store coordination moved into R1. Transfer approval time dropped from hours to minutes.',
+        'Within **3 weeks of launch**, the store manager WhatsApp coordination group went quiet. All cross-store coordination moved into R1. Transfer approval time dropped from hours to minutes.',
       keyTakeaways: [
         'WhatsApp coordination group retired within 3 weeks',
         'Transfer approval time: hours → minutes',
@@ -342,23 +333,23 @@ export const placeholderProjects: Project[] = [
     approach: {
       title: 'What I Did — And What I Missed',
       description:
-        'I optimised the Tide onboarding for completion rate. Steps reduced, friction removed, drop-offs addressed. The numbers improved. What I missed was that completion didn\'t mean comprehension — users were completing without feeling confident in what they\'d signed up for.',
+        'I optimised the Tide onboarding for **completion rate**. Steps reduced, friction removed, drop-offs addressed. The numbers improved. What I missed was that **completion didn\'t mean comprehension** — users were completing without feeling confident in what they\'d signed up for.',
       keyTakeaways: ['Completion rate ≠ confidence rate', 'Should have measured post-onboarding return visits', 'Needed a "what happens next" moment in the flow'],
     },
     discovery: {
       title: 'The Research I Should Have Done',
       description:
-        'I did standard drop-off analysis and A/B testing on CTA copy. What I didn\'t do was follow users past the onboarding into their first 7 days of usage — which would have revealed the confidence gap immediately.',
-      keyTakeaways: [
-        'Drop-off analysis only shows where people leave, not why',
-        'Longitudinal post-onboarding tracking was missing',
-        'The "day 3 return" metric would have changed everything',
+        'I did standard drop-off analysis and A/B testing on CTA copy. What I didn\'t do was **follow users past the onboarding into their first 7 days** — which would have revealed the confidence gap immediately.',
+      items: [
+        { heading: 'Drop-off analysis shows where, not why', subheading: '**Exit points without exit intent** — I knew people left, but not what they were thinking.' },
+        { heading: 'Longitudinal post-onboarding tracking was missing', subheading: 'No view into **what happened after the checkmark appeared**.' },
+        { heading: 'The "day 3 return" metric would have changed everything', subheading: 'Users who returned within 3 days were engaged — **the ones who didn\'t were the real signal**.' },
       ],
     },
     whatIDid: {
       title: 'Onboarding Redesign',
       description:
-        'Reduced the KYC flow from 14 steps to 9, rewrote all microcopy for plain English, and added a progress arc with time estimates. Drop-off rate on the KYC step fell by 22%.',
+        'Reduced the KYC flow from **14 steps to 9**, rewrote all microcopy for plain English, and added a progress arc with time estimates. Drop-off rate on the KYC step fell by 22%.',
       keyTakeaways: [
         '14-step KYC flow reduced to 9 steps',
         '22% drop-off reduction on the KYC step',
@@ -368,7 +359,7 @@ export const placeholderProjects: Project[] = [
     whereItStands: {
       title: 'Shipped — And Still Learning From It',
       description:
-        'The redesign is live. The completion metric improved. But the real value of this project was what I learned in the retrospective — that product design success requires longer measurement windows than most sprint cycles allow.',
+        'The redesign is live. The completion metric improved. But the real value of this project was what I learned in the retrospective — that **product design success requires longer measurement windows** than most sprint cycles allow.',
       keyTakeaways: [
         'Live in production with improved completion metrics',
         'Retrospective surfaced 3 methodological gaps',

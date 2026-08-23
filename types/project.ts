@@ -11,9 +11,19 @@ export interface ProjectComic {
   frames: ProjectComicFrame[];
 }
 
+export interface ProjectSectionItem {
+  heading: string;
+  subheading: string;
+  /** Optional screenshot/image shown below this item */
+  image?: string;
+}
+
 export interface ProjectSectionDetail {
   title: string;
   description: string;
+  /** Numbered list with heading + subheading — replaces keyTakeaways */
+  items?: ProjectSectionItem[];
+  /** Legacy bullet list — kept for backward compatibility */
   keyTakeaways?: string[];
 }
 
@@ -22,6 +32,8 @@ export interface Project {
   slug: string;
   title: string;
   subtitle: string;
+  /** Detailed paragraph describing the project overview */
+  overview?: string;
   /** Three image URLs used in the comic strip hero (panels 1–3) */
   comicImages: [string, string, string];
   comic?: ProjectComic;

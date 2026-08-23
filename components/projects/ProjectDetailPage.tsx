@@ -9,6 +9,17 @@ import { ProjectDetailNav } from './ProjectDetailNav';
 import { MobileNavFAB } from './MobileNavFAB';
 import { gsap, initGsap } from '@/animations/gsap';
 
+/* ─── Bold text parser (renders as soft medium emphasis) ─── */
+function parseBold(text: string): React.ReactNode[] {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <span key={i} className="font-medium text-[#0f172a]">{part.slice(2, -2)}</span>;
+    }
+    return part;
+  });
+}
+
 interface ProjectDetailPageProps {
   project: Project;
 }
@@ -35,11 +46,40 @@ const MetaCell: React.FC<{ label: string; value: string }> = ({ label, value }) 
   </div>
 );
 
+/* ─── Numbered item (heading + subheading + optional image) ─── */
+const NumberedItem: React.FC<{ index: number; heading: string; subheading: string; image?: string }> = ({
+  index,
+  heading,
+  subheading,
+  image,
+}) => (
+  <li className="space-y-4">
+    <div className="flex gap-4 items-start">
+      <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#0f172a] text-white text-[10px] font-bold flex items-center justify-center mt-0.5">
+        {index}
+      </span>
+      <div>
+        <p className="text-sm font-medium text-[#0f172a] leading-snug">{parseBold(heading)}</p>
+        <p className="text-sm text-[#64748b] leading-relaxed mt-0.5">{parseBold(subheading)}</p>
+      </div>
+    </div>
+    {image && (
+      <div className="ml-10">
+        <img
+          src={image}
+          alt={heading}
+          className="w-full rounded-xl border border-[#e2e8f0] shadow-sm object-cover"
+        />
+      </div>
+    )}
+  </li>
+);
+
 /* ─── Key takeaway ─── */
 const Takeaway: React.FC<{ text: string }> = ({ text }) => (
   <li className="flex items-start gap-3 text-sm text-[#334155]">
     <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#0f172a] flex-shrink-0" />
-    {text}
+    {parseBold(text)}
   </li>
 );
 
@@ -141,8 +181,8 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
 
             {/* ── Overview ───────────────────────────────────────── */}
             <DetailSection id="overview" title="Overview">
-              <p className="text-base text-[#475569] leading-relaxed mb-8 max-w-2xl">
-                {project.subtitle}
+              <p className="text-sm text-[#475569] leading-relaxed mb-6 max-w-2xl whitespace-pre-line">
+                {parseBold(project.overview || project.subtitle)}
               </p>
 
               {/* Meta grid */}
@@ -157,23 +197,18 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
                 <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748b] mb-2">
                   Scope
                 </p>
-                <p className="text-sm text-[#334155] leading-relaxed">{project.scope}</p>
+                <p className="text-sm text-[#334155] leading-relaxed whitespace-pre-line">{parseBold(project.scope)}</p>
               </div>
             </DetailSection>
 
-            {/* ── Approach ───────────────────────────────────────── */}
+            {/* ── Approach ─────────────────────────────────────────────────────────────────── */}
             <DetailSection id="approach" title="Approach">
               <h3 className="font-display text-xl font-semibold text-[#0f172a] mb-3">
                 {project.approach.title}
               </h3>
-              <p className="text-sm text-[#475569] leading-relaxed mb-6 max-w-2xl">
-                {project.approach.description}
+              <p className="text-sm text-[#475569] leading-relaxed mb-6 max-w-2xl whitespace-pre-line">
+                {parseBold(project.approach.description)}
               </p>
-              {project.approach.keyTakeaways && (
-                <ul className="space-y-2.5">
-                  {project.approach.keyTakeaways.map((t) => <Takeaway key={t} text={t} />)}
-                </ul>
-              )}
             </DetailSection>
 
             {/* ── Discovery ──────────────────────────────────────── */}
@@ -181,44 +216,46 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
               <h3 className="font-display text-xl font-semibold text-[#0f172a] mb-3">
                 {project.discovery.title}
               </h3>
-              <p className="text-sm text-[#475569] leading-relaxed mb-6 max-w-2xl">
-                {project.discovery.description}
+              <p className="text-sm text-[#475569] leading-relaxed mb-6 max-w-2xl whitespace-pre-line">
+                {parseBold(project.discovery.description)}
               </p>
-              {project.discovery.keyTakeaways && (
+              {project.discovery.items ? (
+                <ol className="space-y-8">
+                  {project.discovery.items.map((item, i) => (
+                    <NumberedItem
+                      key={i}
+                      index={i + 1}
+                      heading={item.heading}
+                      subheading={item.subheading}
+                      image={item.image}
+                    />
+                  ))}
+                </ol>
+              ) : project.discovery.keyTakeaways ? (
                 <ul className="space-y-2.5">
                   {project.discovery.keyTakeaways.map((t) => <Takeaway key={t} text={t} />)}
                 </ul>
-              )}
+              ) : null}
             </DetailSection>
 
-            {/* ── What I Did ─────────────────────────────────────── */}
+            {/* ── What I Did ─────────────────────────────────────────────────────────────── */}
             <DetailSection id="what-i-did" title="What I Did">
               <h3 className="font-display text-xl font-semibold text-[#0f172a] mb-3">
                 {project.whatIDid.title}
               </h3>
-              <p className="text-sm text-[#475569] leading-relaxed mb-6 max-w-2xl">
-                {project.whatIDid.description}
+              <p className="text-sm text-[#475569] leading-relaxed max-w-2xl whitespace-pre-line">
+                {parseBold(project.whatIDid.description)}
               </p>
-              {project.whatIDid.keyTakeaways && (
-                <ul className="space-y-2.5">
-                  {project.whatIDid.keyTakeaways.map((t) => <Takeaway key={t} text={t} />)}
-                </ul>
-              )}
             </DetailSection>
 
-            {/* ── Where it Stands ────────────────────────────────── */}
+            {/* ── Where it Stands ────────────────────────────────────────────────────────── */}
             <DetailSection id="where-it-stands" title="Where it Stands">
               <h3 className="font-display text-xl font-semibold text-[#0f172a] mb-3">
                 {project.whereItStands.title}
               </h3>
-              <p className="text-sm text-[#475569] leading-relaxed mb-6 max-w-2xl">
-                {project.whereItStands.description}
+              <p className="text-sm text-[#475569] leading-relaxed max-w-2xl whitespace-pre-line">
+                {parseBold(project.whereItStands.description)}
               </p>
-              {project.whereItStands.keyTakeaways && (
-                <ul className="space-y-2.5">
-                  {project.whereItStands.keyTakeaways.map((t) => <Takeaway key={t} text={t} />)}
-                </ul>
-              )}
             </DetailSection>
 
           </main>
