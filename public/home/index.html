@@ -13,28 +13,19 @@
 html,body{margin:0;background:#0a2a8a;color:#fff;font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
 canvas{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block;touch-action:pan-y}
 #track{height:2100vh;pointer-events:none}
-.hud{position:fixed;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
-.hud>*{pointer-events:auto}
-.hud button{font:600 14px system-ui,sans-serif;border:1px solid rgba(255,255,255,.3);background:rgba(16,10,44,.78);color:#fff;border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer}
-.hud button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.hud p{margin:0;background:rgba(16,10,44,.78);border-radius:8px;padding:11px 14px;font-variant-numeric:tabular-nums}
 .loading{position:fixed;inset:0;display:grid;place-items:center;font-weight:600}
 .words{position:fixed;left:0;right:0;text-align:center;padding:0 16px;pointer-events:none;font-family:'Bricolage Grotesque',system-ui,sans-serif;text-shadow:0 3px 14px rgba(10,30,110,.45)}
 #hero{top:clamp(20px,5vh,56px)}#hero p{margin:0;font-weight:600;font-size:clamp(20px,2vw,30px)}#hero p b{color:#ffd34d}
 #hero ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 18px;padding:0}#hero li{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
 #hero h1{margin:0;font-weight:800;font-stretch:87.5%;font-size:clamp(46px,min(6.4vw,12.5vh),120px);line-height:.92;letter-spacing:-.035em}
-#projects a{position:fixed;left:50%;bottom:clamp(20px,5vh,48px);translate:-50% 0;display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:#ffc531;color:#170f2b;font:600 16px system-ui,sans-serif;text-decoration:none;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
-#projects a.on{opacity:1;pointer-events:auto}#projects a:hover{background:#ffd76e}#projects a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#projects a{position:fixed;left:50%;bottom:clamp(20px,5vh,48px);translate:-50% 0;display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:#ffc531;color:#170f2b;font:600 16px system-ui,sans-serif;text-decoration:none;white-space:nowrap;opacity:0;pointer-events:none}
+#projects a:focus-visible{opacity:1;pointer-events:auto;outline:3px solid #fff;outline-offset:3px}
 </style>
 </head>
 <body>
 <div class="loading" id="loading">Loading the scene…</div>
 <canvas id="gl" aria-label="A wooden ladder in a golden-hour field. Scrolling takes the camera down through a layer of soil into an underground room, past six project folders, to a desk."></canvas>
 <div class="words" id="hero"><p><b>Avinash</b> here</p><ul><li>Product Designer</li><li>Design Engineer</li><li>Aspiring Product Manager</li></ul><h1>I don’t just<br>scratch the surface</h1></div>
-<div class="hud" id="hud">
-  <button type="button" id="b-rise">Replay sunrise</button>
-  <p id="stat">Scroll to go underground</p>
-</div>
 <nav id="projects" aria-label="Projects">
   <a href="/projects/tcs">Open TCS</a>
   <a href="/projects/wms">Open WMS</a>
@@ -220,10 +211,6 @@ const dome = new THREE.Mesh(new THREE.SphereGeometry(900, 24, 16), new THREE.Sha
       vec2 s = q - vec2(uSX, uSun); float r = length(s), a = atan(s.x, s.y);
       float brush = n(vec2(a * 3.2, r * 9.)) * .6 + n(q * vec2(16., 26.)) * .4, low = 1. - smoothstep(.0, .42, q.y);      // the glow is painted: wide lilac, then peach, then hot orange hugging the horizon
       c = mix(c, vec3(.74, .50, .86), clamp(exp(-r * 3.9) * (.85 + .5 * brush), 0., 1.) * .85 * day); c = mix(c, vec3(1., .62, .46), clamp(exp(-r * 6.4) * (1.1 + .7 * brush) * (.55 + .6 * low), 0., 1.) * day); c = mix(c, vec3(1., .74, .30), clamp(exp(-(r - .075) * 12.5) * (.85 + .35 * brush), 0., 1.) * day);
-      float up = smoothstep(.0, .05, q.y), pen = 0.;                                                       // drawn round the sun like a compass: broken arcs, small ticks and one fine upright line
-      for (int i = 0; i < 4; i++) { float R = i == 0 ? .104 : i == 1 ? .134 : i == 2 ? .186 : .192, br = smoothstep(.34, .60, n(vec2(a * 1.7 + float(i / 3) * 3. + float(i) * 5., 3.))), wob = (n(vec2(a * 7., float(i))) - .5) * .0022; pen += (1. - smoothstep(.0007, .0021, abs(r - R + wob))) * br * (i > 1 ? .8 : .95); }
-      float tick = abs(fract(a * 7.64) - .5); pen += (1. - smoothstep(.0, .012, .5 - tick)) * step(.186, r) * step(r, .197) * .7; pen += (1. - smoothstep(.0005, .0016, abs(s.x))) * step(.08, s.y) * (1. - smoothstep(.10, .27, s.y)) * .75;
-      pen += (1. - smoothstep(.0006, .002, abs(abs(a) - .72) * r)) * smoothstep(.08, .1, r) * (1. - smoothstep(.13, .20, r)) * .35; c = mix(c, vec3(1., .84, .48), min(1., pen) * .62 * day * up);
       c = mix(c, mix(vec3(1., .84, .30), vec3(1., .95, .56), smoothstep(-.07, .06, s.y)), 1. - smoothstep(.0755, .0775, r));
       gl_FragColor = vec4(L(min(c, 1.)), 1.); }` }));
 dome.renderOrder = 10;    /* last, so only the sky you can see is painted */ dome.frustumCulled = false; above.add(dome);
@@ -299,12 +286,12 @@ const makeFiles = () => PROJECTS.forEach((p) => { const f = new THREE.Group(), h
   f.visible = false; cards.add(f); });
 const F = V(0, 0, 0), RT = V(0, 0, 0), UP = V(0, 0, 0), slot = new THREE.Object3D(), flat = new THREE.Quaternion(), A0 = V(0, 0, 0), A1 = V(0, 0, 0);
 // Everything here is set by the scroll position alone, never by a clock, so nothing can lag behind a fast scroll or play over the ladder.
-// p .583-.76: the moment the ladder is behind the camera, the folders fly in close behind one another on one curve. .80-1: six projects, each with a rest. 1-1.3: on to the desk, while they come from behind the visitor, out of sight, fly home and lie down
+// p .55-.73: just before the camera passes the ladder, the folders lift off the desk and fly in close behind one another on one curve. .80-1: six projects, each with a rest. 1-1.3: on to the desk, while they come from behind the visitor, out of sight, fly home and lie down
 // a: side they land from, bend: how far the curve goes round, r: how wide, near: how close it passes the camera, ax: the axis they turn on. hit.js in ../blender checks that none touch
 const act = { on: 0, now: 0, out: [0, 0, 0, 0, 0, 0], wide: { a: .12, bend: 2.99, r: 1.52, near: .49, ax: V(.44, .89, .08).normalize(), spin: -1 }, thin: { a: .3, bend: 2.6, r: 1.2, near: .6, ax: V(.25, 1, .2).normalize(), spin: -1 }, back: { a: .25, bend: 2.88, r: 1.54, near: .55, ax: V(.49, .84, .22).normalize(), spin: 1 }, backThin: { a: .3, bend: 2.6, r: 1.2, near: .6, ax: V(.25, 1, .2).normalize(), spin: -1 } };
 const GAP = .15, AIR = 1.65, FLY = GAP * 5 + AIR, spring = (x, k = 1.15) => 1 + (k + 1) * (x - 1) ** 3 + k * (x - 1) ** 2;
 function play(p) {
-  act.home = p > 1.04; act.on = act.home ? 1 - clamp01((p - 1.045) / .19) : clamp01((p - .583) / .177);
+  act.home = p > 1.04; act.on = act.home ? 1 - clamp01((p - 1.045) / .19) : clamp01((p - .55) / .177);
   const s = clamp01((p - .80) / .20) * 6, i = Math.min(5, Math.floor(s)), f = s - i; act.now = i < 5 ? i + sm(.62, 1, f) : 5 + sm(1.0, 1.04, p);         // the last one leaves the same way as the others
   for (let n = 0; n < 6; n++) act.out[n] = n === i && p >= .80 && p <= 1 ? sm(.02, .30, f) * (1 - sm(i < 5 ? .52 : .74, i < 5 ? .70 : .98, f)) : 0;
 }
@@ -402,8 +389,8 @@ const rayRT = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false }), rays = 
       for (int i = 0; i < 30; i++) { float q = (float(i) + j) / 30. * len, g = exp(-q * 5.); s += step(.99999, texture2D(tD, uS + dir * q / A).r) * g; w += g; } s /= w;
       // beams: three sheets of light turning against each other; each one swells and fades on its own
       float b1 = n(dir * 4.5 + vec2(uT * .16, -uT * .11)), b2 = n(dir * 10. + vec2(-uT * .30, uT * .22) + 9.), b3 = n(dir * 23. + vec2(uT * .55, uT * .42) + 31.);
-      float beam = smoothstep(.30, .85, b1 * .45 + b2 * .38 + b3 * .22), reach = 1.5 + .5 * b1, pulse = 1. + .07 * sin(uT * 1.3) + .04 * sin(uT * 3.1);
-      float shaft = s * beam * exp(-r * 2.3 / reach) * smoothstep(.05, .20, r) * .14, halo = s * exp(-r * 6.5 / pulse) * .30 + exp(-r * 17.) * .28 * pulse;
+      float beam = smoothstep(.30, .85, b1 * .45 + b2 * .38 + b3 * .22), reach = 1.5 + .5 * b1, pulse = 1. + .12 * sin(uT * .9) + .05 * sin(uT * 2.1);
+      float shaft = s * beam * exp(-r * 2.3 / reach) * smoothstep(.05, .20, r) * .30, halo = s * exp(-r * 6.5 / pulse) * .30 + exp(-r * 17.) * .28 * pulse;
       gl_FragColor = vec4(shaft * uPow, halo * uPow, 0., 1.); }` });
 const rayScene = new THREE.Scene(); { const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), rays); q.frustumCulled = false; rayScene.add(q); }
 const postScene = new THREE.Scene(), flatCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); { const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post); q.frustumCulled = false; postScene.add(q); }
@@ -426,13 +413,13 @@ function placeCamera(p) {
   // focus: the ladder, then the soil, then the project files; everything deeper in the room stays soft
   const u = post.uniforms, rack = sm(.42, -.14, y), f1 = 1 / THREE.MathUtils.lerp(1 / 9.6, 1 / 1.75, rack), f2 = THREE.MathUtils.lerp(f1, 9.6, sm(-3, -4.6, y)); u.uF.value = THREE.MathUtils.lerp(f2, camera.aspect < .8 ? 4.7 : 4.25, sm(.44, .60, p)); if (home) u.uF.value = THREE.MathUtils.lerp(u.uF.value, z + 34, sm(.25, .85, home)); u.uDeep.value = Math.max(sm(.46, .64, p), .7 * rack * (1 - sm(-1.6, -2.2, y))); u.uNear.value = above.visible ? 1 : 0; u.uMis.value = .12 + .16 * sm(-2.2, -4, y) * (1 - sm(.46, .52, p));
   inks.forEach((m) => m.visible = state.ink && z > -2.5);
-  play(p); files(p); const say = (id, o) => { const e = $(id); e.style.opacity = o; e.style.visibility = o > .01 ? 'visible' : 'hidden'; }; say('hero', 1 - sm(.015, .075, p)); say('hud', 1 - sm(.12, .2, p)); here(p);
+  play(p); files(p); const say = (id, o) => { const e = $(id); e.style.opacity = o; e.style.visibility = o > .01 ? 'visible' : 'hidden'; }; say('hero', 1 - sm(.015, .075, p)); here(p);
   return y;
 }
 
-/* ── Ways into the projects: click a folder, or use the button under it ─────── */
+/* ── Ways into the projects: click a folder. The links are only seen when moving with the Tab key ─────── */
 const links = [...document.querySelectorAll('#projects a')], ray = new THREE.Raycaster(), at = new THREE.Vector2(); let pNow = 0;
-function here(p) { pNow = p; const i = p >= .795 && p <= 1.002 ? Math.min(5, Math.round(act.now)) : -1; links.forEach((a, k) => a.classList.toggle('on', k === i)); }
+function here(p) { pNow = p; }
 const goTo = (i) => scrollTo({ top: span() * unpace(.80 + .20 * (i + .4) / 6), behavior: 'instant' });
 const folderAt = (e) => { if (pNow < .78 || pNow > 1.03) return -1; at.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / tall() * 2); ray.setFromCamera(at, camera); const h = ray.intersectObjects(cards.children.filter((f) => f.visible), true)[0]; if (!h) return -1; let o = h.object; while (o.parent !== cards) o = o.parent; return cards.children.indexOf(o); };
 $('gl').addEventListener('click', (e) => { const i = folderAt(e); if (i < 0) return; if (e.ctrlKey || e.metaKey) open(links[i].href); else location.href = links[i].href; });
@@ -441,8 +428,7 @@ links.forEach((a, i) => a.addEventListener('focus', () => { if (a.matches(':focu
 
 /* ── Controls and loop. Camera is smooth; everything drawn moves on twos ────────── */
 let dirty = true; const state = { ink: true, mis: true, dots: true };
-let gaps = [], before = 0, lastP = -1, tick = -1, rise = null;
-$('b-rise').onclick = () => { rise = performance.now(); scrollTo({ top: 0, behavior: 'instant' }); };
+let gaps = [], before = 0, lastP = -1, tick = -1, sunT = -1, sunTop = .097;
 post.uniforms.tR.value = rayRT.texture; const sunAt = V(0, 0, 0);
 function present() {                                             // sunlight and focus only: cheap enough for every frame, while the scene itself is redrawn on twos
   const day = clamp01((uni.uSun.value + .05) / .11); SUN.uPow.value = above.visible ? day * day : 0;
@@ -457,11 +443,11 @@ function loop(now) {
   if (t12 !== tick) { tick = t12;                                   // drawn things, the rays and the clouds move on twos
     if (!reduce) { uni.uTime.value = now / 1000; if (clouds) clouds.position.x = Math.sin(now / 90000) * 5; dirty = true; }
     const f = reduce ? 0 : 1 + (t12 >> 1) % 4; if (f !== uni.uFrame.value && state.ink) { uni.uFrame.value = f; dirty = true; } }
-  if (rise === null) rise = reduce ? -1e9 : now;
-  const up = clamp01((now - rise) / 5200), s = -.075 + .172 * (1 - (1 - up) ** 3); if (s !== uni.uSun.value) { uni.uSun.value = s; dirty = true; }   // sunrise
+  sunT = reduce ? 1e6 : sunT < 0 ? 0 : sunT + Math.min(now - before, 50);                                   // its own clock: a slow start pauses the sunrise, it never skips it
+  const up = sm(0, 1, clamp01(sunT / 5200) ** .8), s = -.075 + (sunTop + .075) * up; if (s !== uni.uSun.value) { uni.uSun.value = s; dirty = true; }   // sunrise
   // resolution drops only when frames are really being missed during a scroll (GPU timers mislead: an idle chip slows itself down)
   const gap = now - before; before = now; if (p !== lastP && gap < 120) { gaps.push(gap); if (gaps.length === 40) { const m = gaps.sort((a, b) => a - b)[20]; gaps = []; if (m > 24 && quality > .82) { quality -= .09; resize(); } } }
-  SUN.uT.value = reduce ? 0 : (now - rise) / 1000;
+  SUN.uT.value = reduce ? 0 : sunT / 1000;
   if (!dirty && p === lastP) { if (above.visible && !reduce) present(); return; }
   dirty = false; lastP = p; placeCamera(p);
   draw();
@@ -473,7 +459,7 @@ function resize(e) {
   const w = innerWidth, h = tall(); if (e && sized === w + 'x' + h) return; sized = w + 'x' + h; const dpr = Math.max(.8, Math.min(devicePixelRatio || 1, w < 700 ? 2 : 1.5) * quality);
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); uni.uDpr.value = dpr; rt.setSize(Math.round(w * dpr), Math.round(h * dpr)); rayRT.setSize(Math.round(w * dpr / 3), Math.round(h * dpr / 3)); SUN.uAsp.value = w / h; post.uniforms.uPx.value.set(1 / w, 1 / h);
   camera.aspect = w / h; camera.fov = Math.max(50, THREE.MathUtils.radToDeg(2 * Math.atan(1.75 / (w / h) / 9.6))); camera.updateProjectionMatrix(); dirty = true;
-  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect; uni.uSX.value = -Math.atan(Math.min(.30, half * .92)); uni.uIn.value = Math.max(0, .83 - half) * .55 / 2.56; const gs = THREE.MathUtils.clamp(half / .83, .52, 1); lens.children.forEach((m) => { m.position.x = m.userData.d * (Math.min(1.9, half * 1.56) + (m.userData.dx - .27) * gs); m.scale.set(-m.userData.d * m.userData.k * gs, m.userData.k * gs, 1); m.visible = half > .45 || !(m.userData.dx > .1); });
+  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect; const slim = clamp01((.45 - half) / .2); uni.uSX.value = -Math.atan(Math.min(.30, half * (.92 - .40 * slim))); sunTop = .097 + .165 * slim; uni.uIn.value = Math.max(0, .83 - half) * .55 / 2.56; const gs = THREE.MathUtils.clamp(half / .83, .52, 1); lens.children.forEach((m) => { m.position.x = m.userData.d * (Math.min(1.9, half * 1.56) + (m.userData.dx - .27) * gs); m.scale.set(-m.userData.d * m.userData.k * gs, m.userData.k * gs, 1); m.visible = half > .45 || !(m.userData.dx > .1); });
 }
 
 /* ── Start ─────────────────────────────────────────────────────────────────── */
