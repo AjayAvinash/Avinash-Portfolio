@@ -13,7 +13,15 @@
 html,body{margin:0;background:#0a2a8a;color:#fff;font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
 canvas{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block;touch-action:pan-y}
 #track{height:2100vh;pointer-events:none}
-.loading{position:fixed;inset:0;display:grid;place-items:center;font-weight:600}
+/* loading screen: the ladder goes down through the soil as the page arrives */
+#loading{--p:0;position:fixed;inset:0;z-index:5;overflow:hidden;background:linear-gradient(#0d54b8,#1c75d9 30%,#6eb3f2 50%);font-family:'Bricolage Grotesque',system-ui,sans-serif;transition:opacity .6s ease-out}
+#loading.done{opacity:0;pointer-events:none}
+#loading .soil{position:absolute;inset:50% 0 0;background:linear-gradient(#7fae1e 0 6px,#2f5a14 6px 14px,#3a1a12 14px,#1c0d10 45%,#0b0912)}
+#loading svg{position:absolute;left:50%;top:calc(50% - 140px);width:120px;height:400px;translate:-50% 0;overflow:visible}
+#loading .deep{clip-path:inset(0 -10px calc((1 - var(--p)) * 100%) -10px);transition:clip-path .5s cubic-bezier(.22,1,.36,1)}
+#loading p{position:absolute;left:50%;top:calc(50% + 22px + var(--p) * 210px);margin:0 0 0 64px;font-weight:800;font-size:28px;line-height:1;font-variant-numeric:tabular-nums;transition:top .5s cubic-bezier(.22,1,.36,1)}
+@media (max-height:620px){#loading svg,#loading p{zoom:.7}}
+@media (prefers-reduced-motion:reduce){#loading,#loading *{transition:none!important}}
 .words{position:fixed;left:0;right:0;text-align:center;padding:0 16px;pointer-events:none;font-family:'Bricolage Grotesque',system-ui,sans-serif;text-shadow:0 3px 14px rgba(10,30,110,.45)}
 #hero{top:clamp(20px,5vh,56px)}#hero p{margin:0;font-weight:600;font-size:clamp(20px,2vw,30px)}#hero p b{color:#ffd34d}
 #hero ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 18px;padding:0}#hero li{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
@@ -23,7 +31,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block
 </style>
 </head>
 <body>
-<div class="loading" id="loading">Loading the scene…</div>
+<div id="loading" role="progressbar" aria-label="Loading the page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="soil"></div><svg viewBox="-60 0 120 400" aria-hidden="true"><g class="r" style="--k:0"><rect x="-26" y="28" width="52" height="9" fill="#8a470c"/><rect x="-26" y="28" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="28" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="64" width="52" height="9" fill="#8a470c"/><rect x="-26" y="64" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="64" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="100" width="52" height="9" fill="#8a470c"/><rect x="-26" y="100" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="100" width="52" height="1.2" fill="#fff4cf"/></g><rect x="-42" y="8" width="16" height="132" fill="#d28c12"/><rect x="-42" y="8" width="2.4" height="132" fill="#fff4cf"/><rect x="-28.4" y="8" width="2.4" height="132" fill="#d02a9c"/><rect x="-42" y="8" width="16" height="2.4" fill="#fff4cf"/><rect x="26" y="8" width="16" height="132" fill="#d28c12"/><rect x="26" y="8" width="2.4" height="132" fill="#fff4cf"/><rect x="39.6" y="8" width="2.4" height="132" fill="#d02a9c"/><rect x="26" y="8" width="16" height="2.4" fill="#fff4cf"/><g class="deep"><g class="r" style="--k:0"><rect x="-26" y="154" width="52" height="9" fill="#8a470c"/><rect x="-26" y="154" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="154" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="190" width="52" height="9" fill="#8a470c"/><rect x="-26" y="190" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="190" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="226" width="52" height="9" fill="#8a470c"/><rect x="-26" y="226" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="226" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="262" width="52" height="9" fill="#8a470c"/><rect x="-26" y="262" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="262" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="298" width="52" height="9" fill="#8a470c"/><rect x="-26" y="298" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="298" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="334" width="52" height="9" fill="#8a470c"/><rect x="-26" y="334" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="334" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="370" width="52" height="9" fill="#8a470c"/><rect x="-26" y="370" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="370" width="52" height="1.2" fill="#fff4cf"/></g><rect x="-42" y="140" width="16" height="260" fill="#d28c12"/><rect x="-42" y="140" width="2.4" height="260" fill="#fff4cf"/><rect x="-28.4" y="140" width="2.4" height="260" fill="#d02a9c"/><rect x="26" y="140" width="16" height="260" fill="#d28c12"/><rect x="26" y="140" width="2.4" height="260" fill="#fff4cf"/><rect x="39.6" y="140" width="2.4" height="260" fill="#d02a9c"/></g></svg><p><b>0</b>%</p></div>
 <canvas id="gl" aria-label="A wooden ladder in a golden-hour field. Scrolling takes the camera down through a layer of soil into an underground room, past six project folders, to a desk."></canvas>
 <div class="words" id="hero"><p><b>Avinash</b> here</p><ul><li>Product Designer</li><li>Design Engineer</li><li>Aspiring Product Manager</li></ul><h1>I don’t just<br>scratch the surface</h1></div>
 <nav id="projects" aria-label="Projects">
@@ -68,7 +76,10 @@ const shaft = new THREE.PointLight('#ffe0a6', 0, 13, 1.2); shaft.position.set(-.
 scene.add(sun, sky, pink, front, lamp, shaft);
 
 /* ── Models, light and pictures made in Blender ─────────────────────────────── */
-const loader = new THREE.TextureLoader(), again = async (f, n = 4) => { for (;;) try { return await f(); } catch (e) { if (!--n) throw e; await new Promise((q) => setTimeout(q, 500)); } }, load = (u, srgb = true, flip = true) => again(() => new Promise((ok, no) => loader.load(u, (t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.flipY = flip; t.anisotropy = 8; ok(t); }, undefined, no)));
+// the loading screen: every picture that arrives takes the ladder a bit deeper
+const veil = $('loading'), parts = 10 + (location.hash.length > 1 ? 7 : 0); let arrived = 0; const step = () => { if (!veil.isConnected) return; const q = Math.min(1, ++arrived / parts), n = Math.round(q * 100); veil.style.setProperty('--p', q); veil.setAttribute('aria-valuenow', n); veil.querySelector('b').textContent = n; };
+const lift = () => requestAnimationFrame(() => requestAnimationFrame(() => { veil.classList.add('done'); setTimeout(() => veil.remove(), reduce ? 0 : 650); }));
+const loader = new THREE.TextureLoader(), again = async (f, n = 4) => { for (;;) try { return await f(); } catch (e) { if (!--n) throw e; await new Promise((q) => setTimeout(q, 500)); } }, load = (u, srgb = true, flip = true) => again(() => new Promise((ok, no) => loader.load(u, (t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.flipY = flip; t.anisotropy = 8; step(); ok(t); }, undefined, no)));
 const TOP = ['ladder_top', 'hole'], ROOM = ['ladder_low', 'wall', 'floor', 'ceil', 'shaft', 'props', 'frames'], small = innerWidth < 700;
 const T = {}, json = (u) => again(() => fetch(u).then((q) => q.json())), pics = (l) => Promise.all(l.map(async (n) => { T[n] = await load(`b/${small && n !== 'relief' ? 's/' : ''}${n}.webp`, n !== 'relief', !TOP.includes(n) && !ROOM.includes(n)); }));
 // the surface and the soil come first; the room follows while people are still looking at the sunrise
@@ -125,7 +136,7 @@ const flatGeo = (a) => { const g = new THREE.BufferGeometry(); g.setAttribute('p
 const merge = (list) => flatGeo(list.flatMap((g) => [...(g.index ? g.toNonIndexed() : g).attributes.position.array]));
 const add = (geo, mat, parent = scene) => { const m = new THREE.Mesh(geo, mat); parent.add(m); return m; };
 const ladder = new THREE.Group(); ladder.position.z = -7; scene.add(ladder);
-const ladderTop = put('ladder_top', ladder, { day: true, dots: 0, code: 'c = pow(c, vec3(1.05, 1.32, 1.5)) * vec3(1.02, 1., .95);' }), ladderLow = new THREE.Group(); ladder.add(ladderLow); ladderTop.position.z = ladderLow.position.z = 7;
+const ladderTop = put('ladder_top', ladder, { day: true, dots: 0, code: 'c = pow(c, vec3(1.02, 1.12, 1.25));' }), ladderLow = new THREE.Group(); ladder.add(ladderLow); ladderTop.position.z = ladderLow.position.z = 7;
 
 /* ── The surface ───────────────────────────────────────────────────────────── */
 const above = new THREE.Group(), under = new THREE.Group(); scene.add(above, under);
@@ -193,7 +204,7 @@ const leafMat = new THREE.ShaderMaterial({ transparent: true, side: THREE.Double
   const L = [[-2.3, -.5, .8, 1], [2.4, -.45, .78, -1], [-.86, -.35, .34, 1], [.92, -.30, .32, -1], [-3.0, -.2, .7, 1], [3.1, -.2, .7, -1]]; for (let i = 0; i < 16; i++) L.push([R(-3.2, 3.2), R(-.5, -.05), R(.16, .27), R() < .5 ? 1 : -1]);
   const g = new THREE.PlaneGeometry(1.4, 1.1); g.translate(.35, .5, 0); L.sort((a, b) => a[1] - b[1]).forEach(([x, z, k, d]) => { const m = new THREE.Mesh(g, leafMat); m.scale.set(d * k, k, 1); m.position.set(x * (small && k > .6 ? .6 : 1), -.03, z + EDGE); m.renderOrder = 30; above.add(m); });
   // two big clumps growing out of the lawn just behind the cut edge; the lens decides whether they are sharp, like everything else
-  const big = new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, uniforms: { ...uni, uMap: { value: T.leaves } }, vertexShader: leafMat.vertexShader, fragmentShader: `uniform sampler2D uMap; uniform float uSun; varying vec2 vUv; void main(){ vec4 t = texture2D(uMap, vUv); if (t.a < .3) discard; vec3 c = t.rgb * mix(.10, 1.35, smoothstep(.17, .56, vUv.y)) * vec3(1.2, 1.05, .7); gl_FragColor = vec4(mix(c * vec3(.35, .40, .70), c, smoothstep(-.04, .07, uSun)), t.a); }` });
+  const big = new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, uniforms: { ...uni, uMap: { value: T.leaves } }, vertexShader: leafMat.vertexShader, fragmentShader: `uniform sampler2D uMap; uniform float uSun; varying vec2 vUv; void main(){ vec4 t = texture2D(uMap, vUv); if (t.a < .3) discard; vec3 c = t.rgb * mix(.10, 1.75, smoothstep(.17, .56, vUv.y)) * vec3(1.15, 1.05, .9); gl_FragColor = vec4(mix(c * vec3(.35, .40, .70), c, smoothstep(-.04, .07, uSun)), t.a); }` });
   [[-1, 1.74, .05, -.10], [1, 1.60, .02, -.10], [-1, 1.30, .30, -.20], [1, 1.36, .26, -.20]].forEach(([d, k, dx, dz]) => { const m = new THREE.Mesh(g, big); m.scale.set(-d * k, k, 1); m.position.set(d, -.17 * k, EDGE + dz);   // roots below the ground line: lawn, soil and edge grass all cover them
      m.renderOrder = 31; m.userData.d = d; m.userData.dx = dx; m.userData.k = k; lens.add(m); }); above.add(lens); }
 
@@ -206,18 +217,18 @@ const dome = new THREE.Mesh(new THREE.SphereGeometry(900, 24, 16), new THREE.Sha
   fragmentShader: `uniform float uSun, uTime, uSX; varying vec3 vD; ${GL}
     void main(){ vec3 d = normalize(vD); vec2 q = vec2(atan(d.x, -d.z), asin(d.y)); float day = smoothstep(-.05, .07, uSun);
       float t = q.y + (1. - day) * .06, side = smoothstep(-.2, .9, q.x - uSX);                             // sky blue everywhere, paler towards the horizon
-      vec3 c = mix(vec3(.80, .93, 1.), vec3(.53, .82, .99), smoothstep(-.02, .10, t + side * .04)); c = mix(c, vec3(.31, .69, .97), smoothstep(.07, .26, t + side * .06)); c = mix(c, vec3(.16, .55, .92), smoothstep(.22, .50, t)); c = mix(c, vec3(.08, .42, .84), smoothstep(.45, .85, t));
+      vec3 c = mix(vec3(.75, .85, .96), vec3(.43, .70, .95), smoothstep(-.02, .10, t + side * .04)); c = mix(c, vec3(.24, .58, .92), smoothstep(.07, .26, t + side * .06)); c = mix(c, vec3(.11, .46, .85), smoothstep(.22, .50, t)); c = mix(c, vec3(.05, .33, .72), smoothstep(.45, .85, t));
       c += (n(q * vec2(5., 9.) + 4.) - .5) * vec3(.04, .05, .04) * smoothstep(.1, .3, t);
       vec2 s = q - vec2(uSX, uSun); float r = length(s), a = atan(s.x, s.y);
-      float brush = n(vec2(a * 3.2, r * 9.)) * .6 + n(q * vec2(16., 26.)) * .4, low = 1. - smoothstep(.0, .42, q.y);      // the glow is painted: pale cream, then soft yellow, then gold. No pink or orange over the blue: that turns purple
-      c = mix(c, vec3(1., .97, .86), clamp(exp(-r * 4.6) * (.85 + .5 * brush), 0., 1.) * .62 * day); c = mix(c, vec3(1., .93, .66), clamp(exp(-r * 8.) * (1.1 + .7 * brush) * (.75 + .3 * low), 0., 1.) * .9 * day); c = mix(c, vec3(1., .82, .36), clamp(exp(-(r - .075) * 17.) * (.85 + .35 * brush), 0., 1.) * day);
-      c = mix(c, mix(vec3(1., .84, .30), vec3(1., .95, .56), smoothstep(-.07, .06, s.y)), 1. - smoothstep(.0755, .0775, r));
+      float brush = n(vec2(a * 3.2, r * 9.)) * .6 + n(q * vec2(16., 26.)) * .4, low = 1. - smoothstep(.0, .42, q.y);      // the glow is painted: cream, then apricot. It stays darker than the disc, so the sun keeps a clean edge
+      c = mix(c, vec3(1., .88, .80), clamp(exp(-r * 6.4) * (.90 + .6 * brush), 0., 1.) * .82 * day); c = mix(c, vec3(1., .78, .46), clamp(exp(-(r - .075) * 10.) * (.62 + .60 * brush) * (.75 + .3 * low), 0., 1.) * .95 * day);
+      c = mix(c, mix(vec3(1., .90, .46), vec3(.995, .955, .60), smoothstep(-.07, .05, s.y + (brush - .5) * .03)), 1. - smoothstep(.0760, .0768, r));
       gl_FragColor = vec4(L(min(c, 1.)), 1.); }` }));
 dome.renderOrder = 10;    /* last, so only the sky you can see is painted */ dome.frustumCulled = false; above.add(dome);
 
 /* The city and the hedges: rendered in Blender from this exact camera spot, stood up at their real distance. */
 [['city', 125, 20], ['hedge', 62, 21]].forEach(([n, D, o]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.56 * D, .52 * D), new THREE.ShaderMaterial({ transparent: true, uniforms: { ...uni, uMap: { value: T[n] } }, vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-  fragmentShader: `uniform sampler2D uMap; uniform float uSun, uIn; varying vec2 vUv; ${GL} void main(){ vec4 t = texture2D(uMap, vUv${n === 'city' ? ' + vec2(sign(vUv.x - .5) * uIn, 0.)' : ''}); if (t.a < .35) discard; float day = smoothstep(-.04, .07, uSun); vec3 c = t.rgb; ${n === 'hedge' ? 'c = mix(mix(c, L(vec3(.13, .25, .30)), .38), c, smoothstep(.05, .20, vUv.y));' : ''} gl_FragColor = vec4(mix(c * vec3(.22, .25, .62), c, day), t.a); }` })); m.position.set(0, .79 + .24 * D, CAM_Z - D); m.renderOrder = o; above.add(m); });
+  fragmentShader: `uniform sampler2D uMap; uniform float uSun, uIn, uSX; varying vec2 vUv; ${GL} void main(){ vec4 t = texture2D(uMap, vUv${n === 'city' ? ' + vec2(sign(vUv.x - .5) * uIn, 0.)' : ''}); if (t.a < .35) discard; float day = smoothstep(-.04, .07, uSun); vec3 c = t.rgb; ${n === 'hedge' ? 'c = mix(mix(c, L(vec3(.13, .25, .30)), .38), c, smoothstep(.05, .20, vUv.y)); { float e = ((vUv.x - .5) * 2.56 - tan(uSX)) / .16; c += c * vec3(2.6, 1.05, .10) * exp(-e * e) * smoothstep(.16, .30, vUv.y) * day; }' : ''} gl_FragColor = vec4(mix(c * vec3(.22, .25, .62), c, day), t.a); }` })); m.position.set(0, .79 + .24 * D, CAM_Z - D); m.renderOrder = o; above.add(m); });
 
 /* ── The soil face: a modelled wall looking straight at us ──────────────────── */
 const soil = new THREE.Group(); soil.renderOrder = -20; scene.add(soil);
@@ -283,17 +294,18 @@ const makeFiles = () => PROJECTS.forEach((p) => { const f = new THREE.Group(), h
   q(plate(CW, CH, .07, .02), solid(hex, .62), 0, .02, -.075); q(plate(.62, .24, .06, .02), solid(hex, .62), -CW / 2 + .42, CH / 2 + .06, -.075); q(plate(CW - .10, CH - .06, .03, .022), solid('#fff1d6'), .03, .03, -.040); q(plate(CW, CH - .06, .07, .02), solid(hex, .95), 0, -.03, .02);
   const front = new THREE.Mesh(new THREE.PlaneGeometry(CW - .02, CH - .08), new THREE.ShaderMaterial({ uniforms: { uMap: { value: face(p) }, uL: { value: 1 }, uB: { value: 0 } }, vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`, fragmentShader: `uniform sampler2D uMap; uniform float uL, uB; varying vec2 vUv; void main(){ vec3 c = texture2D(uMap, vUv).rgb * mix(.52, 1.10, smoothstep(-.1, 1., vUv.y * .75 + (1. - vUv.x) * .3)); float s = vUv.x * .5 + vUv.y; c += c * .55 * exp(-pow((s - 1.12) / .13, 2.)) + vec3(1., .55, .25) * .35 * pow(smoothstep(.90, 1., vUv.y), 2.); c *= mix(vec3(1.), vec3(.20, .16, .34), uB * smoothstep(.94, .60, vUv.y + vUv.x * .10)); gl_FragColor = vec4(c * uL, 1.); }` })); front.position.set(0, -.03, .040); f.add(front); f.userData.front = front;
   f.userData.sheets = [1, 0].map((k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.08, 1.40), new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { uMap: { value: paper(p, k) } }, vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`, fragmentShader: `uniform sampler2D uMap; varying vec2 vUv; void main(){ vec3 c = texture2D(uMap, vUv).rgb; gl_FragColor = vec4(c * mix(vec3(.50, .40, .46), vec3(.98, .90, .80), smoothstep(.1, 1., vUv.y * .8 + (1. - vUv.x) * .25)), 1.); }` })); m.position.set(0, -.03, k ? -.016 : -.007); f.add(m); m.userData.k = k; return m; });
+  Object.assign(f.userData, { pop: 0, v: 0, hov: 0 });
   f.visible = false; cards.add(f); });
 const F = V(0, 0, 0), RT = V(0, 0, 0), UP = V(0, 0, 0), slot = new THREE.Object3D(), flat = new THREE.Quaternion(), A0 = V(0, 0, 0), A1 = V(0, 0, 0);
 // Everything here is set by the scroll position alone, never by a clock, so nothing can lag behind a fast scroll or play over the ladder.
 // p .55-.73: just before the camera passes the ladder, the folders lift off the desk and fly in close behind one another on one curve. .80-1: six projects, each with a rest. 1-1.3: on to the desk, while they come from behind the visitor, out of sight, fly home and lie down
 // a: side they land from, bend: how far the curve goes round, r: how wide, near: how close it passes the camera, ax: the axis they turn on. hit.js in ../blender checks that none touch
-const act = { on: 0, now: 0, out: [0, 0, 0, 0, 0, 0], wide: { a: .12, bend: 2.99, r: 1.52, near: .49, ax: V(.44, .89, .08).normalize(), spin: -1 }, thin: { a: .3, bend: 2.6, r: 1.2, near: .6, ax: V(.25, 1, .2).normalize(), spin: -1 }, back: { a: .25, bend: 2.88, r: 1.54, near: .55, ax: V(.49, .84, .22).normalize(), spin: 1 }, backThin: { a: .3, bend: 2.6, r: 1.2, near: .6, ax: V(.25, 1, .2).normalize(), spin: -1 } };
-const GAP = .15, AIR = 1.65, FLY = GAP * 5 + AIR, spring = (x, k = 1.15) => 1 + (k + 1) * (x - 1) ** 3 + k * (x - 1) ** 2;
+const act = { on: 0, now: 0, pick: -1, wide: { a: .12, bend: 2.99, r: 1.52, near: .49, ax: V(.44, .89, .08).normalize(), spin: -1 }, thin: { a: .3, bend: 2.6, r: 1.2, near: .6, ax: V(.25, 1, .2).normalize(), spin: -1 }, back: { a: .25, bend: 2.88, r: 1.54, near: .55, ax: V(.49, .84, .22).normalize(), spin: 1 }, backThin: { a: .3, bend: 2.6, r: 1.2, near: .6, ax: V(.25, 1, .2).normalize(), spin: -1 } };
+const GAP = .15, AIR = 1.65, FLY = GAP * 5 + AIR;
 function play(p) {
   act.home = p > 1.04; act.on = act.home ? 1 - clamp01((p - 1.045) / .19) : clamp01((p - .55) / .177);
   const s = clamp01((p - .80) / .20) * 6, i = Math.min(5, Math.floor(s)), f = s - i; act.now = i < 5 ? i + sm(.62, 1, f) : 5 + sm(1.0, 1.04, p);         // the last one leaves the same way as the others
-  for (let n = 0; n < 6; n++) act.out[n] = n === i && p >= .80 && p <= 1 ? sm(.02, .30, f) * (1 - sm(i < 5 ? .52 : .74, i < 5 ? .70 : .98, f)) : 0;
+  act.pick = p > .725 && p < 1.02 ? Math.min(5, Math.round(act.now)) : -1;       // from landing to leaving, exactly one folder is in front
 }
 // the shade under the pile, so it sits on the desk and does not hover
 const DESK = -9.528, rest = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.25), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, uniforms: { uK: { value: 1 } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
@@ -313,8 +325,9 @@ function files(p) {
     const sweep = 4 * k * (1 - k) * g.r, a = g.a + (1 - k) * g.bend;
     f.position.lerpVectors(A0, A1, k).addScaledVector(RT, Math.cos(a) * sweep * (thin ? 2.4 : 3.3)).addScaledVector(UP, Math.sin(a) * sweep * (thin ? 1.7 : 1.5) + sweep * .5).addScaledVector(F, -sweep * g.near);
     Q.slerpQuaternions(LAY, FACE, sm(0, .7, k)); f.quaternion.setFromAxisAngle(g.ax, g.spin * Math.PI * 2 * Math.pow(1 - k, 1.25)).multiply(Q); f.scale.setScalar(.42 + (S - .42) * k); f.visible = act.home ? k < .995 : gone < .98;
-    const v = act.out[i], q = v ? spring(v, 1.4) : 0; f.userData.sheets.forEach((m) => { const b = m.userData.k, w = b ? q : q * .52; m.position.set(w * (b ? .12 : -.08), -.03 + w * (b ? .95 : 1.1), m.position.z); m.rotation.z = 0; });      // papers slide straight up, so the row beside stays in view
-    f.userData.front.material.uniforms.uL.value = (1 - Math.min(.5, back * .11) * k) * (.66 + .34 * k); f.userData.front.material.uniforms.uB.value = sm(.35, 1, d) * sm(.8, 1, k); });
+    const q = f.userData.pop; f.userData.sheets.forEach((m) => { const b = m.userData.k, w = b ? q : q * .52; m.position.set(w * (b ? .12 : -.08), -.03 + w * (b ? .95 : 1.1), m.position.z); m.rotation.z = 0; });      // papers slide straight up, so the row beside stays in view
+    const h = f.userData.hov; f.scale.multiplyScalar(1 + .02 * h);
+    f.userData.front.material.uniforms.uL.value = (1 + .14 * h) * (1 - Math.min(.5, back * .11) * k) * (.66 + .34 * k); f.userData.front.material.uniforms.uB.value = sm(.35, 1, d) * sm(.8, 1, k); });
   rest.material.uniforms.uK.value = home * home; rest.visible = home > .02;
 }
 
@@ -356,9 +369,9 @@ function cloudPlane(tex) { clouds = new THREE.Mesh(new THREE.PlaneGeometry(470, 
 /* ── Focus: anything off the focus distance has its colours pulled apart, instead of blurred ── */
 const SUN = { uS: { value: new THREE.Vector2() }, uAsp: { value: 1 }, uT: { value: 0 }, uPow: { value: 0 } };
 const rt = new THREE.WebGLRenderTarget(4, 4, { samples: 2, colorSpace: THREE.SRGBColorSpace }); rt.depthTexture = new THREE.DepthTexture(4, 4); rt.depthTexture.type = THREE.UnsignedIntType;
-const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, uPx: { value: new THREE.Vector2() }, uF: { value: 9.6 }, uOn: { value: 1 }, uDeep: { value: 0 }, uNear: { value: 0 }, uMis: { value: 1 }, tR: { value: null }, uS: SUN.uS, uAsp: SUN.uAsp, uPow: SUN.uPow },
+const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, uPx: { value: new THREE.Vector2() }, uF: { value: 9.6 }, uOn: { value: 1 }, uDeep: { value: 0 }, uNear: { value: 0 }, uMis: { value: 1 }, tR: { value: null }, uS: SUN.uS, uAsp: SUN.uAsp, uPow: SUN.uPow, uT: SUN.uT, uLens: { value: new THREE.Vector3() }, uAt: { value: new THREE.Vector2() } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
-  fragmentShader: `uniform sampler2D tC, tD, tR; uniform vec2 uPx, uS; uniform float uAsp, uPow; uniform float uF, uOn, uDeep, uMis, uNear; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tC, tD, tR; uniform vec2 uPx, uS, uAt; uniform vec3 uLens; uniform float uAsp, uPow, uT; uniform float uF, uOn, uDeep, uMis, uNear; varying vec2 vUv; ${GL}
     float Z(vec2 u){ float d = texture2D(tD, u).r; return 240. / (1200.1 - (d * 2. - 1.) * 1199.9); }
     float slip(float z){ return z < uF ? min((uF - z) / z * 3.4, 9.) * uMis - .35 : -1.; }          // in screen pixels
     vec2 at(float s, float z0, float c0){ vec2 d = vec2(1., -.4) * uPx * s; float c = c0;
@@ -375,10 +388,17 @@ const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uni
           k = mix(k, a / max(w, .001), clamp(w / 36., 0., 1.)); } }                                        // near things spread over what is behind them, exactly as far as their blur reaches
       k = mix(k * 12.92, 1.055 * pow(k, vec3(.41667)) - .055, step(.0031308, k));
       if (uPow > .001) { vec2 b = uPx * 4.; vec2 l = (texture2D(tR, vUv + b * vec2(.5, .2)).rg + texture2D(tR, vUv + b * vec2(-.2, .5)).rg + texture2D(tR, vUv + b * vec2(-.5, -.2)).rg + texture2D(tR, vUv + b * vec2(.2, -.5)).rg) * .25;
-        k = 1. - (1. - k) * (1. - clamp(l.x * vec3(1., .92, .62), 0., 1.)) * (1. - clamp(l.y * .60 * vec3(1., .84, .42), 0., 1.));
+        k = 1. - (1. - k) * (1. - clamp(l.x * .75 * vec3(1., .94, .82), 0., 1.)) * (1. - clamp(l.y * .60 * vec3(1., .84, .42), 0., 1.));
         vec2 A = vec2(uAsp, 1.), ax = vec2(.10, .62); float gh = 0.;                                    // lens flare: a few soft discs on a line from the sun
         for (int i = 0; i < 5; i++) { float f = float(i), q = .52 + f * .15 - step(3.5, f) * .02, R = i == 1 ? .018 : i == 3 ? .036 : i == 4 ? .030 : .022; float e = length((vUv - uS) * A - ax * q); gh += (1. - smoothstep(R * .82, R, e)) * (.055 + .075 * smoothstep(R * .2, R, e)); }
         k += gh * .40 * uPow * vec3(1., .95, .75); }
+      if (uPow > .001 && texture2D(tD, vUv).r > .99999) {                                             // thin rings round the sun: they breathe in and out, and a soft light travels outwards through them
+        vec3 e = vec3((vUv.x * 2. - 1.) / uLens.x, (vUv.y * 2. - 1. + uLens.z) / uLens.y, -1.); vec2 s = vec2(atan(e.x, 1.), asin(e.y / length(e))) - uAt; float r = length(s) / .0765, a = atan(s.x, s.y), w = max(uPx.y / uLens.y * 2. / .0765 * .95, .012), o = 0.;
+        if (r > 1. && r < 3.6) { float open = mix(.55, 1., uPow), t = uT * 1.05; vec4 R = 1. + (vec4(.33, .72, .79, 1.46) + vec4(.045, .075, .080, .13) * sin(t - vec4(0., .9, .9, 1.8))) * open;
+          vec4 g = 1. - smoothstep(vec4(w * .6), vec4(w * 1.7), abs(r - R)), lit = .62 + .38 * sin(t * 1.3 - vec4(0., 1.5, 1.5, 3.)); float hand = .62 + .38 * n(vec2(a * 7., 3.));
+          o = dot(g * lit, vec4(.95, .80, .55, .50) * vec4(1., hand, 1., hand)); o += (1. - smoothstep(w * .6, w * 1.7, abs(r - R.w - .075))) * lit.w * .34 * smoothstep(.35, .55, n(vec2(a * 9., 8.)));
+          float tick = abs(fract(a / .5236 + .5) - .5) * .5236 * r; o = max(o, (1. - smoothstep(w * .6, w * 1.7, tick)) * smoothstep(1.12, 1.2, r) * (1. - smoothstep(R.w - .1, R.w + .35, r)) * smoothstep(.30, .55, fract(r * 9.)) * mix(.16, .60, step(abs(a), .26))); }
+        k = mix(k, vec3(1., .89, .58), clamp(o * 1.25, 0., 1.) * uPow * .92 * (1. - .30 * smoothstep(1.6, 2.6, r))); }
       k += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 170.; gl_FragColor = vec4(k, 1.); }` });
 /* ── Sunlight: from every pixel, look back towards the sun and count how much open sky is in between.
    Rungs, rails and leaves in the way cut the light, so beams stream through the gaps and shift as the camera moves. ── */
@@ -390,7 +410,7 @@ const rayRT = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false }), rays = 
       // beams: three sheets of light turning against each other; each one swells and fades on its own
       float b1 = n(dir * 4.5 + vec2(uT * .16, -uT * .11)), b2 = n(dir * 10. + vec2(-uT * .30, uT * .22) + 9.), b3 = n(dir * 23. + vec2(uT * .55, uT * .42) + 31.);
       float beam = smoothstep(.30, .85, b1 * .45 + b2 * .38 + b3 * .22), reach = 1.5 + .5 * b1, pulse = 1. + .12 * sin(uT * .9) + .05 * sin(uT * 2.1);
-      float shaft = s * beam * exp(-r * 2.3 / reach) * smoothstep(.05, .20, r) * .30, halo = s * exp(-r * 6.5 / pulse) * .30 + exp(-r * 17.) * .28 * pulse;
+      float shaft = s * beam * exp(-r * 2.3 / reach) * smoothstep(.05, .20, r) * .30, halo = s * exp(-r * 6.5 / pulse) * .13 + exp(-r * 17.) * .05 * pulse;
       gl_FragColor = vec4(shaft * uPow, halo * uPow, 0., 1.); }` });
 const rayScene = new THREE.Scene(); { const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), rays); q.frustumCulled = false; rayScene.add(q); }
 const postScene = new THREE.Scene(), flatCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); { const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post); q.frustumCulled = false; postScene.add(q); }
@@ -413,25 +433,38 @@ function placeCamera(p) {
   // focus: the ladder, then the soil, then the project files; everything deeper in the room stays soft
   const u = post.uniforms, rack = sm(.42, -.14, y), f1 = 1 / THREE.MathUtils.lerp(1 / 9.6, 1 / 1.75, rack), f2 = THREE.MathUtils.lerp(f1, 9.6, sm(-3, -4.6, y)); u.uF.value = THREE.MathUtils.lerp(f2, camera.aspect < .8 ? 4.7 : 4.25, sm(.44, .60, p)); if (home) u.uF.value = THREE.MathUtils.lerp(u.uF.value, z + 34, sm(.25, .85, home)); u.uDeep.value = Math.max(sm(.46, .64, p), .7 * rack * (1 - sm(-1.6, -2.2, y))); u.uNear.value = above.visible ? 1 : 0; u.uMis.value = .12 + .16 * sm(-2.2, -4, y) * (1 - sm(.46, .52, p));
   inks.forEach((m) => m.visible = state.ink && z > -2.5);
-  play(p); files(p); const say = (id, o) => { const e = $(id); e.style.opacity = o; e.style.visibility = o > .01 ? 'visible' : 'hidden'; }; say('hero', 1 - sm(.015, .075, p)); here(p);
+  play(p); files(p); const say = (id, o) => { const e = $(id); e.style.opacity = o; e.style.visibility = o > .01 ? 'visible' : 'hidden'; }; say('hero', 1 - sm(.015, .075, p));
   return y;
 }
 
-/* ── Ways into the projects: click a folder. The links are only seen when moving with the Tab key ─────── */
-const links = [...document.querySelectorAll('#projects a')], ray = new THREE.Raycaster(), at = new THREE.Vector2(); let pNow = 0;
-function here(p) { pNow = p; }
-const goTo = (i) => scrollTo({ top: span() * unpace(.80 + .20 * (i + .4) / 6), behavior: 'instant' });
-const folderAt = (e) => { if (pNow < .78 || pNow > 1.03) return -1; at.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / tall() * 2); ray.setFromCamera(at, camera); const h = ray.intersectObjects(cards.children.filter((f) => f.visible), true)[0]; if (!h) return -1; let o = h.object; while (o.parent !== cards) o = o.parent; return cards.children.indexOf(o); };
-$('gl').addEventListener('click', (e) => { const i = folderAt(e); if (i < 0) return; if (e.ctrlKey || e.metaKey) open(links[i].href); else location.href = links[i].href; });
-$('gl').addEventListener('pointermove', (e) => { $('gl').style.cursor = folderAt(e) < 0 ? '' : 'pointer'; });
+/* ── Pointing at folders. The one in front has a generous target: its whole area, papers and a margin included ─────── */
+const ray = new THREE.Raycaster(), at = new THREE.Vector2(), inv = new THREE.Matrix4(), hit = V(0, 0, 0), dir = V(0, 0, 0), mouse = { x: 0, y: 0, in: false };
+const folderAt = (x, y) => { if (act.pick < 0 || !cards.children.length) return -1; const c = $('gl'); at.set(x / c.clientWidth * 2 - 1, 1 - y / c.clientHeight * 2); ray.setFromCamera(at, camera);
+  const f = cards.children[act.pick]; f.updateWorldMatrix(true, false); inv.copy(f.matrixWorld).invert(); hit.copy(ray.ray.origin).applyMatrix4(inv); dir.copy(ray.ray.direction).transformDirection(inv); const k = -hit.z / dir.z; hit.addScaledVector(dir, k);
+  if (k > 0 && Math.abs(hit.x) < CW / 2 + .14 && hit.y > -CH / 2 - .16 && hit.y < CH / 2 + .16 + .95 * f.userData.pop) return act.pick;
+  const h = ray.intersectObjects(cards.children.filter((q) => q.visible), true)[0]; if (!h) return -1; let o = h.object; while (o.parent !== cards) o = o.parent; return cards.children.indexOf(o); };
+const goTo = (i, smoothly) => scrollTo({ top: span() * unpace(.80 + .20 * (i + .4) / 6), behavior: smoothly && !reduce ? 'smooth' : 'instant' });
+addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.in = e.pointerType !== 'touch'; }); document.addEventListener('pointerleave', () => mouse.in = false);
+let shown = '';
+function hover(dt) {                                             // checked every frame, so it is also right while the page scrolls under a still pointer
+  const i = mouse.in ? folderAt(mouse.x, mouse.y) : -1, c = i < 0 ? '' : 'pointer'; if (c !== shown) $('gl').style.cursor = shown = c;
+  // papers slide out when a folder arrives in front, or when it is pointed at, and back in when it leaves. A spring, so a change of mind half way stays smooth
+  cards.children.forEach((f, n) => { const u = f.userData, over = n === i, to = act.pick < 0 ? 0 : over ? 1.08 : n === act.pick ? 1 : 0, lift = over ? 1 : 0;
+    if (reduce) { if (u.pop !== to || u.hov !== lift) { u.pop = to; u.hov = lift; dirty = true; } return; }
+    if (u.pop === to && u.hov === lift) return; const K = to ? 150 : 260, D = to ? 19 : 32; for (let t = dt / 1000; t > 0; t -= .008) { const q = Math.min(t, .008); u.v += ((to - u.pop) * K - u.v * D) * q; u.pop += u.v * q; }
+    if (Math.abs(to - u.pop) < .001 && Math.abs(u.v) < .01) { u.pop = to; u.v = 0; } u.pop = Math.max(0, u.pop); u.hov += (lift - u.hov) * (1 - Math.exp(-dt / 70)); if (Math.abs(lift - u.hov) < .01) u.hov = lift; dirty = true; });
+}
+/* ── Ways into the projects: click the folder in front. One further back comes to the front first. The links are only seen when moving with the Tab key ─────── */
+const links = [...document.querySelectorAll('#projects a')];
+$('gl').addEventListener('click', (e) => { const i = folderAt(e.clientX, e.clientY); if (i < 0) return; if (i !== act.pick) return goTo(i, true); if (e.ctrlKey || e.metaKey) open(links[i].href); else location.href = links[i].href; });
 links.forEach((a, i) => a.addEventListener('focus', () => { if (a.matches(':focus-visible')) goTo(i); }));       // Tab walks through the projects
 
 /* ── Controls and loop. Camera is smooth; everything drawn moves on twos ────────── */
 let dirty = true; const state = { ink: true, mis: true, dots: true };
-let gaps = [], before = 0, lastP = -1, tick = -1, sunT = -1, sunTop = .168;
+let gaps = [], before = 0, lastP = -1, tick = -1, sunT = -1, sunTop = .128;
 post.uniforms.tR.value = rayRT.texture; const sunAt = V(0, 0, 0);
 function present() {                                             // sunlight and focus only: cheap enough for every frame, while the scene itself is redrawn on twos
-  const day = clamp01((uni.uSun.value + .05) / .11); SUN.uPow.value = above.visible ? day * day : 0;
+  const day = clamp01((uni.uSun.value + .05) / .11); SUN.uPow.value = above.visible ? day * day : 0; const e = camera.projectionMatrix.elements; post.uniforms.uLens.value.set(e[0], e[5], e[9]); post.uniforms.uAt.value.set(uni.uSX.value, uni.uSun.value);
   if (SUN.uPow.value) { sunAt.set(Math.sin(uni.uSX.value) * Math.cos(uni.uSun.value), Math.sin(uni.uSun.value), -Math.cos(uni.uSX.value) * Math.cos(uni.uSun.value)).multiplyScalar(800).add(camera.position).project(camera); SUN.uS.value.set(sunAt.x / 2 + .5, sunAt.y / 2 + .5); renderer.setRenderTarget(rayRT); renderer.render(rayScene, flatCam); }
   renderer.setRenderTarget(null); renderer.render(postScene, flatCam);
 }
@@ -446,7 +479,7 @@ function loop(now) {
   sunT = reduce ? 1e6 : sunT < 0 ? 0 : sunT + Math.min(now - before, 50);                                   // its own clock: a slow start pauses the sunrise, it never skips it
   const up = sm(0, 1, clamp01(sunT / 5200) ** .8), s = -.075 + (sunTop + .075) * up; if (s !== uni.uSun.value) { uni.uSun.value = s; dirty = true; }   // sunrise
   // resolution drops only when frames are really being missed during a scroll (GPU timers mislead: an idle chip slows itself down)
-  const gap = now - before; before = now; if (p !== lastP && gap < 120) { gaps.push(gap); if (gaps.length === 40) { const m = gaps.sort((a, b) => a - b)[20]; gaps = []; if (m > 24 && quality > .82) { quality -= .09; resize(); } } }
+  const gap = now - before; before = now; hover(Math.min(gap, 100)); if (p !== lastP && gap < 120) { gaps.push(gap); if (gaps.length === 40) { const m = gaps.sort((a, b) => a - b)[20]; gaps = []; if (m > 24 && quality > .82) { quality -= .09; resize(); } } }
   SUN.uT.value = reduce ? 0 : sunT / 1000;
   if (!dirty && p === lastP) { if (above.visible && !reduce) present(); return; }
   dirty = false; lastP = p; placeCamera(p);
@@ -459,16 +492,16 @@ function resize(e) {
   const w = innerWidth, h = tall(); if (e && sized === w + 'x' + h) return; sized = w + 'x' + h; const dpr = Math.max(.8, Math.min(devicePixelRatio || 1, w < 700 ? 2 : 1.5) * quality);
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); uni.uDpr.value = dpr; rt.setSize(Math.round(w * dpr), Math.round(h * dpr)); rayRT.setSize(Math.round(w * dpr / 3), Math.round(h * dpr / 3)); SUN.uAsp.value = w / h; post.uniforms.uPx.value.set(1 / w, 1 / h);
   camera.aspect = w / h; camera.fov = Math.max(50, THREE.MathUtils.radToDeg(2 * Math.atan(1.75 / (w / h) / 9.6))); camera.updateProjectionMatrix(); dirty = true;
-  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect; const slim = clamp01((.45 - half) / .2); uni.uSX.value = -Math.atan(Math.min(.30, half * (.92 - .40 * slim))); sunTop = .168 + .094 * slim; uni.uIn.value = Math.min(.18, Math.max(0, .83 - half) * .55) / 2.56; const gs = THREE.MathUtils.clamp(half / .83, .52, 1); lens.children.forEach((m) => { m.position.x = m.userData.d * (Math.min(1.9, half * 1.56) + (m.userData.dx - .27) * gs); m.scale.set(-m.userData.d * m.userData.k * gs, m.userData.k * gs, 1); m.visible = half > .45 || !(m.userData.dx > .1); });
+  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect; const slim = clamp01((.45 - half) / .2); uni.uSX.value = -Math.atan(Math.min(.30, half * (.92 - .40 * slim))); sunTop = .128 + .134 * slim; uni.uIn.value = Math.min(.24, Math.max(0, .83 - half) * .55) / 2.56; const gs = THREE.MathUtils.clamp(half / .83, .52, 1); lens.children.forEach((m) => { m.position.x = m.userData.d * (Math.min(1.9, half * 1.56) + (m.userData.dx - .27) * gs); m.scale.set(-m.userData.d * m.userData.k * gs, m.userData.k * gs, 1); m.visible = half > .45 || !(m.userData.dx > .1); });
 }
 
 /* ── Start ─────────────────────────────────────────────────────────────────── */
 const [atlas, cl] = await Promise.all([load('strokes.webp', false), load('hero/clouds.webp', false)]);
 uni.uAtlas.value = atlas; cloudPlane(cl);
-const back = links.findIndex((a) => a.pathname === '/projects/' + location.hash.slice(1)); if (back < 0) $('loading').remove(); else $('loading').style.cssText = 'background:#0b0912;z-index:1'; addEventListener('resize', resize); resize();
+const back = links.findIndex((a) => a.pathname === '/projects/' + location.hash.slice(1)); addEventListener('resize', resize); resize();
 if (back >= 0) { goTo(back); history.replaceState(null, '', '/'); }                    // "Back" on a project page returns to that project's folder, once the room is there
 requestAnimationFrame(loop); const roomIn = room(), filesIn = Promise.all([document.fonts.load('800 80px "Bricolage Grotesque"'), document.fonts.load('600 40px "Bricolage Grotesque"')]).catch(() => 0).then(() => { makeFiles(); dirty = true; });
-if (back >= 0) Promise.allSettled([roomIn, filesIn]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => $('loading').remove())));
+if (back >= 0) Promise.allSettled([roomIn, filesIn]).then(lift); else lift();
 // draw the underground a few times off screen while people look at the sunrise, so the graphics card has met everything before they scroll there
 Promise.all([roomIn, filesIn]).then(async () => { const nap = (t) => new Promise((q) => setTimeout(q, t)); for (const f of cards.children) { f.traverse((m) => { const u = m.material?.uniforms; if (u) for (const k in u) if (u[k].value?.isTexture && u[k].value.image) renderer.initTexture(u[k].value); }); await nap(40); }
   for (const p of [.25, .36, .45, .56, .70, .81, .9, 1.12, 1.3]) { placeCamera(p); const ready = renderer.compileAsync(scene, camera); placeCamera(lastP < 0 ? 0 : lastP); await ready; if (lastP > .3) break; placeCamera(p); renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); placeCamera(lastP < 0 ? 0 : lastP); dirty = true; await nap(60); } dirty = true; });
