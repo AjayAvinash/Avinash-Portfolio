@@ -7,21 +7,21 @@
 <meta name="description" content="I don't just scratch the surface. Product Designer, Aspiring Product Manager, Design Engineer portfolio.">
 <base href="/home/">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,87.5,600;12..96,87.5,800;12..96,100,600;12..96,100,800&display=swap">
+<link rel="preload" as="image" href="/home/logo.webp">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:#0a2a8a;color:#fff;font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
 canvas{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block;touch-action:pan-y}
 #track{height:2100vh;pointer-events:none}
-/* loading screen: the ladder goes down through the soil as the page arrives */
-#loading{--p:0;position:fixed;inset:0;z-index:5;overflow:hidden;background:linear-gradient(#0d54b8,#1c75d9 30%,#6eb3f2 50%);font-family:'Bricolage Grotesque',system-ui,sans-serif;transition:opacity .6s ease-out}
-#loading.done{opacity:0;pointer-events:none}
-#loading .soil{position:absolute;inset:50% 0 0;background:linear-gradient(#7fae1e 0 6px,#2f5a14 6px 14px,#3a1a12 14px,#1c0d10 45%,#0b0912)}
-#loading svg{position:absolute;left:50%;top:calc(50% - 140px);width:120px;height:400px;translate:-50% 0;overflow:visible}
-#loading .deep{clip-path:inset(0 -10px calc((1 - var(--p)) * 100%) -10px);transition:clip-path .5s cubic-bezier(.22,1,.36,1)}
-#loading p{position:absolute;left:50%;top:calc(50% + 22px + var(--p) * 210px);margin:0 0 0 64px;font-weight:800;font-size:28px;line-height:1;font-variant-numeric:tabular-nums;transition:top .5s cubic-bezier(.22,1,.36,1)}
-@media (max-height:620px){#loading svg,#loading p{zoom:.7}}
-@media (prefers-reduced-motion:reduce){#loading,#loading *{transition:none!important}}
+/* loading screen: the A is painted stroke by stroke as the page arrives; the hero shows through the paint, then we go in through it */
+#loading{position:fixed;inset:0;z-index:5}
+#loading canvas{position:absolute;inset:0;width:100%;height:100%}
+#loading:not(.on){background:#fff}#hero>*{transition:opacity .45s ease-out}#loading:not(.go)~#hero>*{opacity:0}
+#logo{position:fixed;left:clamp(14px,2.2vw,32px);top:clamp(14px,2.4vh,26px);z-index:4;padding:4px;visibility:hidden;opacity:0;border-radius:8px;transition:opacity .3s ease-out}
+#logo img{display:block;height:clamp(42px,4.2vw,64px);width:auto;filter:drop-shadow(0 2px 8px rgba(10,30,110,.45))}
+#logo.on{visibility:visible;opacity:1}
+#logo:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .words{position:fixed;left:0;right:0;text-align:center;padding:0 16px;pointer-events:none;font-family:'Bricolage Grotesque',system-ui,sans-serif;text-shadow:0 3px 14px rgba(10,30,110,.45)}
 #hero{top:clamp(20px,5vh,56px)}#hero p{margin:0;font-weight:600;font-size:clamp(20px,2vw,30px)}#hero p b{color:#ffd34d}
 #hero ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 18px;padding:0}#hero li{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
@@ -31,8 +31,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block
 </style>
 </head>
 <body>
-<div id="loading" role="progressbar" aria-label="Loading the page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="soil"></div><svg viewBox="-60 0 120 400" aria-hidden="true"><g class="r" style="--k:0"><rect x="-26" y="28" width="52" height="9" fill="#8a470c"/><rect x="-26" y="28" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="28" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="64" width="52" height="9" fill="#8a470c"/><rect x="-26" y="64" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="64" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="100" width="52" height="9" fill="#8a470c"/><rect x="-26" y="100" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="100" width="52" height="1.2" fill="#fff4cf"/></g><rect x="-42" y="8" width="16" height="132" fill="#d28c12"/><rect x="-42" y="8" width="2.4" height="132" fill="#fff4cf"/><rect x="-28.4" y="8" width="2.4" height="132" fill="#d02a9c"/><rect x="-42" y="8" width="16" height="2.4" fill="#fff4cf"/><rect x="26" y="8" width="16" height="132" fill="#d28c12"/><rect x="26" y="8" width="2.4" height="132" fill="#fff4cf"/><rect x="39.6" y="8" width="2.4" height="132" fill="#d02a9c"/><rect x="26" y="8" width="16" height="2.4" fill="#fff4cf"/><g class="deep"><g class="r" style="--k:0"><rect x="-26" y="154" width="52" height="9" fill="#8a470c"/><rect x="-26" y="154" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="154" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="190" width="52" height="9" fill="#8a470c"/><rect x="-26" y="190" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="190" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="226" width="52" height="9" fill="#8a470c"/><rect x="-26" y="226" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="226" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="262" width="52" height="9" fill="#8a470c"/><rect x="-26" y="262" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="262" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="298" width="52" height="9" fill="#8a470c"/><rect x="-26" y="298" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="298" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="334" width="52" height="9" fill="#8a470c"/><rect x="-26" y="334" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="334" width="52" height="1.2" fill="#fff4cf"/></g><g class="r" style="--k:0"><rect x="-26" y="370" width="52" height="9" fill="#8a470c"/><rect x="-26" y="370" width="52" height="4" fill="#dc9c18"/><rect x="-26" y="370" width="52" height="1.2" fill="#fff4cf"/></g><rect x="-42" y="140" width="16" height="260" fill="#d28c12"/><rect x="-42" y="140" width="2.4" height="260" fill="#fff4cf"/><rect x="-28.4" y="140" width="2.4" height="260" fill="#d02a9c"/><rect x="26" y="140" width="16" height="260" fill="#d28c12"/><rect x="26" y="140" width="2.4" height="260" fill="#fff4cf"/><rect x="39.6" y="140" width="2.4" height="260" fill="#d02a9c"/></g></svg><p><b>0</b>%</p></div>
+<div id="loading" role="progressbar" aria-label="Loading the page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas></canvas></div>
 <canvas id="gl" aria-label="A wooden ladder in a golden-hour field. Scrolling takes the camera down through a layer of soil into an underground room, past six project folders, to a desk."></canvas>
+<a id="logo" href="/" aria-label="Avinash, back to the top"><img src="mark.webp" width="264" height="240" alt=""></a>
 <div class="words" id="hero"><p><b>Avinash</b> here</p><ul><li>Product Designer</li><li>Design Engineer</li><li>Aspiring Product Manager</li></ul><h1>I don’t just<br>scratch the surface</h1></div>
 <nav id="projects" aria-label="Projects">
   <a href="/projects/tcs">Open TCS</a>
@@ -57,7 +58,7 @@ const pick = (a) => a[Math.floor(R(a.length))], raw = (hex) => [1, 3, 5].map((i)
 const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
 const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
   return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
-const uni = { uFrame: { value: 0 }, uTime: { value: 0 }, uSun: { value: .075 }, uSX: { value: -.29 }, uIn: { value: 0 }, uDpr: { value: 1 }, uDots: { value: 1 }, uAtlas: { value: null }, uCave: { value: 0 } };
+const uni = { uFrame: { value: 0 }, uTime: { value: 0 }, uSun: { value: .075 }, uSX: { value: -.29 }, uIn: { value: 0 }, uSR: { value: .0765 }, uDpr: { value: 1 }, uDots: { value: 1 }, uAtlas: { value: null }, uCave: { value: 0 } };
 const GL = `vec3 L(vec3 c){ return pow(c, vec3(2.2)); }
   float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }`;
@@ -76,14 +77,31 @@ const shaft = new THREE.PointLight('#ffe0a6', 0, 13, 1.2); shaft.position.set(-.
 scene.add(sun, sky, pink, front, lamp, shaft);
 
 /* ── Models, light and pictures made in Blender ─────────────────────────────── */
-// the loading screen: every picture that arrives takes the ladder a bit deeper
-const veil = $('loading'), parts = 10 + (location.hash.length > 1 ? 7 : 0); let arrived = 0; const step = () => { if (!veil.isConnected) return; const q = Math.min(1, ++arrived / parts), n = Math.round(q * 100); veil.style.setProperty('--p', q); veil.setAttribute('aria-valuenow', n); veil.querySelector('b').textContent = n; };
-const lift = () => requestAnimationFrame(() => requestAnimationFrame(() => { veil.classList.add('done'); setTimeout(() => veil.remove(), reduce ? 0 : 650); }));
+// the loading screen: three brush strokes, trimmed along their middle line. How far they are painted follows what has really arrived
+const veil = $('loading'), parts = 12 + (location.hash.length > 1 ? 7 : 0); let arrived = 0, ready = false; const step = () => { if (!veil.isConnected) return; const q = Math.min(1, ++arrived / parts); veil.setAttribute('aria-valuenow', Math.round(q * 100)); };
+let inside, awake = false; const seen = new Promise((ok) => { inside = ok; });
+const lift = () => requestAnimationFrame(() => requestAnimationFrame(() => { ready = true; }));
+{ const cv = veil.firstElementChild, x = cv.getContext('2d'), pad = document.createElement('canvas'), k = pad.getContext('2d'), one = document.createElement('canvas'), o = one.getContext('2d'), ink = new Image(); ink.src = 'logo.webp'; pad.width = pad.height = one.width = one.height = 840;
+  const lines = ['M-6 176C14 196 38 196 58 180C98 150 128 92 156 48L196 -14', 'M163 22L163 246', 'M55 92C54 122 66 129 92 129C150 129 205 114 272 104'].map((d) => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', d); return [new Path2D(d), e.getTotalLength()]; });
+  const lim = (t) => Math.max(0, Math.min(1, t)), ease = (t) => { t = lim(t); let a = 0, b = 1, m = .5; for (let i = 0; i < 18; i++) { m = (a + b) / 2; if (2.4 * m * (1 - m) ** 2 + .6 * m * m * (1 - m) + m ** 3 < t) a = m; else b = m; } return m * m * (3 - 2 * m); }, AT = [123, 118];       // ease: Easy Ease with 80% influence on both keys, so the speed graph is one peak in the middle. The zoom has its own curve: it only eases in. AT: solid paint near the middle of the A. It stays where it is while everything opens around it
+  const mark = $('logo'); mark.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  let pale, clock = 0, late = 0, wait = 0, calm = 0, grow = 0, last = 0; const end = () => { awake = true; veil.remove(); mark.classList.add('on'); inside(); };
+  const paint = (now) => { const dt = last ? Math.min(now - last, 34) : 0; last = now; const has = ink.complete && ink.naturalWidth;
+    if (reduce) { if (!ready) return requestAnimationFrame(paint); return end(); }
+    // painting starts once the hero is there and runs smoothly, so loading can never bend the curve. Until then a pale A waits
+    if (!ready || !has) wait = Math.min(1, wait + dt / 600); else if (calm < 3) calm = dt < 26 ? calm + 1 : 0; if (ready && (has || wait === 1) && (calm === 3 || (late += dt) > 400)) clock += dt; const legs = ease(clock / 560), bar = ease((clock - 520) / 440); grow = lim((clock - 930) / 640); if (grow === 1) return end();      // three moves, one after the other: the two legs, the stroke across, the way in
+    const dpr = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    if (grow < .5) { k.clearRect(0, 0, 840, 840); const far = legs * (lines[0][1] + lines[1][1]); let start = 0; lines.forEach(([p, len], i) => { const t = i === 2 ? bar : lim((far - start) / len); start += len; if (!t) return; o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, 840, 840); o.save(); o.setTransform(3, 0, 0, 3, 24, 60); o.lineWidth = 50; o.setLineDash([len * t, len * 2]); o.stroke(p); o.restore(); o.globalCompositeOperation = 'source-in'; o.drawImage(ink, i * 840, 0, 840, 840, 0, 0, 840, 840); k.drawImage(one, 0, 0); }); }
+    // the way in: the painted A becomes a window and we go through one of its strokes until nothing of the edge is left
+    const u = Math.min(w * .62, h * .46) / 264, e = grow ** 2.4, z = Math.exp(Math.log(Math.hypot(w, h) * .54 / (2.9 * u)) * e), px = w / 2 + (AT[0] - 132) * u, py = h / 2 + (AT[1] - 120) * u, cx = px, cy = py, S = u * z / 3, X0 = cx - (AT[0] + 8) * 3 * S, Y0 = cy - (AT[1] + 20) * 3 * S;       // S: screen pixels per picture pixel
+    const sx = (AT[0] + 8) * 3 - cx / S, sy = (AT[1] + 20) * 3 - cy / S, x0 = Math.max(0, sx), y0 = Math.max(0, sy), x1 = Math.min(840, sx + w / S), y1 = Math.min(840, sy + h / S), put = () => x.drawImage(pad, x0, y0, x1 - x0, y1 - y0, (x0 - sx) * S, (y0 - sy) * S, (x1 - x0) * S, (y1 - y0) * S);
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); if (!grow && has) { if (!pale) { pale = document.createElement('canvas'); pale.width = pale.height = 840; const q = pale.getContext('2d'); for (let i = 0; i < 3; i++) q.drawImage(ink, i * 840, 0, 840, 840, 0, 0, 840, 840); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#ecebf2'; q.fillRect(0, 0, 840, 840); } x.globalAlpha = Math.min(1, wait * 2); x.drawImage(pale, X0, Y0, 840 * S, 840 * S); x.globalAlpha = 1; } x.globalCompositeOperation = 'destination-out'; put(); x.globalCompositeOperation = 'source-over';
+    if (grow) awake = true; if (grow > .74) veil.classList.add('go'); veil.classList.add('on'); requestAnimationFrame(paint); }; requestAnimationFrame(paint); }
 const loader = new THREE.TextureLoader(), again = async (f, n = 4) => { for (;;) try { return await f(); } catch (e) { if (!--n) throw e; await new Promise((q) => setTimeout(q, 500)); } }, load = (u, srgb = true, flip = true) => again(() => new Promise((ok, no) => loader.load(u, (t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.flipY = flip; t.anisotropy = 8; step(); ok(t); }, undefined, no)));
 const TOP = ['ladder_top', 'hole'], ROOM = ['ladder_low', 'wall', 'floor', 'ceil', 'shaft', 'props', 'frames'], small = innerWidth < 700;
 const T = {}, json = (u) => again(() => fetch(u).then((q) => q.json())), pics = (l) => Promise.all(l.map(async (n) => { T[n] = await load(`b/${small && n !== 'relief' ? 's/' : ''}${n}.webp`, n !== 'relief', !TOP.includes(n) && !ROOM.includes(n)); }));
 // the surface and the soil come first; the room follows while people are still looking at the sunrise
-const firstPics = pics([...TOP, 'soil', 'relief', 'city', 'hedge', 'leaves', 'lawn']), [geos, stonesAt] = await Promise.all([json('b/shapes-top.json'), json('b/spots.json')]); await firstPics;
+const firstPics = pics([...TOP, 'soil', 'relief', 'city', 'hedge', 'leaves', 'stones', 'ladder_paint', 'lawn']), [geos, stonesAt] = await Promise.all([json('b/shapes-top.json'), json('b/spots.json')]); await firstPics;
 uni.uLawn = { value: T.lawn };
 const bytes = (b, K) => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new K(u.buffer); };
 const shape = (n) => { const d = geos[n], v = bytes(d.v, Uint16Array), c = v.length / 5, p = new Float32Array(c * 3), t = new Float32Array(c * 2); for (let i = 0; i < c; i++) { for (let k = 0; k < 3; k++) p[i * 3 + k] = d.min[k] + v[i * 5 + k] / 65535 * (d.max[k] - d.min[k]); t[i * 2] = v[i * 5 + 3] / 65535; t[i * 2 + 1] = v[i * 5 + 4] / 65535; }
@@ -136,7 +154,12 @@ const flatGeo = (a) => { const g = new THREE.BufferGeometry(); g.setAttribute('p
 const merge = (list) => flatGeo(list.flatMap((g) => [...(g.index ? g.toNonIndexed() : g).attributes.position.array]));
 const add = (geo, mat, parent = scene) => { const m = new THREE.Mesh(geo, mat); parent.add(m); return m; };
 const ladder = new THREE.Group(); ladder.position.z = -7; scene.add(ladder);
-const ladderTop = put('ladder_top', ladder, { day: true, dots: 0, code: 'c = pow(c, vec3(1.02, 1.12, 1.25));' }), ladderLow = new THREE.Group(); ladder.add(ladderLow); ladderTop.position.z = ladderLow.position.z = 7;
+uni.uArt = { value: T.ladder_paint };
+const ladderTop = put('ladder_top', ladder, { day: true, dots: 0, head: GL + ' uniform sampler2D uArt;', code: `vec3 N = normalize(cross(dFdx(vW), dFdy(vW))); if (N.z < 0.) N = -N; float px = vW.x - sign(vW.x) * 1.02, y = vW.y, low = clamp((2.9 - y) / 3., 0., 1.); vec3 p;       // clean faces, one colour each, no brush marks
+    if (abs(vW.x) > .70) { p = mix(vec3(.95, .64, .12), vec3(.88, .47, .08), low); if (N.x < -.35) p = mix(vec3(1., .93, .66), vec3(1., .80, .30), low); if (N.x > .35) p = mix(vec3(.80, .30, .60), vec3(.46, .24, .80), low); if (N.y > .35) p = vec3(1., .92, .68); }
+    else { p = N.y > .30 ? vec3(1., .78, .28) : N.y < -.35 ? vec3(.56, .23, .11) : vec3(.72, .36, .10); p *= mix(.72, 1., smoothstep(.72, .52, abs(vW.x))); }
+    float dd = 2.6 - vW.z; vec2 at = vec2((vW.x / dd + .20) / .40, ((y - .79) / dd + .15) / .40);      // the ladder's light is one picture, painted from where the visitor stands (b/ladder_paint). Faces that spot cannot see use the plain colours
+    vec4 art = texture2D(uArt, at); vec3 q = L(p); float seen = smoothstep(.0, .06, dot(N, normalize(vec3(0., .79, 2.6) - vW))) * step(.9, art.a); c = mix(q, art.rgb, seen);` }), ladderLow = new THREE.Group(); ladder.add(ladderLow); ladderTop.position.z = ladderLow.position.z = 7;
 
 /* ── The surface ───────────────────────────────────────────────────────────── */
 const above = new THREE.Group(), under = new THREE.Group(); scene.add(above, under);
@@ -155,6 +178,8 @@ const LAWN = GL + `
     float far = smoothstep(3., 34., d), path = exp(-pow((p.x - d * tan(uSX)) / (1.2 + d * .20), 2.)) * day * (.10 + .62 * far); c = mix(c, vec3(1.02, .92, .26) * (.42 + dot(c, vec3(.4, .7, .1))), path);
     float patchy = smoothstep(.44, .66, n(p * vec2(.55, 1.5) + 3.) * .62 + n(p * vec2(1.7, 4.2)) * .38), close = 1. - smoothstep(3.6, 13., d);          // the foreground sits in shade, with a few broad strokes of sun across it
     c *= mix(vec3(1.), mix(vec3(.20, .36, .30), vec3(.86, .92, .62), patchy * (1. - .55 * close)), min(1., close * 1.15) * day);
+    { float st = n(vec2(p.x * .42 + p.y * .35, p.y * 1.25) + 7.) * .65 + n(vec2(p.x * 1.5 + p.y * .8, p.y * 3.4)) * .35; vec3 q = mix(vec3(.09, .25, .11), vec3(.25, .45, .09), smoothstep(3.2, 7.5, d)); q = mix(q, vec3(.52, .64, .10), smoothstep(6.5, 14., d)); q = mix(q, vec3(.76, .78, .17), smoothstep(14., 40., d));
+      q = mix(q, mix(vec3(.56, .62, .10), vec3(.96, .86, .24), smoothstep(7., 22., d)), smoothstep(.53, .60, st) * mix(.62, .85, smoothstep(4., 10., d)) * (1. - smoothstep(11., 20., d))); q = mix(q, q * vec3(.55, .68, .80), smoothstep(.40, .33, st) * .7 * (1. - smoothstep(11., 20., d))); c = mix(c, q * (.72 + .75 * dot(c, vec3(.3, .6, .1))), .72 * day); }   // painted tones: dark by our feet, gold at the back, broad strokes of sun between
     c *= mix(vec3(.42, .46, .80), vec3(1.), day); return mix(c, c * vec3(.17, .27, .34), shadow(p) * day); }
   float rim(vec2 p){ vec2 q = (p - vec2(0., -7.)) / vec2(${HOLE.x}, ${HOLE.z}); return length(q) + (n(p * 5.) - .5) * .07; }`;
 const field = new THREE.Mesh(new THREE.PlaneGeometry(700, 240), new THREE.ShaderMaterial({ uniforms: uni,
@@ -176,8 +201,8 @@ function blades(list, seg, { lawn = false, parent = above } = {}) {
     fragmentShader: `varying vec2 vUv; varying float vT; varying vec3 vG; varying float vS; vec3 L(vec3 c){ return pow(c, vec3(2.2)); }
       void main(){ vec3 g = vG, c;
         #ifdef SHORT
-          c = g * mix(.20, 1.34, vUv.y) * (.66 + .6 * vT) * (vUv.x < .5 ? 1.18 : .68);
-          float hot = step(.80, vT) * (1. - vS); c = mix(c, mix(vec3(.30, .52, .06), vec3(.98, .90, .30), vUv.y), hot * smoothstep(.25, .9, vUv.y) * .85);   // one blade in five catches the sun, edge to tip
+          c = g * mix(.42, 1.30, vUv.y) * (.80 + .36 * vT) * (vUv.x < .5 ? 1.12 : .82);
+          float hot = step(.86, vT) * (1. - vS) * smoothstep(.22, .40, g.r); c = mix(c, mix(vec3(.30, .52, .06), vec3(.98, .90, .30), vUv.y), hot * smoothstep(.25, .9, vUv.y) * .85);   // one blade in five catches the sun, edge to tip
         #else
           c = mix(vec3(.015, .09, .07), mix(vec3(.28, .56, .08), vec3(.96, .88, .24), vT * vT), smoothstep(.12, .95, vUv.y)); c *= vUv.x < .5 ? 1.16 : .52;
           c = mix(c, vec3(1., .86, .42), smoothstep(.80, 1., abs(vUv.x - .5) * 2. + vUv.y * .25) * smoothstep(.25, .8, vUv.y) * .7);   // light through the edge
@@ -204,22 +229,26 @@ const leafMat = new THREE.ShaderMaterial({ transparent: true, side: THREE.Double
   const L = [[-2.3, -.5, .8, 1], [2.4, -.45, .78, -1], [-.86, -.35, .34, 1], [.92, -.30, .32, -1], [-3.0, -.2, .7, 1], [3.1, -.2, .7, -1]]; for (let i = 0; i < 16; i++) L.push([R(-3.2, 3.2), R(-.5, -.05), R(.16, .27), R() < .5 ? 1 : -1]);
   const g = new THREE.PlaneGeometry(1.4, 1.1); g.translate(.35, .5, 0); L.sort((a, b) => a[1] - b[1]).forEach(([x, z, k, d]) => { const m = new THREE.Mesh(g, leafMat); m.scale.set(d * k, k, 1); m.position.set(x * (small && k > .6 ? .6 : 1), -.03, z + EDGE); m.renderOrder = 30; above.add(m); });
   // two big clumps growing out of the lawn just behind the cut edge; the lens decides whether they are sharp, like everything else
-  const big = new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, uniforms: { ...uni, uMap: { value: T.leaves } }, vertexShader: leafMat.vertexShader, fragmentShader: `uniform sampler2D uMap; uniform float uSun; varying vec2 vUv; void main(){ vec4 t = texture2D(uMap, vUv); if (t.a < .3) discard; vec3 c = t.rgb * mix(.10, 1.75, smoothstep(.17, .56, vUv.y)) * vec3(1.15, 1.05, .9); gl_FragColor = vec4(mix(c * vec3(.35, .40, .70), c, smoothstep(-.04, .07, uSun)), t.a); }` });
+  const big = new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, uniforms: { ...uni, uMap: { value: T.leaves } }, vertexShader: leafMat.vertexShader, fragmentShader: `uniform sampler2D uMap; uniform float uSun; varying vec2 vUv; void main(){ vec4 t = texture2D(uMap, vUv); if (t.a < .3) discard; vec3 c = t.rgb * mix(.10, 1.50, smoothstep(.17, .60, vUv.y)) * vec3(1.15, 1.05, .9); gl_FragColor = vec4(mix(c * vec3(.35, .40, .70), c, smoothstep(-.04, .07, uSun)), t.a); }` });
   [[-1, 1.74, .05, -.10], [1, 1.60, .02, -.10], [-1, 1.30, .30, -.20], [1, 1.36, .26, -.20]].forEach(([d, k, dx, dz]) => { const m = new THREE.Mesh(g, big); m.scale.set(-d * k, k, 1); m.position.set(d, -.17 * k, EDGE + dz);   // roots below the ground line: lawn, soil and edge grass all cover them
      m.renderOrder = 31; m.userData.d = d; m.userData.dx = dx; m.userData.k = k; lens.add(m); }); above.add(lens); }
+
+// two boulders far out on the lawn, one each side. They stand in the ground; their own grass hides where they enter it
+const boulders = [[-1, 0], [1, .5]].map(([d, u]) => { const g = new THREE.PlaneGeometry(2.6, 1.625), a = g.attributes.uv; for (let i = 0; i < 4; i++) a.setX(i, a.getX(i) * .5 + u); const m = new THREE.Mesh(g, leafMat.clone()); m.material.uniforms = { ...uni, uTime: { value: 0 }, uMap: { value: T.stones } }; m.position.set(d * 9, .55, -11.5); m.renderOrder = 22; m.userData.d = d; above.add(m); return m; });
 
 /* The hole: a dirt shaft through the ground, with crumbs round its lip. */
 put('hole', above, { day: true, side: THREE.DoubleSide });
 
+const PINK_SKY = true;                                          // pink at the bottom, light blue, then dark blue. false = the all-blue sky from before
 /* The sky: colour bands and the sun. Its rays are made after the scene, see Sunlight. */
 const dome = new THREE.Mesh(new THREE.SphereGeometry(900, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: uni,
   vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * viewMatrix * vec4(position + cameraPosition, 1.); }`,
-  fragmentShader: `uniform float uSun, uTime, uSX; varying vec3 vD; ${GL}
+  fragmentShader: `uniform float uSun, uTime, uSX, uSR; varying vec3 vD; ${GL}
     void main(){ vec3 d = normalize(vD); vec2 q = vec2(atan(d.x, -d.z), asin(d.y)); float day = smoothstep(-.05, .07, uSun);
       float t = q.y + (1. - day) * .06, side = smoothstep(-.2, .9, q.x - uSX);                             // sky blue everywhere, paler towards the horizon
-      vec3 c = mix(vec3(.75, .85, .96), vec3(.43, .70, .95), smoothstep(-.02, .10, t + side * .04)); c = mix(c, vec3(.24, .58, .92), smoothstep(.07, .26, t + side * .06)); c = mix(c, vec3(.11, .46, .85), smoothstep(.22, .50, t)); c = mix(c, vec3(.05, .33, .72), smoothstep(.45, .85, t));
+      ${PINK_SKY ? `vec3 c = mix(vec3(1., .76, .78), vec3(.96, .85, .88), smoothstep(.02, .12, t)); c = mix(c, vec3(.56, .80, .97), smoothstep(.09, .24, t + side * .03)); c = mix(c, vec3(.24, .58, .93), smoothstep(.20, .36, t + side * .04)); c = mix(c, vec3(.08, .41, .83), smoothstep(.30, .55, t)); c = mix(c, vec3(.03, .26, .66), smoothstep(.50, .88, t));` : `vec3 c = mix(vec3(.75, .85, .96), vec3(.43, .70, .95), smoothstep(-.02, .10, t + side * .04)); c = mix(c, vec3(.24, .58, .92), smoothstep(.07, .26, t + side * .06)); c = mix(c, vec3(.11, .46, .85), smoothstep(.22, .50, t)); c = mix(c, vec3(.05, .33, .72), smoothstep(.45, .85, t));`}
       c += (n(q * vec2(5., 9.) + 4.) - .5) * vec3(.04, .05, .04) * smoothstep(.1, .3, t);
-      vec2 s = q - vec2(uSX, uSun); float r = length(s), a = atan(s.x, s.y);
+      vec2 s = d.z < -.05 ? (d.xy / -d.z - vec2(tan(uSX), tan(uSun) / cos(uSX))) * .0765 / uSR : vec2(9.); float r = length(s), a = atan(s.x, s.y);
       float brush = n(vec2(a * 3.2, r * 9.)) * .6 + n(q * vec2(16., 26.)) * .4, low = 1. - smoothstep(.0, .42, q.y);      // the glow is painted: cream, then apricot. It stays darker than the disc, so the sun keeps a clean edge
       c = mix(c, vec3(1., .88, .80), clamp(exp(-r * 6.4) * (.90 + .6 * brush), 0., 1.) * .82 * day); c = mix(c, vec3(1., .78, .46), clamp(exp(-(r - .075) * 10.) * (.62 + .60 * brush) * (.75 + .3 * low), 0., 1.) * .95 * day);
       c = mix(c, mix(vec3(1., .90, .46), vec3(.995, .955, .60), smoothstep(-.07, .05, s.y + (brush - .5) * .03)), 1. - smoothstep(.0760, .0768, r));
@@ -228,7 +257,7 @@ dome.renderOrder = 10;    /* last, so only the sky you can see is painted */ dom
 
 /* The city and the hedges: rendered in Blender from this exact camera spot, stood up at their real distance. */
 [['city', 125, 20], ['hedge', 62, 21]].forEach(([n, D, o]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.56 * D, .52 * D), new THREE.ShaderMaterial({ transparent: true, uniforms: { ...uni, uMap: { value: T[n] } }, vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-  fragmentShader: `uniform sampler2D uMap; uniform float uSun, uIn, uSX; varying vec2 vUv; ${GL} void main(){ vec4 t = texture2D(uMap, vUv${n === 'city' ? ' + vec2(sign(vUv.x - .5) * uIn, 0.)' : ''}); if (t.a < .35) discard; float day = smoothstep(-.04, .07, uSun); vec3 c = t.rgb; ${n === 'hedge' ? 'c = mix(mix(c, L(vec3(.13, .25, .30)), .38), c, smoothstep(.05, .20, vUv.y)); { float e = ((vUv.x - .5) * 2.56 - tan(uSX)) / .16; c += c * vec3(2.6, 1.05, .10) * exp(-e * e) * smoothstep(.16, .30, vUv.y) * day; }' : ''} gl_FragColor = vec4(mix(c * vec3(.22, .25, .62), c, day), t.a); }` })); m.position.set(0, .79 + .24 * D, CAM_Z - D); m.renderOrder = o; above.add(m); });
+  fragmentShader: `uniform sampler2D uMap; uniform float uSun, uIn, uSX; varying vec2 vUv; ${GL} void main(){ vec4 t = texture2D(uMap, vUv${n === 'city' ? ' + vec2(vUv.x < .5 ? 0. : uIn, 0.)' : ''}); if (t.a < .35) discard; float day = smoothstep(-.04, .07, uSun); vec3 c = t.rgb; ${n === 'hedge' ? 'c = mix(mix(c, L(vec3(.13, .25, .30)), .38), c, smoothstep(.05, .20, vUv.y)); { float e = ((vUv.x - .5) * 2.56 - tan(uSX)) / .16; c += c * vec3(2.6, 1.05, .10) * exp(-e * e) * smoothstep(.16, .30, vUv.y) * day; }' : ''} gl_FragColor = vec4(mix(c * vec3(.22, .25, .62), c, day), t.a); }` })); m.position.set(0, .79 + .24 * D, CAM_Z - D); m.renderOrder = o; above.add(m); });
 
 /* ── The soil face: a modelled wall looking straight at us ──────────────────── */
 const soil = new THREE.Group(); soil.renderOrder = -20; scene.add(soil);
@@ -240,10 +269,8 @@ const spots = stonesAt.map(([x, y, s, z]) => ({ x, y, s, z }));          // wher
   const c = document.createElement('canvas'), im = T.relief.image, w = c.width = im.width, h = c.height = im.height, x = c.getContext('2d', { colorSpace: 'srgb' }); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, w, h).data, W = SOIL_W, H = SOIL_H, p = [], t = [], idx = [], R2 = h + 4;
   for (let j = 0; j < R2; j++) for (let i = 0; i < w; i++) { const k = Math.min(j, h - 1), q = (k * w + i) * 4, z = (d[q] * 256 + d[q + 1]) / 65535 * 2 - 1, f = Math.max(0, j - h + 1); p.push((i / (w - 1) - .5) * W, -k / (h - 1) * H + f * .02, EDGE + z * (1 - f / 6) - f * .22); t.push(i / (w - 1), f ? f * .22 / H : 1 - k / (h - 1)); }
   for (let j = 0; j < R2 - 1; j++) for (let i = 0; i < w - 1; i++) { const a = j * w + i; idx.push(a, a + w, a + 1, a + 1, a + w, a + w + 1); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(t, 2)); g.setIndex(idx); add(g, baked(T.soil, { dots: .2, head: GL, code: `float y = vUv.y, x = (vUv.x - .5) * 6.4, lit = pow(smoothstep(.46, 1., y), 1.7);   // no light down here: a little daylight under the grass, then almost black
-    c = mix(c * vec3(.12, .13, .27), c * vec3(1.75, 1.42, 1.22), lit) + vec3(.0012, .0016, .008) * (1. - y); c *= mix(vec3(.22, .24, .36), vec3(1.), smoothstep(.0, .075 + .03 * n(vec2(x * 5., 2.)), 1. - y)); c *= mix(.12, 1., smoothstep(.0, .24, y));   // the overhanging grass keeps the top edge in shadow
-    float a = x + (1. - y) * .8 * sign(x) * smoothstep(0., 3., abs(x)), s = n(vec2(a * 2.6 + uTime * .05, 1.)) * .5 + n(vec2(a * 6.5 - uTime * .09, 5.)) * .32 + n(vec2(a * 15. + uTime * .12, 9.)) * .18;
-    s = pow(smoothstep(.38, .86, s), 1.4) * pow(smoothstep(.40, 1., y), 1.6) * exp(-pow(x / 3.6, 2.)); c += vec3(.50, .20, .05) * (.10 + 2.6 * dot(c, vec3(.4))) * s * smoothstep(-.04, .07, uSun);` }), soil); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(t, 2)); g.setIndex(idx); add(g, baked(T.soil, { dots: .2, head: GL, code: `float y = vUv.y, x = (vUv.x - .5) * 6.4, lit = .05 * smoothstep(.40, .75, y); c *= mix(1., .62, smoothstep(.55, 1., y));   // no light on the soil, not at the top either
+    c = mix(c * vec3(.12, .13, .27), c * vec3(1.75, 1.42, 1.22), lit) + vec3(.0012, .0016, .008) * (1. - y); c *= mix(vec3(.22, .24, .36), vec3(1.), smoothstep(.0, .075 + .03 * n(vec2(x * 5., 2.)), 1. - y)); c *= mix(.12, 1., smoothstep(.0, .24, y));   // the overhanging grass keeps the top edge in shadow` }), soil); }
 { const m = new THREE.Mesh(new THREE.PlaneGeometry(40, 1.2), new THREE.MeshBasicMaterial({ color: '#000' })); m.position.set(0, -SOIL_H + .35, EDGE - .45); soil.add(m); const u = new THREE.Mesh(new THREE.PlaneGeometry(40, 2), m.material); u.rotation.x = Math.PI / 2; u.position.set(0, CEIL + .03, EDGE - 1.4); soil.add(u); }   // solid dark behind the soil's lower edge, so nothing shows between soil and ceiling
 // smooth(): share normals between touching faces, so dense meshes read as one curved surface
 const smooth = (g0) => { const g = g0.index ? g0.toNonIndexed() : g0, a = g.attributes.position.array, m = new Map(), keys = [], A = V(0, 0, 0), B = V(0, 0, 0), C = V(0, 0, 0);
@@ -363,15 +390,15 @@ spots.filter((q) => q.s > .1 && q.y > -2).forEach((q) => { const r = q.s * 1.15;
 /* ── Your painted clouds, drifting ──────────────────────────────────────────── */
 let clouds = null;
 function cloudPlane(tex) { clouds = new THREE.Mesh(new THREE.PlaneGeometry(470, 136.3), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...uni, uMap: { value: tex } }, vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-  fragmentShader: `uniform sampler2D uMap; uniform float uSun; varying vec2 vUv; ${GL} void main(){ vec4 t = texture2D(uMap, vUv); if (t.a < .02) discard; t.rgb = mix(t.rgb, vec3(1., .97, .93) * mix(.72, 1.02, smoothstep(.15, .75, dot(t.rgb, vec3(.3, .59, .11)))), .72); float day = smoothstep(-.05, .07, uSun); vec3 c = t.rgb; gl_FragColor = vec4(L(mix(c * vec3(.62, .58, .92), c, day)), t.a); }` }));
+  fragmentShader: `uniform sampler2D uMap; uniform float uSun; varying vec2 vUv; ${GL} void main(){ vec4 t = texture2D(uMap, vUv); if (t.a < .02) discard; { float l = dot(t.rgb, vec3(.3, .59, .11)); vec3 q = mix(vec3(.80, .58, .76), vec3(.96, .73, .76), smoothstep(.45, .68, l)); q = mix(q, vec3(1., .92, .85), smoothstep(.68, .84, l)); t.rgb = mix(t.rgb, q, .8); } float day = smoothstep(-.05, .07, uSun); vec3 c = t.rgb; gl_FragColor = vec4(L(mix(c * vec3(.62, .58, .92), c, day)), t.a); }` }));
   clouds.position.set(0, 145.3, CAM_Z - 235); clouds.renderOrder = -5; above.add(clouds); }
 
 /* ── Focus: anything off the focus distance has its colours pulled apart, instead of blurred ── */
 const SUN = { uS: { value: new THREE.Vector2() }, uAsp: { value: 1 }, uT: { value: 0 }, uPow: { value: 0 } };
 const rt = new THREE.WebGLRenderTarget(4, 4, { samples: 2, colorSpace: THREE.SRGBColorSpace }); rt.depthTexture = new THREE.DepthTexture(4, 4); rt.depthTexture.type = THREE.UnsignedIntType;
-const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, uPx: { value: new THREE.Vector2() }, uF: { value: 9.6 }, uOn: { value: 1 }, uDeep: { value: 0 }, uNear: { value: 0 }, uMis: { value: 1 }, tR: { value: null }, uS: SUN.uS, uAsp: SUN.uAsp, uPow: SUN.uPow, uT: SUN.uT, uLens: { value: new THREE.Vector3() }, uAt: { value: new THREE.Vector2() } },
+const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, uPx: { value: new THREE.Vector2() }, uF: { value: 9.6 }, uOn: { value: 1 }, uDeep: { value: 0 }, uNear: { value: 0 }, uMis: { value: 1 }, tR: { value: null }, uS: SUN.uS, uAsp: SUN.uAsp, uPow: SUN.uPow, uT: SUN.uT, uLens: { value: new THREE.Vector3() }, uAt: { value: new THREE.Vector2() }, uSR: uni.uSR },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
-  fragmentShader: `uniform sampler2D tC, tD, tR; uniform vec2 uPx, uS, uAt; uniform vec3 uLens; uniform float uAsp, uPow, uT; uniform float uF, uOn, uDeep, uMis, uNear; varying vec2 vUv; ${GL}
+  fragmentShader: `uniform sampler2D tC, tD, tR; uniform vec2 uPx, uS, uAt; uniform vec3 uLens; uniform float uAsp, uPow, uT, uSR; uniform float uF, uOn, uDeep, uMis, uNear; varying vec2 vUv; ${GL}
     float Z(vec2 u){ float d = texture2D(tD, u).r; return 240. / (1200.1 - (d * 2. - 1.) * 1199.9); }
     float slip(float z){ return z < uF ? min((uF - z) / z * 3.4, 9.) * uMis - .35 : -1.; }          // in screen pixels
     vec2 at(float s, float z0, float c0){ vec2 d = vec2(1., -.4) * uPx * s; float c = c0;
@@ -393,7 +420,7 @@ const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uni
         for (int i = 0; i < 5; i++) { float f = float(i), q = .52 + f * .15 - step(3.5, f) * .02, R = i == 1 ? .018 : i == 3 ? .036 : i == 4 ? .030 : .022; float e = length((vUv - uS) * A - ax * q); gh += (1. - smoothstep(R * .82, R, e)) * (.055 + .075 * smoothstep(R * .2, R, e)); }
         k += gh * .40 * uPow * vec3(1., .95, .75); }
       if (uPow > .001 && texture2D(tD, vUv).r > .99999) {                                             // thin rings round the sun: they breathe in and out, and a soft light travels outwards through them
-        vec3 e = vec3((vUv.x * 2. - 1.) / uLens.x, (vUv.y * 2. - 1. + uLens.z) / uLens.y, -1.); vec2 s = vec2(atan(e.x, 1.), asin(e.y / length(e))) - uAt; float r = length(s) / .0765, a = atan(s.x, s.y), w = max(uPx.y / uLens.y * 2. / .0765 * .95, .012), o = 0.;
+        vec3 e = vec3((vUv.x * 2. - 1.) / uLens.x, (vUv.y * 2. - 1. + uLens.z) / uLens.y, -1.); vec2 s = e.xy - uAt; float r = length(s) / uSR, a = atan(s.x, s.y), w = max(uPx.y / uLens.y * 2. / uSR * .95, .012), o = 0.;
         if (r > 1. && r < 3.6) { float open = mix(.55, 1., uPow), t = uT * 1.05; vec4 R = 1. + (vec4(.33, .72, .79, 1.46) + vec4(.045, .075, .080, .13) * sin(t - vec4(0., .9, .9, 1.8))) * open;
           vec4 g = 1. - smoothstep(vec4(w * .6), vec4(w * 1.7), abs(r - R)), lit = .62 + .38 * sin(t * 1.3 - vec4(0., 1.5, 1.5, 3.)); float hand = .62 + .38 * n(vec2(a * 7., 3.));
           o = dot(g * lit, vec4(.95, .80, .55, .50) * vec4(1., hand, 1., hand)); o += (1. - smoothstep(w * .6, w * 1.7, abs(r - R.w - .075))) * lit.w * .34 * smoothstep(.35, .55, n(vec2(a * 9., 8.)));
@@ -461,10 +488,10 @@ links.forEach((a, i) => a.addEventListener('focus', () => { if (a.matches(':focu
 
 /* ── Controls and loop. Camera is smooth; everything drawn moves on twos ────────── */
 let dirty = true; const state = { ink: true, mis: true, dots: true };
-let gaps = [], before = 0, lastP = -1, tick = -1, sunT = -1, sunTop = .128;
+let gaps = [], before = 0, lastP = -1, tick = -1, sunT = -1, held = -1, sunTop = .128;
 post.uniforms.tR.value = rayRT.texture; const sunAt = V(0, 0, 0);
 function present() {                                             // sunlight and focus only: cheap enough for every frame, while the scene itself is redrawn on twos
-  const day = clamp01((uni.uSun.value + .05) / .11); SUN.uPow.value = above.visible ? day * day : 0; const e = camera.projectionMatrix.elements; post.uniforms.uLens.value.set(e[0], e[5], e[9]); post.uniforms.uAt.value.set(uni.uSX.value, uni.uSun.value);
+  const day = clamp01((uni.uSun.value + .05) / .11); SUN.uPow.value = above.visible ? day * day : 0; const e = camera.projectionMatrix.elements; post.uniforms.uLens.value.set(e[0], e[5], e[9]); post.uniforms.uAt.value.set(Math.tan(uni.uSX.value), Math.tan(uni.uSun.value) / Math.cos(uni.uSX.value));
   if (SUN.uPow.value) { sunAt.set(Math.sin(uni.uSX.value) * Math.cos(uni.uSun.value), Math.sin(uni.uSun.value), -Math.cos(uni.uSX.value) * Math.cos(uni.uSun.value)).multiplyScalar(800).add(camera.position).project(camera); SUN.uS.value.set(sunAt.x / 2 + .5, sunAt.y / 2 + .5); renderer.setRenderTarget(rayRT); renderer.render(rayScene, flatCam); }
   renderer.setRenderTarget(null); renderer.render(postScene, flatCam);
 }
@@ -476,11 +503,12 @@ function loop(now) {
   if (t12 !== tick) { tick = t12;                                   // drawn things, the rays and the clouds move on twos
     if (!reduce) { uni.uTime.value = now / 1000; if (clouds) clouds.position.x = Math.sin(now / 90000) * 5; dirty = true; }
     const f = reduce ? 0 : 1 + (t12 >> 1) % 4; if (f !== uni.uFrame.value && state.ink) { uni.uFrame.value = f; dirty = true; } }
-  sunT = reduce ? 1e6 : sunT < 0 ? 0 : sunT + Math.min(now - before, 50);                                   // its own clock: a slow start pauses the sunrise, it never skips it
-  const up = sm(0, 1, clamp01(sunT / 5200) ** .8), s = -.075 + (sunTop + .075) * up; if (s !== uni.uSun.value) { uni.uSun.value = s; dirty = true; }   // sunrise
+  sunT = reduce ? 1e6 : sunT < 0 ? 2200 : Math.min(sunT + Math.min(now - before, 50), awake ? 1e9 : 2200);                                   // its own clock: a slow start pauses the sunrise, it never skips it
+  const up = sm(0, 1, clamp01(sunT / 5200) ** .8), low = .002 - uni.uSR.value, s = low + (sunTop - low) * up; if (s !== uni.uSun.value) { uni.uSun.value = s; dirty = true; }   // sunrise
   // resolution drops only when frames are really being missed during a scroll (GPU timers mislead: an idle chip slows itself down)
   const gap = now - before; before = now; hover(Math.min(gap, 100)); if (p !== lastP && gap < 120) { gaps.push(gap); if (gaps.length === 40) { const m = gaps.sort((a, b) => a - b)[20]; gaps = []; if (m > 24 && quality > .82) { quality -= .09; resize(); } } }
   SUN.uT.value = reduce ? 0 : sunT / 1000;
+  if (veil.isConnected) { if (held === tick) return; held = tick; dirty = true; }                    // while the A plays, the scene behind it moves on twos only, so the A gets every frame
   if (!dirty && p === lastP) { if (above.visible && !reduce) present(); return; }
   dirty = false; lastP = p; placeCamera(p);
   draw();
@@ -492,7 +520,7 @@ function resize(e) {
   const w = innerWidth, h = tall(); if (e && sized === w + 'x' + h) return; sized = w + 'x' + h; const dpr = Math.max(.8, Math.min(devicePixelRatio || 1, w < 700 ? 2 : 1.5) * quality);
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); uni.uDpr.value = dpr; rt.setSize(Math.round(w * dpr), Math.round(h * dpr)); rayRT.setSize(Math.round(w * dpr / 3), Math.round(h * dpr / 3)); SUN.uAsp.value = w / h; post.uniforms.uPx.value.set(1 / w, 1 / h);
   camera.aspect = w / h; camera.fov = Math.max(50, THREE.MathUtils.radToDeg(2 * Math.atan(1.75 / (w / h) / 9.6))); camera.updateProjectionMatrix(); dirty = true;
-  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect; const slim = clamp01((.45 - half) / .2); uni.uSX.value = -Math.atan(Math.min(.30, half * (.92 - .40 * slim))); sunTop = .128 + .134 * slim; uni.uIn.value = Math.min(.24, Math.max(0, .83 - half) * .55) / 2.56; const gs = THREE.MathUtils.clamp(half / .83, .52, 1); lens.children.forEach((m) => { m.position.x = m.userData.d * (Math.min(1.9, half * 1.56) + (m.userData.dx - .27) * gs); m.scale.set(-m.userData.d * m.userData.k * gs, m.userData.k * gs, 1); m.visible = half > .45 || !(m.userData.dx > .1); });
+  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect; const slim = clamp01((.45 - half) / .2); uni.uSX.value = -Math.atan(Math.min(.30, half * (.92 - .64 * slim))); sunTop = .128 + .007 * slim; uni.uSR.value = .0765 + .0485 * slim; uni.uIn.value = Math.min(.24, Math.max(0, .83 - half) * .55) / 2.56; const gs = THREE.MathUtils.clamp(half / .83, .52, 1); boulders.forEach((m) => { m.position.x = m.userData.d * Math.min(9.6, half * 14.1 * .80); m.visible = half > .40; }); lens.children.forEach((m) => { m.position.x = m.userData.d * (Math.min(1.9, half * 1.56) + (m.userData.dx - .27) * gs); m.scale.set(-m.userData.d * m.userData.k * gs, m.userData.k * gs, 1); m.visible = half > .45 || !(m.userData.dx > .1); });
 }
 
 /* ── Start ─────────────────────────────────────────────────────────────────── */
@@ -500,7 +528,7 @@ const [atlas, cl] = await Promise.all([load('strokes.webp', false), load('hero/c
 uni.uAtlas.value = atlas; cloudPlane(cl);
 const back = links.findIndex((a) => a.pathname === '/projects/' + location.hash.slice(1)); addEventListener('resize', resize); resize();
 if (back >= 0) { goTo(back); history.replaceState(null, '', '/'); }                    // "Back" on a project page returns to that project's folder, once the room is there
-requestAnimationFrame(loop); const roomIn = room(), filesIn = Promise.all([document.fonts.load('800 80px "Bricolage Grotesque"'), document.fonts.load('600 40px "Bricolage Grotesque"')]).catch(() => 0).then(() => { makeFiles(); dirty = true; });
+requestAnimationFrame(loop); const roomIn = back >= 0 ? room() : seen.then(room), filesIn = Promise.all([document.fonts.load('800 80px "Bricolage Grotesque"'), document.fonts.load('600 40px "Bricolage Grotesque"')]).catch(() => 0).then(() => { makeFiles(); dirty = true; });
 if (back >= 0) Promise.allSettled([roomIn, filesIn]).then(lift); else lift();
 // draw the underground a few times off screen while people look at the sunrise, so the graphics card has met everything before they scroll there
 Promise.all([roomIn, filesIn]).then(async () => { const nap = (t) => new Promise((q) => setTimeout(q, t)); for (const f of cards.children) { f.traverse((m) => { const u = m.material?.uniforms; if (u) for (const k in u) if (u[k].value?.isTexture && u[k].value.image) renderer.initTexture(u[k].value); }); await nap(40); }
