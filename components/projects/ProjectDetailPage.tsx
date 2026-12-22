@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Project } from '@/types/project';
 import { ProjectComicStrip } from './ProjectComicStrip';
@@ -153,13 +152,14 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-28">
 
         {/* Back link */}
-        <Link
-          href="/#works"
+        {/* a plain link: the homepage is a separate 3D page, so it needs a full page load */}
+        <a
+          href={`/#${project.slug}`}
           className="proj-back inline-flex items-center gap-1.5 text-sm text-[#64748b] hover:text-[#0f172a] transition-colors mb-10 font-medium"
         >
           <ArrowLeft className="w-4 h-4" />
           Back
-        </Link>
+        </a>
 
         {/* Two-column layout */}
         <div className="flex gap-12 lg:gap-20">
