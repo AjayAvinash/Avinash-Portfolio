@@ -205,12 +205,12 @@ const dome = new THREE.Mesh(new THREE.SphereGeometry(900, 24, 16), new THREE.Sha
   vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * viewMatrix * vec4(position + cameraPosition, 1.); }`,
   fragmentShader: `uniform float uSun, uTime, uSX; varying vec3 vD; ${GL}
     void main(){ vec3 d = normalize(vD); vec2 q = vec2(atan(d.x, -d.z), asin(d.y)); float day = smoothstep(-.05, .07, uSun);
-      float t = q.y + (1. - day) * .06, side = smoothstep(-.2, .9, q.x - uSX);                             // deep blue nearly everywhere; lavender and peach only just above the bushes
-      vec3 c = mix(vec3(.90, .66, .74), vec3(.62, .60, .92), smoothstep(-.02, .07, t + side * .04)); c = mix(c, vec3(.28, .47, .88), smoothstep(.05, .18, t + side * .06)); c = mix(c, vec3(.09, .35, .76), smoothstep(.13, .36, t)); c = mix(c, vec3(.05, .25, .62), smoothstep(.30, .55, t)); c = mix(c, vec3(.03, .17, .47), smoothstep(.50, .85, t));
-      c += (n(q * vec2(5., 9.) + 4.) - .5) * vec3(.05, .07, .07) * smoothstep(.1, .3, t);
+      float t = q.y + (1. - day) * .06, side = smoothstep(-.2, .9, q.x - uSX);                             // sky blue everywhere, paler towards the horizon
+      vec3 c = mix(vec3(.80, .93, 1.), vec3(.53, .82, .99), smoothstep(-.02, .10, t + side * .04)); c = mix(c, vec3(.31, .69, .97), smoothstep(.07, .26, t + side * .06)); c = mix(c, vec3(.16, .55, .92), smoothstep(.22, .50, t)); c = mix(c, vec3(.08, .42, .84), smoothstep(.45, .85, t));
+      c += (n(q * vec2(5., 9.) + 4.) - .5) * vec3(.04, .05, .04) * smoothstep(.1, .3, t);
       vec2 s = q - vec2(uSX, uSun); float r = length(s), a = atan(s.x, s.y);
-      float brush = n(vec2(a * 3.2, r * 9.)) * .6 + n(q * vec2(16., 26.)) * .4, low = 1. - smoothstep(.0, .42, q.y);      // the glow is painted: wide lilac, then peach, then hot orange hugging the horizon
-      c = mix(c, vec3(.74, .50, .86), clamp(exp(-r * 3.9) * (.85 + .5 * brush), 0., 1.) * .85 * day); c = mix(c, vec3(1., .62, .46), clamp(exp(-r * 6.4) * (1.1 + .7 * brush) * (.55 + .6 * low), 0., 1.) * day); c = mix(c, vec3(1., .74, .30), clamp(exp(-(r - .075) * 12.5) * (.85 + .35 * brush), 0., 1.) * day);
+      float brush = n(vec2(a * 3.2, r * 9.)) * .6 + n(q * vec2(16., 26.)) * .4, low = 1. - smoothstep(.0, .42, q.y);      // the glow is painted: pale cream, then soft yellow, then gold. No pink or orange over the blue: that turns purple
+      c = mix(c, vec3(1., .97, .86), clamp(exp(-r * 4.6) * (.85 + .5 * brush), 0., 1.) * .62 * day); c = mix(c, vec3(1., .93, .66), clamp(exp(-r * 8.) * (1.1 + .7 * brush) * (.75 + .3 * low), 0., 1.) * .9 * day); c = mix(c, vec3(1., .82, .36), clamp(exp(-(r - .075) * 17.) * (.85 + .35 * brush), 0., 1.) * day);
       c = mix(c, mix(vec3(1., .84, .30), vec3(1., .95, .56), smoothstep(-.07, .06, s.y)), 1. - smoothstep(.0755, .0775, r));
       gl_FragColor = vec4(L(min(c, 1.)), 1.); }` }));
 dome.renderOrder = 10;    /* last, so only the sky you can see is painted */ dome.frustumCulled = false; above.add(dome);
@@ -250,7 +250,7 @@ const room = async () => { const [g] = await Promise.all([json('b/shapes-room.js
 { const glow = new THREE.Mesh(new THREE.CircleGeometry(3, 24), new THREE.MeshBasicMaterial({ color: '#7a4a38' })); glow.rotation.x = Math.PI / 2; glow.position.set(0, -.3, -7); under.add(glow); }
 
 { // a faint cool haze around the laptop, and dust turning slowly in the light
-  const haze = (w, h, x, y, z, c, k, o) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...uni, uC: { value: new THREE.Color(c) } }, vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`, fragmentShader: `uniform vec3 uC; uniform float uTime; varying vec2 vUv; ${GL} void main(){ vec2 d = (vUv - .5) * 2.; float a = pow(max(0., 1. - length(d)), 1.6) * (.7 + .5 * n(vUv * vec2(5., 3.) + vec2(uTime * .06, 0.))); gl_FragColor = vec4(uC * a * float(${k.toFixed(3)}), 1.); }` })); m.position.set(x, y, z); m.renderOrder = o; under.add(m); };
+  const haze = (w, h, x, y, z, c, k, o) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...uni, uC: { value: new THREE.Color(c) } }, vertexShader: `varying vec2 vUv; varying float vNear; void main(){ vUv = uv; vec4 e = modelViewMatrix * vec4(position, 1.); vNear = smoothstep(.5, 13., -e.z); gl_Position = projectionMatrix * e; }`, fragmentShader: `uniform vec3 uC; uniform float uTime; varying vec2 vUv; varying float vNear; ${GL} void main(){ vec2 d = (vUv - .5) * 2.; float a = pow(max(0., 1. - length(d)), 1.6) * (.7 + .5 * n(vUv * vec2(5., 3.) + vec2(uTime * .06, 0.))); gl_FragColor = vec4(uC * a * vNear * float(${k.toFixed(3)}), 1.); }` })); m.position.set(x, y, z); m.renderOrder = o; under.add(m); };
   haze(13, 7, -.15, FLOOR + 2.7, -33.4, '#6f9cff', .10, 41); haze(24, 10, 0, FLOOR + 3, -26, '#5a7cff', .025, 42);
   const N = small ? 70 : 160, p = new Float32Array(N * 3), k = new Float32Array(N); for (let i = 0; i < N; i++) { p.set([R(-5, 5), R(FLOOR + .3, CEIL - .3), R(-12, -4.5)], i * 3); k[i] = R(); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('k', new THREE.BufferAttribute(k, 1));
   const m = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: uni, vertexShader: `attribute float k; uniform float uTime, uDpr; varying float vK; void main(){ vec3 q = position + vec3(sin(uTime * .3 + k * 40.), sin(uTime * .22 + k * 70.), cos(uTime * .25 + k * 55.)) * .35; vec4 e = modelViewMatrix * vec4(q, 1.); vK = (.4 + .6 * sin(uTime * .8 + k * 90.)) * exp(-q.x * q.x * .06); gl_PointSize = (1.2 + 2.4 * k) * uDpr * 9. / max(1., -e.z); gl_Position = projectionMatrix * e; }`, fragmentShader: `varying float vK; void main(){ float a = 1. - smoothstep(.1, .5, length(gl_PointCoord - .5)); gl_FragColor = vec4(vec3(.62, .76, 1.) * a * max(0., vK) * .30, 1.); }` })); m.frustumCulled = false; m.renderOrder = 45; under.add(m); }
@@ -350,7 +350,7 @@ spots.filter((q) => q.s > .1 && q.y > -2).forEach((q) => { const r = q.s * 1.15;
 /* ── Your painted clouds, drifting ──────────────────────────────────────────── */
 let clouds = null;
 function cloudPlane(tex) { clouds = new THREE.Mesh(new THREE.PlaneGeometry(470, 136.3), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...uni, uMap: { value: tex } }, vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-  fragmentShader: `uniform sampler2D uMap; uniform float uSun; varying vec2 vUv; ${GL} void main(){ vec4 t = texture2D(uMap, vUv); if (t.a < .02) discard; float day = smoothstep(-.05, .07, uSun); vec3 c = t.rgb; gl_FragColor = vec4(L(mix(c * vec3(.62, .58, .92), c, day)), t.a); }` }));
+  fragmentShader: `uniform sampler2D uMap; uniform float uSun; varying vec2 vUv; ${GL} void main(){ vec4 t = texture2D(uMap, vUv); if (t.a < .02) discard; t.rgb = mix(t.rgb, vec3(1., .97, .93) * mix(.72, 1.02, smoothstep(.15, .75, dot(t.rgb, vec3(.3, .59, .11)))), .72); float day = smoothstep(-.05, .07, uSun); vec3 c = t.rgb; gl_FragColor = vec4(L(mix(c * vec3(.62, .58, .92), c, day)), t.a); }` }));
   clouds.position.set(0, 145.3, CAM_Z - 235); clouds.renderOrder = -5; above.add(clouds); }
 
 /* ── Focus: anything off the focus distance has its colours pulled apart, instead of blurred ── */
@@ -375,10 +375,10 @@ const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uni
           k = mix(k, a / max(w, .001), clamp(w / 36., 0., 1.)); } }                                        // near things spread over what is behind them, exactly as far as their blur reaches
       k = mix(k * 12.92, 1.055 * pow(k, vec3(.41667)) - .055, step(.0031308, k));
       if (uPow > .001) { vec2 b = uPx * 4.; vec2 l = (texture2D(tR, vUv + b * vec2(.5, .2)).rg + texture2D(tR, vUv + b * vec2(-.2, .5)).rg + texture2D(tR, vUv + b * vec2(-.5, -.2)).rg + texture2D(tR, vUv + b * vec2(.2, -.5)).rg) * .25;
-        k = 1. - (1. - k) * (1. - clamp(l.x * vec3(1., .68, .30), 0., 1.)) * (1. - clamp(l.y * .72 * vec3(1., .74, .30), 0., 1.));
+        k = 1. - (1. - k) * (1. - clamp(l.x * vec3(1., .92, .62), 0., 1.)) * (1. - clamp(l.y * .60 * vec3(1., .84, .42), 0., 1.));
         vec2 A = vec2(uAsp, 1.), ax = vec2(.10, .62); float gh = 0.;                                    // lens flare: a few soft discs on a line from the sun
         for (int i = 0; i < 5; i++) { float f = float(i), q = .52 + f * .15 - step(3.5, f) * .02, R = i == 1 ? .018 : i == 3 ? .036 : i == 4 ? .030 : .022; float e = length((vUv - uS) * A - ax * q); gh += (1. - smoothstep(R * .82, R, e)) * (.055 + .075 * smoothstep(R * .2, R, e)); }
-        k += gh * .45 * uPow * vec3(1., .62, .60); }
+        k += gh * .40 * uPow * vec3(1., .95, .75); }
       k += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 170.; gl_FragColor = vec4(k, 1.); }` });
 /* ── Sunlight: from every pixel, look back towards the sun and count how much open sky is in between.
    Rungs, rails and leaves in the way cut the light, so beams stream through the gaps and shift as the camera moves. ── */
@@ -428,7 +428,7 @@ links.forEach((a, i) => a.addEventListener('focus', () => { if (a.matches(':focu
 
 /* ── Controls and loop. Camera is smooth; everything drawn moves on twos ────────── */
 let dirty = true; const state = { ink: true, mis: true, dots: true };
-let gaps = [], before = 0, lastP = -1, tick = -1, sunT = -1, sunTop = .097;
+let gaps = [], before = 0, lastP = -1, tick = -1, sunT = -1, sunTop = .168;
 post.uniforms.tR.value = rayRT.texture; const sunAt = V(0, 0, 0);
 function present() {                                             // sunlight and focus only: cheap enough for every frame, while the scene itself is redrawn on twos
   const day = clamp01((uni.uSun.value + .05) / .11); SUN.uPow.value = above.visible ? day * day : 0;
@@ -459,7 +459,7 @@ function resize(e) {
   const w = innerWidth, h = tall(); if (e && sized === w + 'x' + h) return; sized = w + 'x' + h; const dpr = Math.max(.8, Math.min(devicePixelRatio || 1, w < 700 ? 2 : 1.5) * quality);
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); uni.uDpr.value = dpr; rt.setSize(Math.round(w * dpr), Math.round(h * dpr)); rayRT.setSize(Math.round(w * dpr / 3), Math.round(h * dpr / 3)); SUN.uAsp.value = w / h; post.uniforms.uPx.value.set(1 / w, 1 / h);
   camera.aspect = w / h; camera.fov = Math.max(50, THREE.MathUtils.radToDeg(2 * Math.atan(1.75 / (w / h) / 9.6))); camera.updateProjectionMatrix(); dirty = true;
-  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect; const slim = clamp01((.45 - half) / .2); uni.uSX.value = -Math.atan(Math.min(.30, half * (.92 - .40 * slim))); sunTop = .097 + .165 * slim; uni.uIn.value = Math.max(0, .83 - half) * .55 / 2.56; const gs = THREE.MathUtils.clamp(half / .83, .52, 1); lens.children.forEach((m) => { m.position.x = m.userData.d * (Math.min(1.9, half * 1.56) + (m.userData.dx - .27) * gs); m.scale.set(-m.userData.d * m.userData.k * gs, m.userData.k * gs, 1); m.visible = half > .45 || !(m.userData.dx > .1); });
+  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect; const slim = clamp01((.45 - half) / .2); uni.uSX.value = -Math.atan(Math.min(.30, half * (.92 - .40 * slim))); sunTop = .168 + .094 * slim; uni.uIn.value = Math.min(.18, Math.max(0, .83 - half) * .55) / 2.56; const gs = THREE.MathUtils.clamp(half / .83, .52, 1); lens.children.forEach((m) => { m.position.x = m.userData.d * (Math.min(1.9, half * 1.56) + (m.userData.dx - .27) * gs); m.scale.set(-m.userData.d * m.userData.k * gs, m.userData.k * gs, 1); m.visible = half > .45 || !(m.userData.dx > .1); });
 }
 
 /* ── Start ─────────────────────────────────────────────────────────────────── */
