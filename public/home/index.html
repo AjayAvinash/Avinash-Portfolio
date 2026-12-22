@@ -11,7 +11,7 @@
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:#0a2a8a;color:#fff;font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+canvas{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block;touch-action:pan-y}
 #track{height:2100vh;pointer-events:none}
 .hud{position:fixed;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
 .hud>*{pointer-events:auto}
@@ -72,7 +72,7 @@ const FLOOR = -11, RAIL_H = 3;
 const sun = new THREE.DirectionalLight('#ffd070', 3); sun.position.set(0, 3, -10);
 const sky = new THREE.HemisphereLight('#ffc0b0', '#c9803a', 1.7), pink = new THREE.DirectionalLight('#e040c8', 0); pink.position.set(7, 2, -3);
 const front = new THREE.DirectionalLight('#ffb070', 1.5); front.position.set(-3, 4, 7);
-const lamp = new THREE.PointLight('#ffb45a', 0, 24, 1.3); lamp.position.set(.9, FLOOR + 3.3, -14.2);
+const lamp = new THREE.PointLight('#b8d2ff', 0, 24, 1.3); lamp.position.set(.9, FLOOR + 3.3, -14.2);
 const shaft = new THREE.PointLight('#ffe0a6', 0, 13, 1.2); shaft.position.set(-.6, CEIL - 1.1, -7.6);
 scene.add(sun, sky, pink, front, lamp, shaft);
 
@@ -262,11 +262,11 @@ const room = async () => { const [g] = await Promise.all([json('b/shapes-room.js
   for (const n of ROOM) { put(n, n === 'ladder_low' ? ladderLow : under, { side: n === 'props' ? THREE.FrontSide : THREE.DoubleSide, dots: n === 'ladder_low' ? 0 : n === 'props' || n === 'frames' ? .15 : .35, code: n === 'ceil' ? 'c *= smoothstep(-.5, -9., vW.z);' : n === 'wall' ? 'c *= smoothstep(.5, -7., vW.z);' : n === 'floor' ? 'c *= .55;' : '' }); renderer.initTexture(T[n]); await new Promise((q) => setTimeout(q, 60)); } window.__room = true; };   // one piece at a time, so scrolling never stalls
 { const glow = new THREE.Mesh(new THREE.CircleGeometry(3, 24), new THREE.MeshBasicMaterial({ color: '#7a4a38' })); glow.rotation.x = Math.PI / 2; glow.position.set(0, -.3, -7); under.add(glow); }
 
-{ // warm haze where the beam lands, magenta and blue further out, and dust turning slowly in the light
+{ // a faint cool haze around the laptop, and dust turning slowly in the light
   const haze = (w, h, x, y, z, c, k, o) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...uni, uC: { value: new THREE.Color(c) } }, vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`, fragmentShader: `uniform vec3 uC; uniform float uTime; varying vec2 vUv; ${GL} void main(){ vec2 d = (vUv - .5) * 2.; float a = pow(max(0., 1. - length(d)), 1.6) * (.7 + .5 * n(vUv * vec2(5., 3.) + vec2(uTime * .06, 0.))); gl_FragColor = vec4(uC * a * float(${k.toFixed(3)}), 1.); }` })); m.position.set(x, y, z); m.renderOrder = o; under.add(m); };
-  haze(15, 8, -1, FLOOR + 2.9, -33, '#ff7a28', .16, 41); haze(24, 10, 0, FLOOR + 3, -26, '#ff6a20', .035, 42);
+  haze(13, 7, -.15, FLOOR + 2.7, -33.4, '#6f9cff', .10, 41); haze(24, 10, 0, FLOOR + 3, -26, '#5a7cff', .025, 42);
   const N = small ? 70 : 160, p = new Float32Array(N * 3), k = new Float32Array(N); for (let i = 0; i < N; i++) { p.set([R(-5, 5), R(FLOOR + .3, CEIL - .3), R(-12, -4.5)], i * 3); k[i] = R(); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('k', new THREE.BufferAttribute(k, 1));
-  const m = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: uni, vertexShader: `attribute float k; uniform float uTime, uDpr; varying float vK; void main(){ vec3 q = position + vec3(sin(uTime * .3 + k * 40.), sin(uTime * .22 + k * 70.), cos(uTime * .25 + k * 55.)) * .35; vec4 e = modelViewMatrix * vec4(q, 1.); vK = (.4 + .6 * sin(uTime * .8 + k * 90.)) * exp(-q.x * q.x * .06); gl_PointSize = (1.2 + 2.4 * k) * uDpr * 9. / max(1., -e.z); gl_Position = projectionMatrix * e; }`, fragmentShader: `varying float vK; void main(){ float a = 1. - smoothstep(.1, .5, length(gl_PointCoord - .5)); gl_FragColor = vec4(vec3(1., .66, .40) * a * max(0., vK) * .35, 1.); }` })); m.frustumCulled = false; m.renderOrder = 45; under.add(m); }
+  const m = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: uni, vertexShader: `attribute float k; uniform float uTime, uDpr; varying float vK; void main(){ vec3 q = position + vec3(sin(uTime * .3 + k * 40.), sin(uTime * .22 + k * 70.), cos(uTime * .25 + k * 55.)) * .35; vec4 e = modelViewMatrix * vec4(q, 1.); vK = (.4 + .6 * sin(uTime * .8 + k * 90.)) * exp(-q.x * q.x * .06); gl_PointSize = (1.2 + 2.4 * k) * uDpr * 9. / max(1., -e.z); gl_Position = projectionMatrix * e; }`, fragmentShader: `varying float vK; void main(){ float a = 1. - smoothstep(.1, .5, length(gl_PointCoord - .5)); gl_FragColor = vec4(vec3(.62, .76, 1.) * a * max(0., vK) * .30, 1.); }` })); m.frustumCulled = false; m.renderOrder = 45; under.add(m); }
 
 /* ── The project files: they lift off the far desk, fly in and settle into an angled stack ── */
 const PROJECTS = [['TCS', 'Redesign and implementation in one week?', 'Logistics', '#2f6bff'], ['WMS', 'Designed for Hands in Gloves, Not on a Trackpad', 'Manufacturing', '#14b87a'], ['Accounts guru', 'Went in to redesign and back with a logic bug', 'Accounting', '#a27bff'], ['Port Emulator', '150 KPIs, and Making Sense of What Users Actually Need', 'Port', '#ff7426'], ['R1', 'This Work around revealed how users think', 'Retail', '#ff4796'], ['Tide', "A Case Study I'd Approach Differently Today", 'Fintech', '#ffbf1f']];
@@ -415,7 +415,7 @@ const EYE = -7.99;             // half way between two rungs, because the camera
 const KEYS = [[0, .79], [.03, .79], [.15, .10], [.21, -.9], [.31, -2.6], [.38, -4.9], [.48, EYE], [1, EYE]];
 const slopes = KEYS.map((k, i) => { if (!i || i === KEYS.length - 1) return 0; const a = (k[1] - KEYS[i - 1][1]) / (k[0] - KEYS[i - 1][0]), b = (KEYS[i + 1][1] - k[1]) / (KEYS[i + 1][0] - k[0]); return a * b <= 0 ? 0 : 2 * a * b / (a + b); });
 const height = (p) => { let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1][0]) i++; const [x0, y0] = KEYS[i], [x1, y1] = KEYS[i + 1], h = x1 - x0, t = (p - x0) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * h * slopes[i] + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * h * slopes[i + 1]; };
-const DAY = new THREE.Color('#ffb070'), NIGHT = new THREE.Color('#dba6ff');
+const DAY = new THREE.Color('#ffb070'), NIGHT = new THREE.Color('#c4c8ff');
 function placeCamera(p) {
   const y = height(p), home = sm(1.01, 1.29, p), z = CAM_Z - 15.6 * sm(.44, .68, p) - (camera.aspect < .8 ? 11.2 : 13.7) * home, pitch = 15.5 * (1 - sm(.03, .16, p));
   camera.position.set(0, y, z); camera.lookAt(0, y, z - 10);
@@ -433,8 +433,8 @@ function placeCamera(p) {
 /* ── Ways into the projects: click a folder, or use the button under it ─────── */
 const links = [...document.querySelectorAll('#projects a')], ray = new THREE.Raycaster(), at = new THREE.Vector2(); let pNow = 0;
 function here(p) { pNow = p; const i = p >= .795 && p <= 1.002 ? Math.min(5, Math.round(act.now)) : -1; links.forEach((a, k) => a.classList.toggle('on', k === i)); }
-const goTo = (i) => scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * unpace(.80 + .20 * (i + .4) / 6), behavior: 'instant' });
-const folderAt = (e) => { if (pNow < .78 || pNow > 1.03) return -1; at.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(at, camera); const h = ray.intersectObjects(cards.children.filter((f) => f.visible), true)[0]; if (!h) return -1; let o = h.object; while (o.parent !== cards) o = o.parent; return cards.children.indexOf(o); };
+const goTo = (i) => scrollTo({ top: span() * unpace(.80 + .20 * (i + .4) / 6), behavior: 'instant' });
+const folderAt = (e) => { if (pNow < .78 || pNow > 1.03) return -1; at.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / tall() * 2); ray.setFromCamera(at, camera); const h = ray.intersectObjects(cards.children.filter((f) => f.visible), true)[0]; if (!h) return -1; let o = h.object; while (o.parent !== cards) o = o.parent; return cards.children.indexOf(o); };
 $('gl').addEventListener('click', (e) => { const i = folderAt(e); if (i < 0) return; if (e.ctrlKey || e.metaKey) open(links[i].href); else location.href = links[i].href; });
 $('gl').addEventListener('pointermove', (e) => { $('gl').style.cursor = folderAt(e) < 0 ? '' : 'pointer'; });
 links.forEach((a, i) => a.addEventListener('focus', () => { if (a.matches(':focus-visible')) goTo(i); }));       // Tab walks through the projects
@@ -452,7 +452,7 @@ function present() {                                             // sunlight and
 function draw() { renderer.setRenderTarget(rt); renderer.render(scene, camera); present(); }
 function loop(now) {
   requestAnimationFrame(loop);
-  const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? pace(clamp01(scrollY / max)) : 0;
+  const max = span(), p = max > 0 ? pace(clamp01(scrollY / max)) : 0;
   const t12 = Math.floor(now / 83.3);
   if (t12 !== tick) { tick = t12;                                   // drawn things, the rays and the clouds move on twos
     if (!reduce) { uni.uTime.value = now / 1000; if (clouds) clouds.position.x = Math.sin(now / 90000) * 5; dirty = true; }
@@ -467,8 +467,10 @@ function loop(now) {
   draw();
 }
 let quality = 1;
-function resize() {
-  const w = innerWidth, h = innerHeight, dpr = Math.max(.8, Math.min(devicePixelRatio || 1, w < 700 ? 2 : 1.5) * quality);
+// On phones the address bar slides away on the first scroll and the window grows. The picture keeps the full height from the start, so nothing jumps
+const tall = () => $('gl').clientHeight, span = () => document.documentElement.scrollHeight - tall(); let sized = '';
+function resize(e) {
+  const w = innerWidth, h = tall(); if (e && sized === w + 'x' + h) return; sized = w + 'x' + h; const dpr = Math.max(.8, Math.min(devicePixelRatio || 1, w < 700 ? 2 : 1.5) * quality);
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); uni.uDpr.value = dpr; rt.setSize(Math.round(w * dpr), Math.round(h * dpr)); rayRT.setSize(Math.round(w * dpr / 3), Math.round(h * dpr / 3)); SUN.uAsp.value = w / h; post.uniforms.uPx.value.set(1 / w, 1 / h);
   camera.aspect = w / h; camera.fov = Math.max(50, THREE.MathUtils.radToDeg(2 * Math.atan(1.75 / (w / h) / 9.6))); camera.updateProjectionMatrix(); dirty = true;
   const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect; uni.uSX.value = -Math.atan(Math.min(.30, half * .92)); uni.uIn.value = Math.max(0, .83 - half) * .55 / 2.56; const gs = THREE.MathUtils.clamp(half / .83, .52, 1); lens.children.forEach((m) => { m.position.x = m.userData.d * (Math.min(1.9, half * 1.56) + (m.userData.dx - .27) * gs); m.scale.set(-m.userData.d * m.userData.k * gs, m.userData.k * gs, 1); m.visible = half > .45 || !(m.userData.dx > .1); });
@@ -483,7 +485,7 @@ requestAnimationFrame(loop); const roomIn = room(), filesIn = Promise.all([docum
 if (back >= 0) Promise.allSettled([roomIn, filesIn]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => $('loading').remove())));
 // draw the underground a few times off screen while people look at the sunrise, so the graphics card has met everything before they scroll there
 Promise.all([roomIn, filesIn]).then(async () => { const nap = (t) => new Promise((q) => setTimeout(q, t)); for (const f of cards.children) { f.traverse((m) => { const u = m.material?.uniforms; if (u) for (const k in u) if (u[k].value?.isTexture && u[k].value.image) renderer.initTexture(u[k].value); }); await nap(40); }
-  for (const p of [.25, .36, .45, .56, .70, .81, .9, 1.12, 1.3]) { placeCamera(p); await renderer.compileAsync(scene, camera); if (lastP > .3) break; placeCamera(p); renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); placeCamera(lastP < 0 ? 0 : lastP); dirty = true; await nap(60); } dirty = true; });
+  for (const p of [.25, .36, .45, .56, .70, .81, .9, 1.12, 1.3]) { placeCamera(p); const ready = renderer.compileAsync(scene, camera); placeCamera(lastP < 0 ? 0 : lastP); await ready; if (lastP > .3) break; placeCamera(p); renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); placeCamera(lastP < 0 ? 0 : lastP); dirty = true; await nap(60); } dirty = true; });
 }
 </script>
 </body>
