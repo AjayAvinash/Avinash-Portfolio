@@ -25,14 +25,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block
 .words{position:fixed;left:0;right:0;text-align:center;padding:0 16px;pointer-events:none;font-family:'Bricolage Grotesque',system-ui,sans-serif;text-shadow:0 3px 14px rgba(10,30,110,.45)}
 #hero{top:clamp(20px,5vh,56px)}#hero p{margin:0;font-weight:600;font-size:clamp(20px,2vw,30px)}#hero p b{color:#ffd34d}
 #hero ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 clamp(18px,3.6vh,34px);padding:0}#hero li{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
-#hero h1{margin:-6px 0 0}#hero h1 img{display:block;margin:0 auto;width:min(60vw,104vh);height:auto}@media(max-height:480px){#hero h1 img{width:min(60vw,88vh)}#hero ul{margin:6px 0 10px}}@media(max-aspect-ratio:3/4){#hero h1 img{width:min(92vw,56vh)}}
+#hero h1{margin:-6px 0 0}#hero h1 img{display:block;margin:0 auto;width:min(52vw,90vh);height:auto}@media(max-height:480px){#hero h1 img{width:min(52vw,76vh)}#hero ul{margin:6px 0 10px}}@media(max-aspect-ratio:3/4){#hero h1 img{width:min(80vw,49vh)}}
 #projects a{position:fixed;left:50%;bottom:clamp(20px,5vh,48px);translate:-50% 0;display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:#ffc531;color:#170f2b;font:600 16px system-ui,sans-serif;text-decoration:none;white-space:nowrap;opacity:0;pointer-events:none}
 #projects a:focus-visible{opacity:1;pointer-events:auto;outline:3px solid #fff;outline-offset:3px}
 </style>
 </head>
 <body>
 <div id="loading" role="progressbar" aria-label="Loading the page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas></canvas></div>
-<canvas id="gl" aria-label="A wooden ladder in a golden-hour field. Scrolling takes the camera down through a layer of soil into an underground room, past six project folders, to a desk."></canvas>
+<canvas id="gl" aria-label="A wooden ladder in a golden-hour field. Scrolling takes the camera down through a layer of soil into an underground room, past six project folders, to a desk where someone in a blue long-sleeved T-shirt and a white cap worn backwards sits thinking in front of a laptop, hand at the chin."></canvas>
 <a id="logo" href="/" aria-label="Avinash, back to the top"><img src="mark.webp" width="264" height="240" alt=""></a>
 <div class="words" id="hero"><p><b>Avinash</b> here</p><ul><li>Product Designer</li><li>Design Engineer</li><li>Aspiring Product Manager</li></ul><h1><picture><source media="(max-aspect-ratio:3/4)" srcset="title-phone.webp" width="1000" height="709"><img src="title.webp" width="1800" height="622" fetchpriority="high" alt="I don’t just scratch the surface"></picture></h1></div>
 <nav id="projects" aria-label="Projects">
@@ -85,20 +85,20 @@ const lift = () => requestAnimationFrame(() => requestAnimationFrame(() => { rea
   const lines = ['M-6 176C14 196 38 196 58 180C98 150 128 92 156 48L196 -14', 'M163 22L163 246', 'M55 92C54 122 66 129 92 129C150 129 205 114 272 104'].map((d) => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', d); return [new Path2D(d), e.getTotalLength()]; });
   const lim = (t) => Math.max(0, Math.min(1, t)), ease = (t) => { t = lim(t); let a = 0, b = 1, m = .5; for (let i = 0; i < 18; i++) { m = (a + b) / 2; if (2.4 * m * (1 - m) ** 2 + .6 * m * m * (1 - m) + m ** 3 < t) a = m; else b = m; } return m * m * (3 - 2 * m); }, AT = [123, 118];       // ease: Easy Ease with 80% influence on both keys, so the speed graph is one peak in the middle. The zoom has its own curve: it only eases in. AT: solid paint near the middle of the A. It stays where it is while everything opens around it
   const mark = $('logo'); mark.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
-  let pale, clock = 0, late = 0, wait = 0, calm = 0, grow = 0, last = 0; const end = () => { awake = true; veil.remove(); mark.classList.add('on'); inside(); };
+  let clock = 0, late = 0, wait = 0, calm = 0, grow = 0, last = 0; const end = () => { awake = true; veil.remove(); mark.classList.add('on'); inside(); };
   const paint = (now) => { const dt = last ? Math.min(now - last, 34) : 0; last = now; const has = ink.complete && ink.naturalWidth;
     if (reduce) { if (!ready) return requestAnimationFrame(paint); return end(); }
-    // painting starts once the hero is there and runs smoothly, so loading can never bend the curve. Until then a pale A waits
+    // painting starts once the hero is there and runs smoothly, so loading can never bend the curve. Until then the page is plain white
     if (!ready || !has) wait = Math.min(1, wait + dt / 600); else if (calm < 3) calm = dt < 26 ? calm + 1 : 0; if (ready && (has || wait === 1) && (calm === 3 || (late += dt) > 400)) clock += dt; const legs = ease(clock / 560), bar = ease((clock - 520) / 440); grow = lim((clock - 930) / 640); if (grow === 1) return end();      // three moves, one after the other: the two legs, the stroke across, the way in
     const dpr = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     if (grow < .5) { k.clearRect(0, 0, 840, 840); const far = legs * (lines[0][1] + lines[1][1]); let start = 0; lines.forEach(([p, len], i) => { const t = i === 2 ? bar : lim((far - start) / len); start += len; if (!t) return; o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, 840, 840); o.save(); o.setTransform(3, 0, 0, 3, 24, 60); o.lineWidth = 50; o.setLineDash([len * t, len * 2]); o.stroke(p); o.restore(); o.globalCompositeOperation = 'source-in'; o.drawImage(ink, i * 840, 0, 840, 840, 0, 0, 840, 840); k.drawImage(one, 0, 0); }); }
     // the way in: the painted A becomes a window and we go through one of its strokes until nothing of the edge is left
     const u = Math.min(w * .62, h * .46) / 264, e = grow ** 2.4, z = Math.exp(Math.log(Math.hypot(w, h) * .54 / (2.9 * u)) * e), px = w / 2 + (AT[0] - 132) * u, py = h / 2 + (AT[1] - 120) * u, cx = px, cy = py, S = u * z / 3, X0 = cx - (AT[0] + 8) * 3 * S, Y0 = cy - (AT[1] + 20) * 3 * S;       // S: screen pixels per picture pixel
     const sx = (AT[0] + 8) * 3 - cx / S, sy = (AT[1] + 20) * 3 - cy / S, x0 = Math.max(0, sx), y0 = Math.max(0, sy), x1 = Math.min(840, sx + w / S), y1 = Math.min(840, sy + h / S), put = () => x.drawImage(pad, x0, y0, x1 - x0, y1 - y0, (x0 - sx) * S, (y0 - sy) * S, (x1 - x0) * S, (y1 - y0) * S);
-    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); if (!grow && has) { if (!pale) { pale = document.createElement('canvas'); pale.width = pale.height = 840; const q = pale.getContext('2d'); for (let i = 0; i < 3; i++) q.drawImage(ink, i * 840, 0, 840, 840, 0, 0, 840, 840); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#ecebf2'; q.fillRect(0, 0, 840, 840); } x.globalAlpha = Math.min(1, wait * 2); x.drawImage(pale, X0, Y0, 840 * S, 840 * S); x.globalAlpha = 1; } x.globalCompositeOperation = 'destination-out'; put(); x.globalCompositeOperation = 'source-over';
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'destination-out'; put(); x.globalCompositeOperation = 'source-over';
     if (grow) awake = true; if (grow > .74) veil.classList.add('go'); veil.classList.add('on'); requestAnimationFrame(paint); }; requestAnimationFrame(paint); }
 const loader = new THREE.TextureLoader(), again = async (f, n = 4) => { for (;;) try { return await f(); } catch (e) { if (!--n) throw e; await new Promise((q) => setTimeout(q, 500)); } }, load = (u, srgb = true, flip = true) => again(() => new Promise((ok, no) => loader.load(u, (t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.flipY = flip; t.anisotropy = 8; step(); ok(t); }, undefined, no)));
-const TOP = ['ladder_top', 'hole'], ROOM = ['ladder_low', 'wall', 'floor', 'ceil', 'shaft', 'props', 'frames'], small = innerWidth < 700;
+const TOP = ['ladder_top', 'hole'], ROOM = ['ladder_low', 'wall', 'floor', 'ceil', 'shaft', 'props', 'frames', 'person'], small = innerWidth < 700;
 const T = {}, json = (u) => again(() => fetch(u).then((q) => q.json())), pics = (l) => Promise.all(l.map(async (n) => { T[n] = await load(`b/${small && n !== 'relief' ? 's/' : ''}${n}.webp`, n !== 'relief', !TOP.includes(n) && !ROOM.includes(n)); }));
 // the surface and the soil come first; the room follows while people are still looking at the sunrise
 const firstPics = pics([...TOP, 'soil', 'relief', 'city', 'hedge', 'leaves', 'stones', 'ladder_paint', 'lawn']), [geos, stonesAt] = await Promise.all([json('b/shapes-top.json'), json('b/spots.json')]); await firstPics;
@@ -284,12 +284,19 @@ const roots = [], root = (x, y, z, len, thick, out) => { const pts = []; let a =
 
 /* ── The cave under it ─────────────────────────────────────────────────────── */
 const room = async () => { const [g] = await Promise.all([json('b/shapes-room.json'), pics(ROOM)]); Object.assign(geos, g);
-  for (const n of ROOM) { put(n, n === 'ladder_low' ? ladderLow : under, { side: n === 'props' ? THREE.FrontSide : THREE.DoubleSide, dots: n === 'ladder_low' ? 0 : n === 'props' || n === 'frames' ? .15 : .35, code: n === 'ceil' ? 'c *= smoothstep(-.5, -9., vW.z);' : n === 'wall' ? 'c *= smoothstep(.5, -7., vW.z);' : n === 'floor' ? 'c *= .55;' : '' }); renderer.initTexture(T[n]); await new Promise((q) => setTimeout(q, 60)); } window.__room = true; };   // one piece at a time, so scrolling never stalls
+  for (const n of ROOM) { put(n, n === 'ladder_low' ? ladderLow : under, { side: n === 'props' || n === 'person' ? THREE.FrontSide : THREE.DoubleSide, dots: n === 'ladder_low' ? 0 : n === 'props' || n === 'frames' || n === 'person' ? .15 : .35, code: n === 'ceil' ? 'c *= smoothstep(-.5, -9., vW.z);' : n === 'wall' ? 'c *= smoothstep(.5, -7., vW.z);' : n === 'floor' ? 'c *= .55;' : '' }); renderer.initTexture(T[n]); await new Promise((q) => setTimeout(q, 60)); } window.__room = true; };   // one piece at a time, so scrolling never stalls
 { const glow = new THREE.Mesh(new THREE.CircleGeometry(3, 24), new THREE.MeshBasicMaterial({ color: '#7a4a38' })); glow.rotation.x = Math.PI / 2; glow.position.set(0, -.3, -7); under.add(glow); }
 
+{ // what is on the laptop: a flow being worked out, in the page's own colours
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 1024; c.height = 624; const box = (X, Y, W, H, r, f, l) => { x.beginPath(); x.roundRect(X, Y, W, H, r); if (f) { x.fillStyle = f; x.fill(); } if (l) { x.strokeStyle = l; x.lineWidth = 4; x.stroke(); } };
+  const g = x.createLinearGradient(0, 0, 1024, 624); g.addColorStop(0, '#241f52'); g.addColorStop(1, '#4138a0'); x.fillStyle = g; x.fillRect(0, 0, 1024, 624); box(0, 0, 1024, 44, 0, '#38307e'); ['#ff5a7a', '#ffc531', '#38c8a0'].forEach((k, i) => box(20 + i * 28, 15, 15, 15, 8, k)); box(716, 44, 308, 580, 0, '#2c2668');
+  x.strokeStyle = '#8f86ff'; x.lineWidth = 5; [[230, 175, 400, 235], [230, 420, 400, 265], [560, 250, 620, 420], [230, 175, 230, 420]].forEach(([a, b, d, e]) => { x.beginPath(); x.moveTo(a, b); x.bezierCurveTo((a + d) / 2, b, (a + d) / 2, e, d, e); x.stroke(); });
+  [[90, 130, '#5b50d8', '#a9a2ff'], [380, 200, '#2f7bff', '#9cc4ff'], [90, 375, '#5b50d8', '#a9a2ff'], [470, 400, '#e040c8', '#ffb0f0']].forEach(([X, Y, f, l]) => { box(X, Y, 180, 92, 14, f, l); box(X + 22, Y + 26, 100, 11, 5, '#ffffffcc'); box(X + 22, Y + 52, 68, 11, 5, '#ffffff77'); });
+  box(746, 78, 150, 15, 7, '#ffffffcc'); for (let i = 0; i < 11; i++) box(746 + (i % 3) * 20, 124 + i * 42, [180, 130, 205, 150][i % 4], 11, 5, ['#8f86ff', '#ff7ad8', '#6fd6ff', '#ffffff88'][(i * 7) % 4]);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.PlaneGeometry(.706, .43), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); m.rotation.x = -.16; m.position.set(0, FLOOR + 2.010, -.280); const lap = new THREE.Group(); lap.position.set(0, 0, -33.558); lap.add(m); under.add(lap); }      // on the laptop's lid
 { // a faint cool haze around the laptop, and dust turning slowly in the light
   const haze = (w, h, x, y, z, c, k, o) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...uni, uC: { value: new THREE.Color(c) } }, vertexShader: `varying vec2 vUv; varying float vNear; void main(){ vUv = uv; vec4 e = modelViewMatrix * vec4(position, 1.); vNear = smoothstep(.5, 13., -e.z); gl_Position = projectionMatrix * e; }`, fragmentShader: `uniform vec3 uC; uniform float uTime; varying vec2 vUv; varying float vNear; ${GL} void main(){ vec2 d = (vUv - .5) * 2.; float a = pow(max(0., 1. - length(d)), 1.6) * (.7 + .5 * n(vUv * vec2(5., 3.) + vec2(uTime * .06, 0.))); gl_FragColor = vec4(uC * a * vNear * float(${k.toFixed(3)}), 1.); }` })); m.position.set(x, y, z); m.renderOrder = o; under.add(m); };
-  haze(13, 7, -.15, FLOOR + 2.7, -33.4, '#6f9cff', .10, 41); haze(24, 10, 0, FLOOR + 3, -26, '#5a7cff', .025, 42);
+  haze(13, 7, 0, FLOOR + 2.7, -33.4, '#6f9cff', .10, 41); haze(24, 10, 0, FLOOR + 3, -26, '#5a7cff', .025, 42);
   const N = small ? 70 : 160, p = new Float32Array(N * 3), k = new Float32Array(N); for (let i = 0; i < N; i++) { p.set([R(-5, 5), R(FLOOR + .3, CEIL - .3), R(-12, -4.5)], i * 3); k[i] = R(); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('k', new THREE.BufferAttribute(k, 1));
   const m = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: uni, vertexShader: `attribute float k; uniform float uTime, uDpr; varying float vK; void main(){ vec3 q = position + vec3(sin(uTime * .3 + k * 40.), sin(uTime * .22 + k * 70.), cos(uTime * .25 + k * 55.)) * .35; vec4 e = modelViewMatrix * vec4(q, 1.); vK = (.4 + .6 * sin(uTime * .8 + k * 90.)) * exp(-q.x * q.x * .06); gl_PointSize = (1.2 + 2.4 * k) * uDpr * 9. / max(1., -e.z); gl_Position = projectionMatrix * e; }`, fragmentShader: `varying float vK; void main(){ float a = 1. - smoothstep(.1, .5, length(gl_PointCoord - .5)); gl_FragColor = vec4(vec3(.62, .76, 1.) * a * max(0., vK) * .30, 1.); }` })); m.frustumCulled = false; m.renderOrder = 45; under.add(m); }
 
@@ -338,8 +345,8 @@ function play(p) {
   act.pick = p > .725 && p < 1.02 ? Math.min(5, Math.round(act.now)) : -1;       // from landing to leaving, exactly one folder is in front
 }
 // the shade under the pile, so it sits on the desk and does not hover
-const DESK = -9.528, rest = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.25), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, uniforms: { uK: { value: 1 } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-  fragmentShader: 'uniform float uK; varying vec2 vUv; void main(){ vec2 q = max(abs(vUv - .5) * vec2(1.7, 1.25) - vec2(.46, .30), 0.); gl_FragColor = vec4(.03, .01, .03, .8 * uK * pow(max(0., 1. - length(q) / .30), 2.)); }' })); rest.rotation.x = -Math.PI / 2; rest.position.set(1.42, DESK + .004, -33.98); under.add(rest);
+const DESK = -9.396, rest = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.25), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, uniforms: { uK: { value: 1 } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: 'uniform float uK; varying vec2 vUv; void main(){ vec2 q = max(abs(vUv - .5) * vec2(1.7, 1.25) - vec2(.46, .30), 0.); gl_FragColor = vec4(.03, .01, .03, .8 * uK * pow(max(0., 1. - length(q) / .30), 2.)); }' })); rest.rotation.x = -Math.PI / 2; rest.position.set(1.28, DESK + .004, -33.98); rest.scale.setScalar(.72); under.add(rest);
 const FACE = new THREE.Quaternion(), Q = new THREE.Quaternion(), O1 = V(0, 0, 0), LAY = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0));
 function files(p) {
   cards.visible = p > .36; if (!cards.children.length || !cards.visible) return;
@@ -349,12 +356,12 @@ function files(p) {
   slot.position.copy(camera.position).addScaledVector(F, thin ? 4.7 : 4.3).addScaledVector(RT, thin ? -.27 : -.90 * wide).addScaledVector(UP, thin ? -.70 : -.45);
   let home = 0; cards.children.forEach((f, i) => { const d = i - act.now, back = Math.max(0, d), gone = Math.min(1, Math.max(0, -d));
     const t = clamp01((act.on * FLY - i * GAP) / AIR), u = t * t * (3 - 2 * t), k = 1 - (1 - u) ** 1.5;   // quick away, long soft landing
-    A0.set(1.42, DESK + .036 + (5 - i) * .054, -33.98); home += (1 - k) / 6;                                                                                      // on the desk: first to leave lies on top
+    A0.set(1.28, DESK + .026 + (5 - i) * .039, -33.98); home += (1 - k) / 6;                                                                                      // on the desk: first to leave lies on top
     A1.copy(slot.position).addScaledVector(F, back * .74 - gone * .9).addScaledVector(RT, back * (thin ? .27 : .22 + .40 * wide) - Math.pow(gone, 1.3) * 4.4 * Math.max(1, camera.aspect / 1.78));      // every folder at the same height
     if (act.home) A1.copy(camera.position).addScaledVector(F, -1.6).addScaledVector(RT, thin ? -1.5 : -2.6).addScaledVector(UP, .7);          // the blind spot: over the visitor's left shoulder
     const sweep = 4 * k * (1 - k) * g.r, a = g.a + (1 - k) * g.bend;
     f.position.lerpVectors(A0, A1, k).addScaledVector(RT, Math.cos(a) * sweep * (thin ? 2.4 : 3.3)).addScaledVector(UP, Math.sin(a) * sweep * (thin ? 1.7 : 1.5) + sweep * .5).addScaledVector(F, -sweep * g.near);
-    Q.slerpQuaternions(LAY, FACE, sm(0, .7, k)); f.quaternion.setFromAxisAngle(g.ax, g.spin * Math.PI * 2 * Math.pow(1 - k, 1.25)).multiply(Q); f.scale.setScalar(.42 + (S - .42) * k); f.visible = act.home ? k < .995 : gone < .98;
+    Q.slerpQuaternions(LAY, FACE, sm(0, .7, k)); f.quaternion.setFromAxisAngle(g.ax, g.spin * Math.PI * 2 * Math.pow(1 - k, 1.25)).multiply(Q); f.scale.setScalar(.30 + (S - .30) * k); f.visible = act.home ? k < .995 : gone < .98;
     const q = f.userData.pop; f.userData.sheets.forEach((m) => { const b = m.userData.k, w = b ? q : q * .52; m.position.set(w * (b ? .12 : -.08), -.03 + w * (b ? .95 : 1.1), m.position.z); m.rotation.z = 0; });      // papers slide straight up, so the row beside stays in view
     const h = f.userData.hov; f.scale.multiplyScalar(1 + .02 * h);
     f.userData.front.material.uniforms.uL.value = (1 + .14 * h) * (1 - Math.min(.5, back * .11) * k) * (.66 + .34 * k); f.userData.front.material.uniforms.uB.value = sm(.35, 1, d) * sm(.8, 1, k); });
@@ -399,24 +406,38 @@ function cloudPlane(tex) { clouds = new THREE.Mesh(new THREE.PlaneGeometry(470, 
 /* ── Focus: anything off the focus distance has its colours pulled apart, instead of blurred ── */
 const SUN = { uS: { value: new THREE.Vector2() }, uAsp: { value: 1 }, uT: { value: 0 }, uPow: { value: 0 } };
 const rt = new THREE.WebGLRenderTarget(4, 4, { samples: 2, colorSpace: THREE.SRGBColorSpace }); rt.depthTexture = new THREE.DepthTexture(4, 4); rt.depthTexture.type = THREE.UnsignedIntType;
-const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, uPx: { value: new THREE.Vector2() }, uF: { value: 9.6 }, uOn: { value: 1 }, uDeep: { value: 0 }, uNear: { value: 0 }, uMis: { value: 1 }, tR: { value: null }, uS: SUN.uS, uAsp: SUN.uAsp, uPow: SUN.uPow, uT: SUN.uT, uLens: { value: new THREE.Vector3() }, uAt: { value: new THREE.Vector2() }, uSR: uni.uSR },
+const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, uPx: { value: new THREE.Vector2() }, uF: { value: 9.6 }, uOn: { value: 1 }, uDeep: { value: 0 }, uNear: { value: 0 }, uMis: { value: 1 }, tR: { value: null }, uS: SUN.uS, uAsp: SUN.uAsp, uPow: SUN.uPow, uT: SUN.uT, uLens: { value: new THREE.Vector3() }, uAt: { value: new THREE.Vector2() }, uSR: uni.uSR, uPrint: { value: 1 }, uCamY: { value: 0 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
-  fragmentShader: `uniform sampler2D tC, tD, tR; uniform vec2 uPx, uS, uAt; uniform vec3 uLens; uniform float uAsp, uPow, uT, uSR; uniform float uF, uOn, uDeep, uMis, uNear; varying vec2 vUv; ${GL}
+  fragmentShader: `uniform sampler2D tC, tD, tR; uniform vec2 uPx, uS, uAt; uniform vec3 uLens; uniform float uAsp, uPow, uT, uSR; uniform float uF, uOn, uDeep, uMis, uNear, uPrint, uCamY; varying vec2 vUv; ${GL}
+    /* print look: what is in focus stays clean; the further from the focus, the more it is printed */
+    float dotAt(float z, float cell, float rad){ float q = exp2(floor(log2(z) + .5)); vec2 p = vUv / uPx + vec2(0., .5 / uPx.y * (uLens.z + uCamY * uLens.y / q)); vec2 g = mat2(.80, -.60, .60, .80) * p / cell; return (1. - smoothstep(rad - .55 / cell, rad + .55 / cell, length(fract(g) - .5))) * smoothstep(.06, .12, rad); }     /* the dots travel with the things they are printed on */
     float Z(vec2 u){ float d = texture2D(tD, u).r; return 240. / (1200.1 - (d * 2. - 1.) * 1199.9); }
+    float far(vec2 u){ return step(uF * 1.3, Z(u)); }
     float slip(float z){ return z < uF ? min((uF - z) / z * 3.4, 9.) * uMis - .35 : -1.; }          // in screen pixels
     vec2 at(float s, float z0, float c0){ vec2 d = vec2(1., -.4) * uPx * s; float c = c0;
       for (int i = 1; i < 4; i++) { float k = float(i) * 3., z = Z(vUv + d * k); if (z < z0 * .95 && slip(z) >= k) c = max(c, slip(z)); }   // near things slip over what's behind them
       vec2 q = vUv + d * max(c, 0.); float z = Z(q); return z < z0 * .95 && slip(z) < c * .6 ? vUv : q; }
+    float coc(float z){ return uDeep * 8. * smoothstep(1.15, 3.2, z / uF); }
     float soft(float z){ return clamp((1. / z - 1. / uF - .05) * 25., 0., 11.) * uNear; }              // lens rule: blur grows with how much nearer than the focus a thing is
     void main(){ float z = Z(vUv), c = slip(z) * uOn; vec3 k = texture2D(tC, vUv).rgb;
       if (uOn * uMis > .01) { k.r = texture2D(tC, at(-1., z, c)).r; k.b = texture2D(tC, at(1., z, c)).b; }
-      if (uDeep > .01 && z > uF * 1.2) {                                // far past the focus: soft, with the colours sliding apart towards the rim of the blur
-        float R = uDeep * smoothstep(1.2, 3.2, z / uF) * 8.; vec3 a = k, w = vec3(1.); for (int i = 0; i < 32; i++) { float t = float(i) * 2.39996, q = sqrt((float(i) + .5) / 32.); vec2 o = vec2(cos(t), sin(t)) * q; if (Z(vUv + (o * R + o / max(q, .1) * 1.6) * uPx) < max(uF * 1.12, min(z * .74, uF * 1.98))) continue; vec3 v = max(vec3(0.), vec3(1. - o.x * .55, 1., 1. + o.x * .55)); a += texture2D(tC, vUv + o * R * uPx).rgb * v; w += v; } k = a / w; }
-      else { vec2 e = uPx * .62; vec3 b = (texture2D(tC, vUv + vec2(e.x, 0.)).rgb + texture2D(tC, vUv - vec2(e.x, 0.)).rgb + texture2D(tC, vUv + vec2(0., e.y)).rgb + texture2D(tC, vUv - vec2(0., e.y)).rgb) * .25; k = max(vec3(0.), k + clamp((k - b) * .75, -.10, .10)); }      // crisp where it is in focus
+      if (uPrint > 0. && z > uF * 1.3) {                                // behind the focus: red and blue slip apart like a badly aligned print, more with distance
+        float S = 3.4 * smoothstep(1.3, 7., z / uF) * uPrint; if (uPow > .001) { vec2 v = vec3((vUv.x * 2. - 1.) / uLens.x, (vUv.y * 2. - 1. + uLens.z) / uLens.y, 0.).xy - uAt; S *= smoothstep(1.15, 1.7, length(v) / uSR); }   // the sun itself stays a clean circle
+        vec2 o = vec2(1., -.35) * uPx * S; if (far(vUv - o) > .5) k.r = texture2D(tC, vUv - o).r; if (far(vUv + o) > .5) k.b = texture2D(tC, vUv + o).b; }
+      vec2 e = uPx * .62; vec3 b = (texture2D(tC, vUv + vec2(e.x, 0.)).rgb + texture2D(tC, vUv - vec2(e.x, 0.)).rgb + texture2D(tC, vUv + vec2(0., e.y)).rgb + texture2D(tC, vUv - vec2(0., e.y)).rgb) * .25; vec3 crisp = max(vec3(0.), k + clamp((k - b) * .75, -.10, .10));      // crisp where it is in focus
+      float R0 = coc(z); if (R0 > .02) {                                // past the focus: softer with every step, with the colours sliding apart towards the rim of the blur. A nearer thing spreads only as far as its own blur reaches, so nothing switches on or off
+        vec3 a = k, w = vec3(1.); for (int i = 0; i < 32; i++) { float t = float(i) * 2.39996, q = sqrt((float(i) + .5) / 32.); vec2 o = vec2(cos(t), sin(t)) * q; float zs = Z(vUv + (o * R0 + o / max(q, .1) * 1.6 * min(R0, 1.)) * uPx), Rs = coc(zs), m = max(smoothstep(.80, .95, zs / z), smoothstep(q * R0 - 1., q * R0 + 1., Rs) * smoothstep(.3, 1.6, Rs)); float sp = mix(.55, 1.9, uPrint); vec3 v = max(vec3(0.), vec3(1. - o.x * sp, 1., 1. + o.x * sp)) * m; a += texture2D(tC, vUv + o * R0 * uPx).rgb * v; w += v; } k = mix(crisp, a / w, smoothstep(.02, 1.8, R0)); }
+      else k = crisp;
       if (uNear > .01) { float R = soft(z); for (int i = 0; i < 10; i++) { float t = float(i) * 2.39996; R = max(R, soft(Z(vUv + vec2(cos(t), sin(t)) * (i < 5 ? 4. : 9.) * uPx))); }
-        if (R > .5) { vec3 a = vec3(0.); float w = 0.; for (int i = 0; i < 36; i++) { float t = float(i) * 2.39996, q = sqrt((float(i) + .5) / 36.); vec2 u = vUv + vec2(cos(t), sin(t)) * q * R * uPx; float e = soft(Z(u)), m = smoothstep(q * R - 1., q * R + .5, e) * min(4., R * R / max(e * e, .2)) * smoothstep(.2, .7, e); a += texture2D(tC, u).rgb * m; w += m; }
-          k = mix(k, a / max(w, .001), clamp(w / 36., 0., 1.)); } }                                        // near things spread over what is behind them, exactly as far as their blur reaches
+        if (R > .5) { vec3 a = vec3(0.), wv = vec3(1e-4); float w = 0.; for (int i = 0; i < 36; i++) { float t = float(i) * 2.39996, q = sqrt((float(i) + .5) / 36.); vec2 u = vUv + vec2(cos(t), sin(t)) * q * R * uPx; float e = soft(Z(u)), m = smoothstep(q * R - 1., q * R + .5, e) * min(4., R * R / max(e * e, .2)) * smoothstep(.2, .7, e); vec3 v = vec3(1. - cos(t) * q * uPrint, 1., 1. + cos(t) * q * uPrint); a += texture2D(tC, u).rgb * m * v; wv += m * v; w += m; }
+          k = mix(k, a / wv, clamp(w / 36., 0., 1.)); } }                                        // near things spread over what is behind them, exactly as far as their blur reaches
       k = mix(k * 12.92, 1.055 * pow(k, vec3(.41667)) - .055, step(.0031308, k));
+      if (uPrint > 0.) { bool air = texture2D(tD, vUv).r > .99999; float l = dot(k, vec3(.3, .55, .15)), off = smoothstep(.10, .45, abs(log(z / uF))), sm = mix(.72, 1., smoothstep(420., 900., 1. / uPx.x));   // smaller dots on a phone
+       
+        if (!air) { float cell = (z < 2.6 ? 7.5 : uCamY < .01 || z < 24. ? 5.6 : 4.4) * mix(1., sm, .7), d = dotAt(z, cell, clamp((.50 - l) * 1.05, 0., .40)); k *= mix(vec3(1.), vec3(.50, .42, .82), d * uPrint * mix(.15, .62, off) * smoothstep(.03, .14, l)); }      // shade: violet dots, larger in front
+        else if (uPow > .001) { vec2 v = vec2((vUv.x * 2. - 1.) / uLens.x, (vUv.y * 2. - 1. + uLens.z) / uLens.y) - uAt; float r = length(v) / uSR;
+          float d = dotAt(900., 6. * sm, .42 * smoothstep(1.35, 1.7, r) * (1. - smoothstep(1.7, 3.7, r))); k = mix(k, vec3(1., .80, .62), d * .42 * uPrint * uPow);                                     // the sun's haze breaks up into dots
+          vec2 c = vec2(min(vUv.x, 1. - vUv.x) / uPx.x, (1. - vUv.y) / uPx.y) / (.5 / uPx.x + .5 / uPx.y); float e = dotAt(900., 8. * sm, .44 * (1. - smoothstep(.0, .62, length(c * vec2(1., 1.15))))); k = mix(k, 1. - (1. - k) * (1. - vec3(.16, .42, .50)), e * .55 * (sm * 1.6 - .6) * uPrint * uPow); } }      // sky: pale dots growing into the top corners
       if (uPow > .001) { vec2 b = uPx * 4.; vec2 l = (texture2D(tR, vUv + b * vec2(.5, .2)).rg + texture2D(tR, vUv + b * vec2(-.2, .5)).rg + texture2D(tR, vUv + b * vec2(-.5, -.2)).rg + texture2D(tR, vUv + b * vec2(.2, -.5)).rg) * .25;
         k = 1. - (1. - k) * (1. - clamp(l.x * .75 * vec3(1., .94, .82), 0., 1.)) * (1. - clamp(l.y * .60 * vec3(1., .84, .42), 0., 1.));
         vec2 A = vec2(uAsp, 1.), ax = vec2(.10, .62); float gh = 0.;                                    // lens flare: a few soft discs on a line from the sun
@@ -456,14 +477,14 @@ const DAY = new THREE.Color('#ffb070'), NIGHT = new THREE.Color('#c4c8ff');
 const LAYOUT = { x: 0, y: .150, r: .098, k: .80, left: .19, right: .03 };
 let lensIn = .466, lensOut = .466;
 function placeCamera(p) {
-  const y = height(p), home = sm(1.01, 1.29, p), z = CAM_Z - 15.6 * sm(.44, .68, p) - (camera.aspect < .8 ? 11.2 : 13.7) * home, open = 1 - sm(.03, .20, p), lens = THREE.MathUtils.lerp(lensIn, lensOut, open), pitch = THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(15.5)) * lensOut / lensIn)) * (1 - sm(.03, .16, p)); camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(lens));      // phones open on a wider view, then close in on the way down
+  const y = height(p), home = sm(1.01, 1.29, p), z = CAM_Z - 15.6 * sm(.44, .68, p) - (camera.aspect < .8 ? 11.2 : 12.3) * home, open = 1 - sm(.03, .20, p), lens = THREE.MathUtils.lerp(lensIn, lensOut, open), pitch = THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(15.5)) * lensOut / lensIn)) * (1 - sm(.03, .16, p)); camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(lens));      // phones open on a wider view, then close in on the way down
   camera.position.set(0, y, z); camera.lookAt(0, y, z - 10);
   camera.updateProjectionMatrix(); camera.projectionMatrix.elements[9] = Math.tan(THREE.MathUtils.degToRad(pitch)) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert(); camera.updateMatrixWorld();   // like a view camera: the frame slides up, uprights stay upright
   above.visible = y > -1.5; under.visible = y < -1.9; soil.visible = y < 1.25 && y > -7.6; ladderTop.visible = y > -1.5; ladderLow.visible = y < -1.9 && z > -6.9; ladder.visible = y > -1.5 || (y < -1.9 && z > -6.9);
   const deep = sm(-2, -5, y), low = sm(.3, -1.2, y); uni.uCave.value = low;       // daylight gives way to the cave's own light
   sun.intensity = 3 * (1 - low); front.intensity = 1.5 + .9 * low * (1 - deep) + .5 * deep; front.color.copy(DAY).lerp(NIGHT, deep); sky.intensity = 1.7 - .9 * deep; pink.intensity = 1.1 * low - .3 * deep; lamp.intensity = 95 * deep; shaft.intensity = 34 * deep;
   // focus: the ladder, then the soil, then the project files; everything deeper in the room stays soft
-  const u = post.uniforms, rack = sm(.42, -.14, y), f1 = 1 / THREE.MathUtils.lerp(1 / 9.6, 1 / 1.75, rack), f2 = THREE.MathUtils.lerp(f1, 9.6, sm(-3, -4.6, y)); u.uF.value = THREE.MathUtils.lerp(f2, camera.aspect < .8 ? 4.7 : 4.25, sm(.44, .60, p)); if (home) u.uF.value = THREE.MathUtils.lerp(u.uF.value, z + 34, sm(.25, .85, home)); u.uDeep.value = Math.max(sm(.46, .64, p), .7 * rack * (1 - sm(-1.6, -2.2, y))); u.uNear.value = above.visible ? 1 : 0; u.uMis.value = .12 + .16 * sm(-2.2, -4, y) * (1 - sm(.46, .52, p));
+  const u = post.uniforms, rack = sm(.42, -.14, y), f1 = 1 / THREE.MathUtils.lerp(1 / 9.6, 1 / 1.75, rack), f2 = THREE.MathUtils.lerp(f1, 9.6, sm(-3, -4.6, y)); u.uF.value = THREE.MathUtils.lerp(f2, camera.aspect < .8 ? 4.7 : 4.25, sm(.44, .60, p)); if (home) { const d = z + 33.2; u.uF.value = d / THREE.MathUtils.lerp(d / u.uF.value, 1, clamp01((p - 1.03) / .24)); } u.uDeep.value = Math.max(sm(.46, .64, p), .7 * rack * (1 - sm(-1.6, -2.2, y))); u.uNear.value = above.visible ? 1 : 0; u.uMis.value = .12 + .16 * sm(-2.2, -4, y) * (1 - sm(.46, .52, p));
   inks.forEach((m) => m.visible = state.ink && z > -2.5);
   play(p); files(p); const say = (id, o) => { const e = $(id); e.style.opacity = o; e.style.visibility = o > .01 ? 'visible' : 'hidden'; }; say('hero', 1 - sm(.015, .075, p));
   return y;
@@ -475,7 +496,42 @@ const folderAt = (x, y) => { if (act.pick < 0 || !cards.children.length) return 
   const f = cards.children[act.pick]; f.updateWorldMatrix(true, false); inv.copy(f.matrixWorld).invert(); hit.copy(ray.ray.origin).applyMatrix4(inv); dir.copy(ray.ray.direction).transformDirection(inv); const k = -hit.z / dir.z; hit.addScaledVector(dir, k);
   if (k > 0 && Math.abs(hit.x) < CW / 2 + .14 && hit.y > -CH / 2 - .16 && hit.y < CH / 2 + .16 + .95 * f.userData.pop) return act.pick;
   const h = ray.intersectObjects(cards.children.filter((q) => q.visible), true)[0]; if (!h) return -1; let o = h.object; while (o.parent !== cards) o = o.parent; return cards.children.indexOf(o); };
-const goTo = (i, smoothly) => scrollTo({ top: span() * unpace(.80 + .20 * (i + .4) / 6), behavior: smoothly && !reduce ? 'smooth' : 'instant' });
+const goTo = (i, smoothly) => { page.to = -1; scrollTo({ top: span() * unpace(.80 + .20 * (i + .4) / 6), behavior: smoothly && !reduce ? 'smooth' : 'instant' }); };
+/* ── One scroll, one project ───────────────────────────────────────────────────
+   In front of the folders a wheel turn, swipe or arrow key carries the page to the next stop; everywhere else the page scrolls freely.
+   Only the scroll position moves, the folders still follow it. Stops 0-5 are the projects, 6 is just after the last one has left */
+const page = { to: -1, x: 0, t: 0, began: -1e9, seen: -1e9, last: 0, ty: null, fling: -1e9, y: scrollY };
+const even = (y) => .5 - Math.sin(Math.asin(1 - 2 * y) / 3);      // undoes the ease in play(), so the folder moves exactly as the spring does
+const stopY = (x) => { const i = Math.min(5, Math.max(0, Math.floor(x))), u = x - i, E = .02, k = u < E ? u / E : u < 1 - E ? even((u - E) / (1 - 2 * E)) : (u - 1 + E) / E, [a, b] = i < 5 ? (u < E ? [.4, .62] : u < 1 - E ? [.62, 1] : [1, 1.4]).map((f) => .80 + .20 * (i + f) / 6) : u < E ? [.98, 1] : u < 1 - E ? [1, 1.04] : [1.04, 1.045]; return span() * unpace(a + (b - a) * k); };      // quick through the stretches where nothing moves
+const stopAt = (y) => { let a = 0, b = 6; for (let n = 0; n < 22; n++) { const m = (a + b) / 2; stopY(m) < y ? a = m : b = m; } const x = (a + b) / 2, r = Math.round(x); return Math.abs(stopY(r) - y) < 2 ? r : x; };
+function stepTo(i) { if (page.to < 0) { page.x = stopAt(scrollY); page.v = 0; page.off = scrollY - stopY(page.x); page.t = performance.now(); requestAnimationFrame(stepping); } page.to = i; page.began = performance.now(); }
+function stepping(now) {
+  if (page.to < 0) return; let dt = Math.max(0, Math.min(now - page.t, 50)) / 1000; page.t = now;
+  for (; dt > 0; dt -= .004) { const q = Math.min(dt, .004); page.v += ((page.to - page.x) * 330 - page.v * 34) * q; page.x += page.v * q; page.off *= 1 - q * 13; }      // most of the way in a quarter of a second, then it settles
+  page.x = Math.min(6, Math.max(0, page.x)); if (reduce || Math.abs(page.to - page.x) < .004 && Math.abs(page.off) < 1.5) { page.x = page.to; page.off = 0; }
+  page.y = stopY(page.x) + page.off; scrollTo({ top: page.y, behavior: 'instant' }); if (page.x === page.to) page.to = -1; else requestAnimationFrame(stepping);
+}
+// where a push in this direction leads: a stop, or null when the page should scroll by itself
+function next(dir, reach) {
+  if (page.to >= 0) { const i = dir > 0 ? Math.floor(Math.max(page.x, page.to - (page.to > page.x ? 0 : 1))) + 1 : Math.ceil(Math.min(page.x, page.to + (page.to < page.x ? 0 : 1))) - 1; return Math.min(6, Math.max(0, i)); }
+  const y = scrollY, a = stopY(0), b = stopY(6); if (y < a - 2) return dir > 0 && y + reach >= a ? 0 : null; if (y > b + 2) return dir < 0 && y - reach <= b ? 5 : null;
+  const x = stopAt(y); if (dir > 0) return x >= 6 ? null : Math.floor(x) + 1; return x <= 0 ? null : Math.min(5, Math.ceil(x) - 1);
+}
+addEventListener('wheel', (e) => {
+  if (e.ctrlKey || !awake) return; const d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1); if (!d || Math.abs(e.deltaX) > Math.abs(d)) return;
+  const now = performance.now(), gap = now - page.seen, was = page.last, since = now - page.began, i = next(Math.sign(d), Math.abs(d)); page.seen = now; page.last = d;
+  if (i === null) { if (since < 420 && gap < 160 && Math.sign(d) === Math.sign(was)) e.preventDefault(); return; }      // what is left of the push that moved the last stop does not run on into the free part
+  e.preventDefault(); const fresh = gap > 160 || Math.sign(d) !== Math.sign(was) || Math.abs(d) > Math.abs(was) * 1.6 + 12 || (Math.abs(d) >= 50 && d === was);      // a new push, not the fading tail of the one before
+  if (fresh && since > (Math.sign(d) !== Math.sign(was) ? 80 : gap > 160 ? 150 : 420) || scrollY < stopY(0) - 2 && page.to < 0 || scrollY > stopY(6) + 2 && page.to < 0) stepTo(i);
+}, { passive: false });
+addEventListener('touchstart', (e) => { page.ty = e.touches.length === 1 ? e.touches[0].clientY : null; page.held = false; page.fling = -1e9; }, { passive: true });
+addEventListener('touchmove', (e) => { if (page.ty === null || !awake) return; const d = page.ty - e.touches[0].clientY; if (page.held) { if (e.cancelable) e.preventDefault(); return; }
+  if (Math.abs(d) < 3) return; const i = next(Math.sign(d), 0); if (i === null || !e.cancelable) return; e.preventDefault(); if (Math.abs(d) > 22) { page.held = true; stepTo(i); } }, { passive: false });      // one swipe, one project
+addEventListener('touchend', () => { page.fling = page.held ? -1e9 : performance.now(); page.ty = null; }, { passive: true });
+addEventListener('scroll', () => { const y = scrollY, was = page.y; page.y = y; if (page.to >= 0 || performance.now() - page.fling > 2500) return;      // a flick that runs into the projects stops at the first one it meets
+  if (was < stopY(0) - 2 && y >= stopY(0)) { page.fling = -1e9; stepTo(0); } else if (was > stopY(6) + 2 && y <= stopY(6)) { page.fling = -1e9; stepTo(5); } }, { passive: true });
+addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey || !awake || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName)) return; const dir = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey) ? 1 : e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === ' ' ? -1 : 0; if (!dir) return;
+  const i = next(dir, e.key.startsWith('Arrow') ? 40 : innerHeight * .9); if (i === null) return; e.preventDefault(); if (!e.repeat || page.to < 0) stepTo(i); });
 addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.in = e.pointerType !== 'touch'; }); document.addEventListener('pointerleave', () => mouse.in = false);
 let shown = '';
 function hover(dt) {                                             // checked every frame, so it is also right while the page scrolls under a still pointer
@@ -492,13 +548,14 @@ $('gl').addEventListener('click', (e) => { const i = folderAt(e.clientX, e.clien
 links.forEach((a, i) => a.addEventListener('focus', () => { if (a.matches(':focus-visible')) goTo(i); }));       // Tab walks through the projects
 
 /* ── Controls and loop. Camera is smooth; everything drawn moves on twos ────────── */
+post.uniforms.uPrint.value = 1; if (post.uniforms.uPrint.value) uni.uDots.value = 0;      // 0 = the picture without dots and colour split
 let dirty = true; const state = { ink: true, mis: true, dots: true };
 let gaps = [], before = 0, lastP = -1, tick = -1, sunT = -1, held = -1, sunTop = .128;
 post.uniforms.tR.value = rayRT.texture; const sunAt = V(0, 0, 0);
 function present() {                                             // sunlight and focus only: cheap enough for every frame, while the scene itself is redrawn on twos
   const day = clamp01((uni.uSun.value + .05) / .11); SUN.uPow.value = above.visible ? day * day : 0; const e = camera.projectionMatrix.elements; post.uniforms.uLens.value.set(e[0], e[5], e[9]); post.uniforms.uAt.value.set(Math.tan(uni.uSX.value), Math.tan(uni.uSun.value) / Math.cos(uni.uSX.value));
   if (SUN.uPow.value) { sunAt.set(Math.sin(uni.uSX.value) * Math.cos(uni.uSun.value), Math.sin(uni.uSun.value), -Math.cos(uni.uSX.value) * Math.cos(uni.uSun.value)).multiplyScalar(800).add(camera.position).project(camera); SUN.uS.value.set(sunAt.x / 2 + .5, sunAt.y / 2 + .5); renderer.setRenderTarget(rayRT); renderer.render(rayScene, flatCam); }
-  renderer.setRenderTarget(null); renderer.render(postScene, flatCam);
+  post.uniforms.uCamY.value = Math.max(0, camera.position.y - EYE); renderer.setRenderTarget(null); renderer.render(postScene, flatCam);
 }
 function draw() { renderer.setRenderTarget(rt); renderer.render(scene, camera); present(); }
 function loop(now) {
