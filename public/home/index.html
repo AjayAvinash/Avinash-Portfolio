@@ -24,8 +24,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block
 #logo:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .words{position:fixed;left:0;right:0;text-align:center;padding:0 16px;pointer-events:none;font-family:'Bricolage Grotesque',system-ui,sans-serif;text-shadow:0 3px 14px rgba(10,30,110,.45)}
 #hero{top:clamp(20px,5vh,56px)}#hero p{margin:0;font-weight:600;font-size:clamp(20px,2vw,30px)}#hero p b{color:#ffd34d}
-#hero ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 18px;padding:0}#hero li{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
-#hero h1{margin:0;font-weight:800;font-stretch:87.5%;font-size:clamp(46px,min(6.4vw,12.5vh),120px);line-height:.92;letter-spacing:-.035em}
+#hero ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 clamp(18px,3.6vh,34px);padding:0}#hero li{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+#hero h1{margin:-6px 0 0}#hero h1 img{display:block;margin:0 auto;width:min(60vw,104vh);height:auto}@media(max-height:480px){#hero h1 img{width:min(60vw,88vh)}#hero ul{margin:6px 0 10px}}@media(max-aspect-ratio:3/4){#hero h1 img{width:min(92vw,56vh)}}
 #projects a{position:fixed;left:50%;bottom:clamp(20px,5vh,48px);translate:-50% 0;display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:#ffc531;color:#170f2b;font:600 16px system-ui,sans-serif;text-decoration:none;white-space:nowrap;opacity:0;pointer-events:none}
 #projects a:focus-visible{opacity:1;pointer-events:auto;outline:3px solid #fff;outline-offset:3px}
 </style>
@@ -34,7 +34,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block
 <div id="loading" role="progressbar" aria-label="Loading the page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas></canvas></div>
 <canvas id="gl" aria-label="A wooden ladder in a golden-hour field. Scrolling takes the camera down through a layer of soil into an underground room, past six project folders, to a desk."></canvas>
 <a id="logo" href="/" aria-label="Avinash, back to the top"><img src="mark.webp" width="264" height="240" alt=""></a>
-<div class="words" id="hero"><p><b>Avinash</b> here</p><ul><li>Product Designer</li><li>Design Engineer</li><li>Aspiring Product Manager</li></ul><h1>I don’t just<br>scratch the surface</h1></div>
+<div class="words" id="hero"><p><b>Avinash</b> here</p><ul><li>Product Designer</li><li>Design Engineer</li><li>Aspiring Product Manager</li></ul><h1><picture><source media="(max-aspect-ratio:3/4)" srcset="title-phone.webp" width="1000" height="709"><img src="title.webp" width="1800" height="622" fetchpriority="high" alt="I don’t just scratch the surface"></picture></h1></div>
 <nav id="projects" aria-label="Projects">
   <a href="/projects/tcs">Open TCS</a>
   <a href="/projects/wms">Open WMS</a>
@@ -58,7 +58,7 @@ const pick = (a) => a[Math.floor(R(a.length))], raw = (hex) => [1, 3, 5].map((i)
 const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
 const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
   return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
-const uni = { uFrame: { value: 0 }, uTime: { value: 0 }, uSun: { value: .075 }, uSX: { value: -.29 }, uIn: { value: 0 }, uSR: { value: .0765 }, uDpr: { value: 1 }, uDots: { value: 1 }, uAtlas: { value: null }, uCave: { value: 0 } };
+const uni = { uFrame: { value: 0 }, uTime: { value: 0 }, uSun: { value: .075 }, uSX: { value: -.29 }, uIn: { value: 0 }, uInL: { value: 0 }, uCity: { value: 1 }, uSR: { value: .0765 }, uDpr: { value: 1 }, uDots: { value: 1 }, uAtlas: { value: null }, uCave: { value: 0 } };
 const GL = `vec3 L(vec3 c){ return pow(c, vec3(2.2)); }
   float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }`;
@@ -249,15 +249,15 @@ const dome = new THREE.Mesh(new THREE.SphereGeometry(900, 24, 16), new THREE.Sha
       ${PINK_SKY ? `vec3 c = mix(vec3(1., .76, .78), vec3(.96, .85, .88), smoothstep(.02, .12, t)); c = mix(c, vec3(.56, .80, .97), smoothstep(.09, .24, t + side * .03)); c = mix(c, vec3(.24, .58, .93), smoothstep(.20, .36, t + side * .04)); c = mix(c, vec3(.08, .41, .83), smoothstep(.30, .55, t)); c = mix(c, vec3(.03, .26, .66), smoothstep(.50, .88, t));` : `vec3 c = mix(vec3(.75, .85, .96), vec3(.43, .70, .95), smoothstep(-.02, .10, t + side * .04)); c = mix(c, vec3(.24, .58, .92), smoothstep(.07, .26, t + side * .06)); c = mix(c, vec3(.11, .46, .85), smoothstep(.22, .50, t)); c = mix(c, vec3(.05, .33, .72), smoothstep(.45, .85, t));`}
       c += (n(q * vec2(5., 9.) + 4.) - .5) * vec3(.04, .05, .04) * smoothstep(.1, .3, t);
       vec2 s = d.z < -.05 ? (d.xy / -d.z - vec2(tan(uSX), tan(uSun) / cos(uSX))) * .0765 / uSR : vec2(9.); float r = length(s), a = atan(s.x, s.y);
-      float brush = n(vec2(a * 3.2, r * 9.)) * .6 + n(q * vec2(16., 26.)) * .4, low = 1. - smoothstep(.0, .42, q.y);      // the glow is painted: cream, then apricot. It stays darker than the disc, so the sun keeps a clean edge
-      c = mix(c, vec3(1., .88, .80), clamp(exp(-r * 6.4) * (.90 + .6 * brush), 0., 1.) * .82 * day); c = mix(c, vec3(1., .78, .46), clamp(exp(-(r - .075) * 10.) * (.62 + .60 * brush) * (.75 + .3 * low), 0., 1.) * .95 * day);
-      c = mix(c, mix(vec3(1., .90, .46), vec3(.995, .955, .60), smoothstep(-.07, .05, s.y + (brush - .5) * .03)), 1. - smoothstep(.0760, .0768, r));
+      float brush = n(vec2(a * 3.2, r * 9.)) * .6 + n(q * vec2(16., 26.)) * .4, low = 1. - smoothstep(.0, .42, q.y);      // the haze is painted, colours measured from the reference: apricot at the rim, then rose. It stays darker than the disc, so the sun keeps a clean edge
+      float R = r / .0765 + (brush - .5) * .22; c = mix(c, mix(vec3(.93, .69, .50), vec3(.87, .65, .62), smoothstep(1., 1.7, R)), (1. - smoothstep(1.25, 3.3, R)) * .92 * day);
+      c = mix(c, mix(vec3(.985, .945, .59), vec3(.985, .89, .46), smoothstep(-.012, .072, s.y + (brush - .5) * .02)), 1. - smoothstep(.0760, .0768, r));
       gl_FragColor = vec4(L(min(c, 1.)), 1.); }` }));
 dome.renderOrder = 10;    /* last, so only the sky you can see is painted */ dome.frustumCulled = false; above.add(dome);
 
 /* The city and the hedges: rendered in Blender from this exact camera spot, stood up at their real distance. */
 [['city', 125, 20], ['hedge', 62, 21]].forEach(([n, D, o]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.56 * D, .52 * D), new THREE.ShaderMaterial({ transparent: true, uniforms: { ...uni, uMap: { value: T[n] } }, vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-  fragmentShader: `uniform sampler2D uMap; uniform float uSun, uIn, uSX; varying vec2 vUv; ${GL} void main(){ vec4 t = texture2D(uMap, vUv${n === 'city' ? ' + vec2(vUv.x < .5 ? 0. : uIn, 0.)' : ''}); if (t.a < .35) discard; float day = smoothstep(-.04, .07, uSun); vec3 c = t.rgb; ${n === 'hedge' ? 'c = mix(mix(c, L(vec3(.13, .25, .30)), .38), c, smoothstep(.05, .20, vUv.y)); { float e = ((vUv.x - .5) * 2.56 - tan(uSX)) / .16; c += c * vec3(2.6, 1.05, .10) * exp(-e * e) * smoothstep(.16, .30, vUv.y) * day; }' : ''} gl_FragColor = vec4(mix(c * vec3(.22, .25, .62), c, day), t.a); }` })); m.position.set(0, .79 + .24 * D, CAM_Z - D); m.renderOrder = o; above.add(m); });
+  fragmentShader: `uniform sampler2D uMap; uniform float uSun, uIn, uInL, uCity, uSX; varying vec2 vUv; ${GL} void main(){ vec4 t = texture2D(uMap, ${n === 'city' ? 'vec2(.5 + (vUv.x - .5) / uCity + (vUv.x < .5 ? -uInL : uIn), .038 + (vUv.y - .038) / uCity)' : 'vUv'}); if (t.a < .35) discard; float day = smoothstep(-.04, .07, uSun); vec3 c = t.rgb; ${n === 'hedge' ? 'c = mix(mix(c, L(vec3(.13, .25, .30)), .38), c, smoothstep(.05, .20, vUv.y)); { float e = ((vUv.x - .5) * 2.56 - tan(uSX)) / .16; c += c * vec3(2.6, 1.05, .10) * exp(-e * e) * smoothstep(.16, .30, vUv.y) * day; }' : ''} gl_FragColor = vec4(mix(c * vec3(.22, .25, .62), c, day), t.a); }` })); m.position.set(0, .79 + .24 * D, CAM_Z - D); m.renderOrder = o; above.add(m); });
 
 /* ── The soil face: a modelled wall looking straight at us ──────────────────── */
 const soil = new THREE.Group(); soil.renderOrder = -20; scene.add(soil);
@@ -306,10 +306,13 @@ const icons = {                                                // one flat drawi
   'Port Emulator': (c) => { c.beginPath(); c.moveTo(-10, 20); c.lineTo(420, 20); c.lineTo(370, 86); c.lineTo(40, 86); c.fill(); c.globalAlpha = .75; [[60, -30], [150, -30], [240, -30], [105, -80], [195, -80]].forEach(([x, y]) => c.fillRect(x, y, 82, 44)); c.globalAlpha = 1; c.fillRect(340, -110, 44, 124); c.fillRect(20, -210, 14, 224); c.fillRect(20, -210, 230, 14); c.fillRect(200, -200, 6, 84); },
   R1: (c) => { c.beginPath(); c.roundRect(20, -200, 330, 214, 22); c.fill(); c.fillRect(160, 14, 50, 50); c.fillRect(90, 62, 190, 22); c.fillStyle = '#7a1048'; c.globalAlpha = .55; c.fillRect(46, -174, 160, 160); [[222, -174], [222, -118], [222, -62]].forEach(([x, y]) => c.fillRect(x, y, 102, 44)); },
   Tide: (c) => { c.beginPath(); c.roundRect(0, -170, 370, 230, 28); c.fill(); c.fillStyle = '#7a5200'; c.globalAlpha = .75; c.fillRect(0, -122, 370, 44); c.beginPath(); c.roundRect(34, -26, 80, 52, 10); c.fill(); c.fillRect(230, 8, 104, 16); } };
+// project names, sprayed like the headline: one picture with a row per project, tinted dark on the yellow folder
+const NAMES = new Image(); NAMES.src = 'names.webp'; const named = NAMES.decode().catch(() => 0);
+const tag = (x, name, left, top, w, ink) => { const i = PROJECTS.findIndex((p) => p[0] === name), c = document.createElement('canvas'), W = NAMES.naturalWidth, H = NAMES.naturalHeight / PROJECTS.length; if (!W) return; c.width = W; c.height = H; const g = c.getContext('2d'); g.drawImage(NAMES, 0, i * H, W, H, 0, 0, W, H); if (ink) { g.globalCompositeOperation = 'source-in'; g.fillStyle = ink; g.fillRect(0, 0, W, H); } x.drawImage(c, left, top, w, w * H / W); };
 const face = ([name, title, domain, hex]) => { const c = document.createElement('canvas'), W = c.width = small ? 1024 : 1536, H = c.height = Math.round(W * CH / CW), x = c.getContext('2d'); x.scale(W / 1536, W / 1536); const h = 1536 * CH / CW, dark = hex === '#ffbf1f' ? '#2a1400' : '#fff';
   const g = x.createLinearGradient(0, 0, 1536, h); g.addColorStop(0, '#fff'); g.addColorStop(1, '#000'); x.fillStyle = hex; x.fillRect(0, 0, 1536, h); x.globalAlpha = .16; x.globalCompositeOperation = 'soft-light'; x.fillStyle = g; x.fillRect(0, 0, 1536, h); x.globalCompositeOperation = 'source-over';
   x.fillStyle = '#12083a'; x.globalAlpha = .20; for (let j = 0; j < 26; j++) for (let i = 0; i < 40; i++) { const u = 1536 - i * 26 - (j % 2) * 13, v = h - j * 26, q = 11 - (i + j) * .42; if (q > 1) { x.beginPath(); x.arc(u, v, q, 0, 7); x.fill(); } }   // halftone fading in from the corner
-  x.globalAlpha = 1; x.fillStyle = '#fff'; x.save(); x.translate(1010, h - 190); icons[name](x); x.restore(); x.globalAlpha = 1; x.fillStyle = dark; x.textBaseline = 'alphabetic'; x.font = '800 168px "Bricolage Grotesque", system-ui, sans-serif'; x.fillText(name, 92, 232);
+  x.globalAlpha = 1; x.fillStyle = '#fff'; x.save(); x.translate(1010, h - 190); icons[name](x); x.restore(); x.globalAlpha = 1; x.fillStyle = dark; x.textBaseline = 'alphabetic'; tag(x, name, 34, 10, 1430, dark === '#fff' ? '' : dark);
   x.font = '600 62px "Bricolage Grotesque", system-ui, sans-serif'; let line = '', y = 344; title.split(' ').forEach((w) => { if (x.measureText(line + w).width > 1080) { x.fillText(line, 96, y); y += 76; line = ''; } line += w + ' '; }); x.fillText(line, 96, y); x.font = '600 44px "Bricolage Grotesque", system-ui, sans-serif'; const w = x.measureText(domain).width; x.globalAlpha = .18; x.beginPath(); x.roundRect(92, h - 158, w + 64, 78, 39); x.fill(); x.globalAlpha = 1; x.fillText(domain, 124, h - 104);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t; };
 // the papers inside: rough placeholders until the real project pages exist
@@ -450,8 +453,10 @@ const KEYS = [[0, .79], [.03, .79], [.15, .10], [.21, -.9], [.31, -2.6], [.38, -
 const slopes = KEYS.map((k, i) => { if (!i || i === KEYS.length - 1) return 0; const a = (k[1] - KEYS[i - 1][1]) / (k[0] - KEYS[i - 1][0]), b = (KEYS[i + 1][1] - k[1]) / (KEYS[i + 1][0] - k[0]); return a * b <= 0 ? 0 : 2 * a * b / (a + b); });
 const height = (p) => { let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1][0]) i++; const [x0, y0] = KEYS[i], [x1, y1] = KEYS[i + 1], h = x1 - x0, t = (p - x0) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * h * slopes[i] + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * h * slopes[i + 1]; };
 const DAY = new THREE.Color('#ffb070'), NIGHT = new THREE.Color('#c4c8ff');
+const LAYOUT = { x: 0, y: .150, r: .098, k: .80, left: .19, right: .03 };
+let lensIn = .466, lensOut = .466;
 function placeCamera(p) {
-  const y = height(p), home = sm(1.01, 1.29, p), z = CAM_Z - 15.6 * sm(.44, .68, p) - (camera.aspect < .8 ? 11.2 : 13.7) * home, pitch = 15.5 * (1 - sm(.03, .16, p));
+  const y = height(p), home = sm(1.01, 1.29, p), z = CAM_Z - 15.6 * sm(.44, .68, p) - (camera.aspect < .8 ? 11.2 : 13.7) * home, open = 1 - sm(.03, .20, p), lens = THREE.MathUtils.lerp(lensIn, lensOut, open), pitch = THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(15.5)) * lensOut / lensIn)) * (1 - sm(.03, .16, p)); camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(lens));      // phones open on a wider view, then close in on the way down
   camera.position.set(0, y, z); camera.lookAt(0, y, z - 10);
   camera.updateProjectionMatrix(); camera.projectionMatrix.elements[9] = Math.tan(THREE.MathUtils.degToRad(pitch)) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert(); camera.updateMatrixWorld();   // like a view camera: the frame slides up, uprights stay upright
   above.visible = y > -1.5; under.visible = y < -1.9; soil.visible = y < 1.25 && y > -7.6; ladderTop.visible = y > -1.5; ladderLow.visible = y < -1.9 && z > -6.9; ladder.visible = y > -1.5 || (y < -1.9 && z > -6.9);
@@ -520,15 +525,17 @@ function resize(e) {
   const w = innerWidth, h = tall(); if (e && sized === w + 'x' + h) return; sized = w + 'x' + h; const dpr = Math.max(.8, Math.min(devicePixelRatio || 1, w < 700 ? 2 : 1.5) * quality);
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); uni.uDpr.value = dpr; rt.setSize(Math.round(w * dpr), Math.round(h * dpr)); rayRT.setSize(Math.round(w * dpr / 3), Math.round(h * dpr / 3)); SUN.uAsp.value = w / h; post.uniforms.uPx.value.set(1 / w, 1 / h);
   camera.aspect = w / h; camera.fov = Math.max(50, THREE.MathUtils.radToDeg(2 * Math.atan(1.75 / (w / h) / 9.6))); camera.updateProjectionMatrix(); dirty = true;
-  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect; const slim = clamp01((.45 - half) / .2); uni.uSX.value = -Math.atan(Math.min(.30, half * (.92 - .64 * slim))); sunTop = .128 + .007 * slim; uni.uSR.value = .0765 + .0485 * slim; uni.uIn.value = Math.min(.24, Math.max(0, .83 - half) * .55) / 2.56; const gs = THREE.MathUtils.clamp(half / .83, .52, 1); boulders.forEach((m) => { m.position.x = m.userData.d * Math.min(9.6, half * 14.1 * .80); m.visible = half > .40; }); lens.children.forEach((m) => { m.position.x = m.userData.d * (Math.min(1.9, half * 1.56) + (m.userData.dx - .27) * gs); m.scale.set(-m.userData.d * m.userData.k * gs, m.userData.k * gs, 1); m.visible = half > .45 || !(m.userData.dx > .1); });
+  lensIn = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); const slim = clamp01((.45 - lensIn * camera.aspect) / .2); lensOut = lensIn * (1 + .42 * slim); const half = lensOut * camera.aspect, mix = THREE.MathUtils.lerp;
+  // a phone gets its own arrangement: everything smaller, buildings on both sides
+  const L = LAYOUT; uni.uSX.value = -Math.atan(mix(Math.min(.30, half * .92), L.x, slim)); sunTop = mix(.128, L.y, slim); uni.uSR.value = mix(.0765, L.r, slim); uni.uCity.value = mix(1, L.k, slim); uni.uIn.value = mix(Math.min(.24, Math.max(0, .83 - half) * .55), L.right, slim) / 2.56; uni.uInL.value = mix(0, L.left, slim) / 2.56; if (clouds) { const q = mix(1, .62, slim); clouds.scale.setScalar(q); clouds.position.y = mix(213.4, 252, slim) - 68.1 * q; } const gs = THREE.MathUtils.clamp(half / .83, .52, 1); boulders.forEach((m) => { m.position.x = m.userData.d * Math.min(9.6, half * 14.1 * .80); m.visible = half > .28; }); lens.children.forEach((m) => { m.position.x = m.userData.d * (Math.min(1.9, half * 1.56) + (m.userData.dx - .27) * gs); m.scale.set(-m.userData.d * m.userData.k * gs, m.userData.k * gs, 1); m.visible = half > .45 || !(m.userData.dx > .1); });
 }
 
 /* ── Start ─────────────────────────────────────────────────────────────────── */
 const [atlas, cl] = await Promise.all([load('strokes.webp', false), load('hero/clouds.webp', false)]);
-uni.uAtlas.value = atlas; cloudPlane(cl);
+uni.uAtlas.value = atlas; cloudPlane(cl); resize();
 const back = links.findIndex((a) => a.pathname === '/projects/' + location.hash.slice(1)); addEventListener('resize', resize); resize();
 if (back >= 0) { goTo(back); history.replaceState(null, '', '/'); }                    // "Back" on a project page returns to that project's folder, once the room is there
-requestAnimationFrame(loop); const roomIn = back >= 0 ? room() : seen.then(room), filesIn = Promise.all([document.fonts.load('800 80px "Bricolage Grotesque"'), document.fonts.load('600 40px "Bricolage Grotesque"')]).catch(() => 0).then(() => { makeFiles(); dirty = true; });
+requestAnimationFrame(loop); const roomIn = back >= 0 ? room() : seen.then(room), filesIn = Promise.all([named, document.fonts.load('600 40px "Bricolage Grotesque"')]).catch(() => 0).then(() => { makeFiles(); dirty = true; });
 if (back >= 0) Promise.allSettled([roomIn, filesIn]).then(lift); else lift();
 // draw the underground a few times off screen while people look at the sunrise, so the graphics card has met everything before they scroll there
 Promise.all([roomIn, filesIn]).then(async () => { const nap = (t) => new Promise((q) => setTimeout(q, t)); for (const f of cards.children) { f.traverse((m) => { const u = m.material?.uniforms; if (u) for (const k in u) if (u[k].value?.isTexture && u[k].value.image) renderer.initTexture(u[k].value); }); await nap(40); }
