@@ -4,7 +4,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Avinash — Product Designer',
   description:
-    "I don't just scratch the surface. Product Designer, Aspiring Product Manager, Design Engineer portfolio.",
+    "Product Designer & Design Engineer. I design and help build products that are efficient, secure and consistent.",
   keywords: [
     'Avinash',
     'Product Designer',
