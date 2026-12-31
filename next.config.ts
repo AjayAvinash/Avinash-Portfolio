@@ -5,9 +5,9 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: __dirname,
   // If using Turbopack, you can also specify its root explicitly:
   // turbopack: { root: __dirname },
-  // The homepage is the 3D page in public/home. Project pages are normal Next.js pages.
+  // The homepage is the 3D page in public/home, Loomwright is a plain page in public/projects. The other project pages are normal Next.js pages.
   async rewrites() {
-    return { beforeFiles: [{ source: '/', destination: '/home/index.html' }], afterFiles: [], fallback: [] };
+    return { beforeFiles: [{ source: '/', destination: '/home/index.html' }, { source: '/projects/loomwright', destination: '/projects/loomwright/index.html' }], afterFiles: [], fallback: [] };
   },
   images: {
     unoptimized: true,
