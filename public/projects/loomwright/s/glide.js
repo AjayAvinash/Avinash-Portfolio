@@ -1,7 +1,7 @@
 // The homepage's scroll, for the project pages: it answers at once and comes to rest soon. The numbers and the way a push is recognised are the same as in heart2.html
 // Between the first and the last stop one push (a turn of the wheel, a swipe, a key) goes one stop further and the rest of it, the fading tail too, is thrown away. Everywhere else the page scrolls freely
-//   glide({ stops: () => [y, y, y] })
-export function glide({ stops = () => [], far = 1.5 } = {}) {
+//   glide({ stops: () => [y, y, y] })    after: true = below the last stop the browser scrolls by itself, nothing in between
+export function glide({ stops = () => [], far = 1.5, after = false } = {}) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return { on() {} };
   const free = { on: false, y: 0, goal: 0, tau: 85, max: 4.5, t: 0 }, hand = { seen: -1e9, began: -1e9, dir: 0, low: 0, same: 0, was: 0, sum: 0, spent: false }, bottom = () => document.documentElement.scrollHeight - innerHeight;
   const gliding = (now) => { if (!free.on) return; const dt = Math.max(0, Math.min(now - free.t, 50)); free.t = now; if (Math.abs(scrollY - free.y) > 3) { free.on = false; return; } // the scroll bar or a link took over
@@ -13,11 +13,11 @@ export function glide({ stops = () => [], far = 1.5 } = {}) {
     if (S.length && between(y, dir, S)) { hand.sum += d; if (Math.abs(hand.sum) < 10) return; const to = dir > 0 ? S.find((q) => q > y + 4) : S.findLast((q) => q < y - 4); hand.spent = true; const seen = Math.max(y, to) > S.at(-1) - 4; glideTo(to, seen ? 150 : 90, seen ? 2.6 : 9); return; }
     let to = y + d; if (S.length) { if (dir > 0 && y <= S[0] - 4 && to >= S[0]) { to = S[0]; hand.spent = true; } else if (dir < 0 && y >= S.at(-1) + 4 && to <= S.at(-1)) { to = S.at(-1); hand.spent = true; } }
     to = Math.max(scrollY - innerHeight * far, Math.min(scrollY + innerHeight * far, to)); if (direct && !hand.spent) { free.on = false; scrollTo({ top: Math.max(0, Math.min(bottom(), to)), behavior: 'instant' }); } else glideTo(to, tau); };
-  const wheel = (e) => { if (e.defaultPrevented || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return; e.preventDefault(); const d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1), now = e.timeStamp + ((e.view?.performance.timeOrigin ?? performance.timeOrigin) - performance.timeOrigin);
+  const wheel = (e) => { if (e.defaultPrevented || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY || after && !e.cancelable) return; const d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1), now = e.timeStamp + ((e.view?.performance.timeOrigin ?? performance.timeOrigin) - performance.timeOrigin);
     // a new push: after a pause, in the other direction, clearly rising again after it had faded, or a wheel that keeps on clicking
     const m = Math.abs(d), dir = Math.sign(d), gap = now - hand.seen, v = m / Math.max(1, gap / 16), quiet = gap > 700 || gap > 160 && v < hand.low * .35 && (gap > 320 || m > hand.low * 1.3 + 4), age = now - hand.began; hand.same = d === hand.was ? hand.same + 1 : 0;
     if (quiet || dir !== hand.dir || age > 260 && v > hand.low * 1.9 + 14 || age > 620 && hand.same > 2 && m >= 50) { hand.began = now; hand.spent = false; hand.sum = 0; hand.low = gap > 160 ? m : v; } else hand.low = age < 200 ? v : Math.min(hand.low * 1.02 + .3, v);
-    if (dir !== hand.dir && free.on && !between(free.goal, dir, stops())) free.goal = free.y; hand.seen = now; hand.dir = dir; hand.was = d; move(d, m >= 50 && hand.same ? 110 : 80); };
+    if (dir !== hand.dir && free.on && !between(free.goal, dir, stops())) free.goal = free.y; hand.seen = now; hand.dir = dir; hand.was = d; if (after && !hand.spent) { const S = stops(), y = free.on ? free.goal : scrollY; if (S.length && (dir > 0 ? y >= S.at(-1) - 4 : y > S.at(-1) + 4)) { free.on = false; return; } } e.preventDefault(); move(d, m >= 50 && hand.same ? 110 : 80); };
   // a finger: from the top down to the last stop the page is moved here, below that by the browser
   const T = { y: null, at: [], own: null, y0: 0, x0: 0 };
   addEventListener('touchstart', (e) => { const S = stops(); if (e.touches.length > 1 || !S.length || scrollY > S.at(-1) + 4) { T.y = null; return; } T.y = T.y0 = e.touches[0].clientY; T.x0 = e.touches[0].clientX; T.at = [[performance.now(), T.y]]; T.own = null; hand.spent = false; hand.sum = 0; T.far = 0; if (!between(free.on ? free.goal : scrollY, 1, S)) free.on = false; }, { passive: true });
