@@ -1,0 +1,8 @@
+[
+  {"id": "loomwright", "name": "Loomwright", "line": "A run just failed. Now what?", "field": "Design system", "color": "#3b3bd6"},
+  {"id": "tcs", "name": "TCS", "line": "Redesign and implementation in one week?", "field": "Logistics", "color": "#2f6bff"},
+  {"id": "wms", "name": "WMS", "line": "Designed for Hands in Gloves, Not on a Trackpad", "field": "Manufacturing", "color": "#14b87a"},
+  {"id": "port-emulator", "name": "Port Emulator", "line": "150 KPIs, and Making Sense of What Users Actually Need", "field": "Port", "color": "#ff7426"},
+  {"id": "r1", "name": "R1", "line": "This Work around revealed how users think", "field": "Retail", "color": "#ff4796"},
+  {"id": "tide", "name": "Tide", "line": "A Case Study I'd Approach Differently Today", "field": "Fintech", "color": "#ffbf1f"}
+]
